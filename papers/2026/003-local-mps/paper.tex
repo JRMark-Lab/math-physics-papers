@@ -12,7 +12,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\color{sea}\textbf{MPN 003}\quad\color{muted}Quantum many-body physics}
 \fancyhead[R]{\sffamily\small\color{muted}J. R. Ma\quad / \quad 25 December 2026}
-\fancyfoot[L]{\sffamily\footnotesize\color{muted}Math \& Physics Notes\quad / \quad Research note v1.1\quad / \quad Not peer reviewed}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Math \& Physics Notes\quad / \quad Research note v1.2\quad / \quad Not peer reviewed}
 \fancyfoot[R]{\sffamily\small\color{ink}\thepage}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5.5pt plus 1pt minus 1pt}
@@ -48,7 +48,7 @@
 Numerical work on very long spin chains keeps the bond dimension of a matrix product state (MPS) fixed while the length $N$ grows. The overlap with the true ground state then typically decays exponentially in $N$, yet local expectation values stay accurate. We ask how large the bond dimension must be for a single pure MPS to reproduce the reduced state of every interval of at most $k$ sites within trace-norm error $\varepsilon$. For ground states with a spectral gap, deleting labels from the exact canonical MPS is enough, and the required bond dimension grows more slowly than any power of $k/\varepsilon$.
 
 \begin{theorem}[Gapped chains]\label{thm:gap}
-Fix $d\ge2$, $J>0$ and $\Delta>0$. There are constants $C$ and $\nu$, with $C$ depending only on $d,J,\Delta$ and $\nu$ universal (the power of the logarithm hidden in the $\tilde O$ of \cite[Eq.\ (20)]{db}), such that the following holds for all $N\ge2$, $k\ge1$ and $0<\varepsilon\le1$. Let $\psi$ be the unique ground state of $H=\sum_{j=1}^{N-1}h_{j,j+1}$ on an open chain of $N$ sites of dimension $d$, with $\norm{h_{j,j+1}}\le J$ and spectral gap at least $\Delta$. There is a normalized pure MPS $\varphi$, obtained from the canonical MPS of $\psi$ by deleting bond labels and normalizing, with
+Fix $d\ge2$, $J>0$ and $\Delta>0$. There are constants $C$ and $\nu$, with $C$ depending only on $d,J,\Delta$ and $\nu$ universal (determined by the power of the logarithm hidden in the $\tilde O$ of \cite[Eq.\ (20)]{db}), such that the following holds for all $N\ge2$, $k\ge1$ and $0<\varepsilon\le1$. Let $\psi$ be the unique ground state of $H=\sum_{j=1}^{N-1}h_{j,j+1}$ on an open chain of $N$ sites of dimension $d$, with $\norm{h_{j,j+1}}\le J$ and spectral gap at least $\Delta$. There is a normalized pure MPS $\varphi$, obtained from the canonical MPS of $\psi$ by deleting bond labels and normalizing, with
 \[
  \norm{\varphi_I-\psi_I}_1\le\varepsilon\quad\text{for every interval $I$ with }|I|\le k,
 \]
@@ -291,14 +291,14 @@ Consider the configurations with $\sum_iiX_i\le\tau$. For every $\beta>0$ their 
 \[
  e^{\beta\tau}\prod_{i\ge1}(1+e^{-\beta i})\le e^{\beta\tau+1/\beta},
 \]
-which equals $e^{2\sqrt\tau}$ for $\beta=\tau^{-1/2}$. The probability of all other configurations is at most
+which equals $e^{2\sqrt\tau}$ for $\tau>0$ and $\beta=\tau^{-1/2}$. For $\tau=0$ only the empty configuration remains and the bound $e^{2\sqrt\tau}=1$ still holds. The probability of all other configurations is at most
 \[
  e^{-c_1\tau}\prod_i\bigl(1+p_ie^{c_1i}\bigr)\le C_4e^{-c_1\tau}.
 \]
 Choosing $\tau=(\log\chi)^2/4$ shows that the weight beyond the $\chi$ largest Schmidt weights is at most $C_4\exp[-c_1(\log\chi)^2/4]$. This is the first hypothesis of Corollary~\ref{cor:profile} with $\gamma=2$ and $\mu=0$. The second follows from \cite[Lemma 7]{db} as before. The corollary gives a state of error $\varepsilon$ with $D\le\exp\{C_5(1+\sqrt L)\}$, $L=\log(k/\varepsilon)$, for every $\varepsilon\in(0,1]$. Given $D\ge e^{2C_5}$, set $\sqrt L=\log D/(2C_5)$ and $\varepsilon=ke^{-L}$. If $\varepsilon\le1$, the error is at most $ke^{-(\log D)^2/4C_5^2}$. In the remaining cases the trivial bound $E_N\le2$ gives the claim after enlarging $C$. The bound holds for all $N$.
 
 \subsection{Lower bound: a window with too few Schmidt vectors costs energy}
-The reduced state of $\varphi$ on a window of $R$ cells has rank at most $D^2$. When $2^{2R}$ is larger it misses some part of the exact reduced state. We convert the missing weight into an energy of the window. Energies of disjoint windows add, and the energy density is controlled by two-site reduced states.
+The reduced state of $\varphi$ on a window of $R$ cells has rank at most $D^2$. When $2^{2R}$ is larger it misses some part of the exact reduced state. We convert the missing weight into an energy of the window. The energies assigned to disjoint windows are jointly bounded by the total excitation energy, and the energy density is controlled by two-site reduced states.
 
 Let $S$ be a window of $R$ consecutive cells, $\mathbb C^S$ the span of its site vectors $e_x$, and $C_S=P|_{S\times S}$. Let $s_S$ be the smallest eigenvalue among those of $C_S$ and $I-C_S$.
 
@@ -311,7 +311,7 @@ Let $\varphi$ be a pure state with Schmidt rank at most $D$ across every cut and
 \begin{proof}
 Let $\mathcal P=\prod_jZ_j$ and $\bar\varphi=\frac12(\ket\varphi\bra\varphi+\mathcal P\ket\varphi\bra\varphi\mathcal P)$. The energy is unchanged. The reduced state $\bar\varphi_S$ has rank at most $2D^2$ and commutes with the parity of $S$. Its support projection $\Pi$ is an even operator on $S$. Even operators on $S$ in the spin language are exactly the even elements of the fermion algebra generated by $c(f)$, $f\in\mathbb C^S$, because the strings outside $S$ cancel. Thus $\Pi$ is an element of this algebra with rank at most $2D^2$ in the Fock space of $\mathbb C^S$, and $\bar\varphi(I-\Pi)=0$.
 
-We may assume $s_S>0$. Let $U=P\mathbb C^S\oplus Q\mathbb C^S$, which contains $\mathbb C^S$. Let $N_U$ count the holes in $P\mathbb C^S$ plus the particles in $Q\mathbb C^S$. On the Fock space of $U$ it has a unique zero vector, whose projection $\omega$ is the restriction of $\Omega$. Hence $N_U\ge I-\omega$. Since $\omega$ has rank one on this Fock space, $\Pi\omega\Pi\le\langle\Omega|\Pi|\Omega\rangle\,I$, and therefore
+We may assume $s_S>0$. Let $U=P\mathbb C^S\oplus Q\mathbb C^S$, which contains $\mathbb C^S$. Let $N_U$ count the holes in $P\mathbb C^S$ plus the particles in $Q\mathbb C^S$. On the Fock space of $U$ it has a one-dimensional kernel, and the projection $\omega$ onto this kernel is the restriction of $\Omega$ to the algebra of $U$. Hence $N_U\ge I-\omega$. Since $\omega$ has rank one on this Fock space, $\Pi\omega\Pi\le\langle\Omega|\Pi|\Omega\rangle\,I$, and therefore
 \[
  \bar\varphi(\omega)=\bar\varphi(\Pi\omega\Pi)\le\langle\Omega|\Pi|\Omega\rangle\le1-t_S .
 \]

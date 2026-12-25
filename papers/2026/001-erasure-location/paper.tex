@@ -12,7 +12,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\color{sea}\textbf{MPN 001}\quad\color{muted}Quantum information}
 \fancyhead[R]{\sffamily\small\color{muted}J. R. Ma\quad / \quad 25 December 2026}
-\fancyfoot[L]{\sffamily\footnotesize\color{muted}Math \& Physics Notes\quad / \quad Research note v1.2\quad / \quad Not peer reviewed}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Math \& Physics Notes\quad / \quad Research note v1.3\quad / \quad Not peer reviewed}
 \fancyfoot[R]{\sffamily\small\color{ink}\thepage}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5.5pt plus 1pt minus 1pt}
@@ -94,7 +94,7 @@ The two states are $\Omega_+=\sum_j X_j/\sqrt Z$ and $\Omega_-=\sum_j Y_j/\sqrt 
 where $u=(-1/2)^L$ and $Z=3+6u$. Interchanging laboratories $C,D$ reverses the twist up to a global phase.
 
 \sub{Resources and limits}
-Start with $n$ copies of $\Omega_+$. In each copy, trace out one spin on each of $A,B,C$ at known positions among the first $2m$ rungs. The positions are distinct in the spread case and coincide in the clustered case. The laboratories have no access to the environment. Each controls one entire leg across all copies. Local operations and classical communication are free. Each extra shared Bell pair and each qubit sent between laboratories costs one unit. There is no other shared resource.
+Start with $n$ copies of $\Omega_+$. In each copy, trace out one spin on each of $A,B,C$ at known positions among the first $2m$ rungs. The positions are distinct in the spread case, which requires $m\ge2$, and coincide in the clustered case. The laboratories have no access to the environment. Each controls one entire leg across all copies. Local operations and classical communication are free. Each extra shared Bell pair and each qubit sent between laboratories costs one unit. There is no other shared resource.
 
 Let $B$ be the maximum total cost on any classical record, where shared randomness counts as part of the record. The protocol must return an unconditional state $\rho$ on all the spins satisfying
 \[
@@ -178,7 +178,7 @@ Give each of the six edges $\lceil nLc_0/6\rceil+2$ extra Bell pairs. In units o
 Every two sum to $c_0-[V(g+f-2\uu)]_k>0$, where $k$ is the remaining index. If one matching is short by $r$ pairs on each edge, each of the other four edges has at least $r$ spare pairs. These four edges form a cycle. Send half the demand for each missing diagonal along each of its two length-two paths by entanglement swapping. Rounding consumes at most two extra pairs per edge.
 
 \sub{Keeping the words coherent}
-Given $x$, laboratory $A$ prepares amplitudes $\sqrt{\pi_{xy}/\pi_x}$ and sends computational-basis copies of $y$ to the other laboratories. The labels control all local permutations and corrections. In a fixed public list of measurement slots, a swap produces a uniform two-bit Bell result. For an unused pair, one end is measured in the $Z$ basis and the other in the $X$ basis, and the outcomes are independent uniform bits. The list of slots has a fixed length, the same for all $(x,y)$. Inactive slots use local fair bits with the same senders. For each outcome, rotate measured registers to zero, correct Pauli errors and cancel the known branch phase, controlled by the labels. Each complete transcript then has the same amplitude in every branch. There is no residual record of which route was used.
+Given $x$, laboratory $A$ prepares amplitudes $\sqrt{\pi_{xy}/\pi_x}$ and sends computational-basis copies of $y$ to the other laboratories. The labels control all local permutations and corrections. In a fixed public list of measurement slots, a swap produces a uniform two-bit Bell result. For an unused pair, one end is measured in the $Z$ basis and the other in the $X$ basis, and the outcomes are independent uniform bits. The list of slots has a fixed length, the same for all $(x,y)$. Inactive slots use local fair bits with the same senders. Active and inactive slots are branches of one measurement controlled by the labels, and no record states which slots were active. For each outcome, rotate measured registers to zero, correct Pauli errors and cancel the known branch phase, controlled by the labels. Each complete transcript then has the same amplitude in every branch. There is no residual record of which route was used.
 
 Gather the old labels at $A$. Given $y$, their state has known amplitudes $\sqrt{\pi_{xy}/\pi_y}$ and can be unitarily reset. The cost of communicating labels is $O(n)$. This realizes the exact conversion on the truncated states. Extend the protocol trace preservingly on other inputs.
 
@@ -209,7 +209,7 @@ Refine the protocol into Kraus records $\ell$, including local discarded systems
 \]
 The error is orthogonal to $T$ on the output spins. For $a_\ell\ne0$, let $h_{\ell j}$ be the expected number of factors orthogonal to $e_j$ in the normalized environment state $a_\ell/\norm{a_\ell}$. The frame identity gives $\sum_j h_{\ell j}=3n/2$.
 
-Fix $0<\epsilon<1/2$. Project the environment onto at least $k_{\ell j}=\max(0,\lceil h_{\ell j}-\epsilon n\rceil)$ such factors. If $N$ is the count, then $h_{\ell j}\le(h_{\ell j}-\epsilon n)+n\Pr(N\ge k_{\ell j})$ because $N\le n$. The projector therefore retains at least a fraction $\epsilon$ of $\norm{a_\ell}^2$. It annihilates $e_x=\bigotimes_r e_{x_r}$ whenever the word $x$ has fewer than $k_{\ell j}$ letters different from $j$. These projections are used only in the estimate.
+Fix $0<\epsilon<1/2$. Project the environment onto at least $k_{\ell j}=\max(0,\lceil h_{\ell j}-\epsilon n\rceil)$ such factors. For $k_{\ell j}=0$ this is the identity. If $N$ is the count, then $h_{\ell j}\le(h_{\ell j}-\epsilon n)+n\Pr(N\ge k_{\ell j})$ because $N\le n$. The projector therefore retains at least a fraction $\epsilon$ of $\norm{a_\ell}^2$. It annihilates $e_x=\bigotimes_r e_{x_r}$ whenever the word $x$ has fewer than $k_{\ell j}$ letters different from $j$. These projections are used only in the estimate.
 
 \sub{A weighted cut}
 Take $\lambda=(0,2/3,1/3)^t$. Then $\lambda^t V=(4,4,1)/3$ and $\lambda^t W=(2,2,5)/3$. The cheapest source letter is $j=2$. Cyclically rotating the weights gives all three possible cheapest letters, and the target price in each orientation is $2/3+f_j$.

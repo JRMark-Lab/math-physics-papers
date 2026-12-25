@@ -12,7 +12,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\color{sea}\textbf{MPN 004}\quad\color{muted}Quantum information}
 \fancyhead[R]{\sffamily\small\color{muted}J. R. Ma\quad / \quad 25 December 2026}
-\fancyfoot[L]{\sffamily\footnotesize\color{muted}Math \& Physics Notes\quad / \quad Research note v1.1\quad / \quad Not peer reviewed}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Math \& Physics Notes\quad / \quad Research note v1.2\quad / \quad Not peer reviewed}
 \fancyfoot[R]{\sffamily\small\color{ink}\thepage}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5.5pt plus 1pt minus 1pt}
@@ -63,7 +63,7 @@ They sum to zero and have pairwise overlap $-1/2$. For $m\ge1$ set $L=3m$, read 
 \]
 
 \sub{Task}
-The laboratories receive $\Omega_+^{\otimes n}$. Local operations on whole legs, local ancillas and classical communication are free, including joint operations on all copies. Each extra Bell pair and each qubit sent between two laboratories costs one unit. A protocol announces success with probability $P>0$. Its cost $B$ is the largest number of units used on a successful record. We write $F$ for the squared fidelity with $\Omega_-^{\otimes n}$ conditional on success, and require $1-F\le2^{-\alpha n}$ for a fixed $\alpha>0$. Let $B_\alpha(n,L;P_0)$ be the least cost among protocols with $P\ge P_0$.
+The laboratories receive $\Omega_+^{\otimes n}$. Local operations on whole legs, local ancillas and classical communication are free, including joint operations on all copies. Each extra Bell pair and each qubit sent between two laboratories costs one unit. A protocol has finitely many rounds and outcomes. It announces success with probability $P>0$. Its cost $B$ is the largest number of units used on a successful record. We write $F$ for the squared fidelity with $\Omega_-^{\otimes n}$ conditional on success, and require $1-F\le2^{-\alpha n}$ for a fixed $\alpha>0$. Let $B_\alpha(n,L;P_0)$ be the least cost among protocols with $P\ge P_0$.
 
 \sub{Result}
 All logarithms are to base two. The answer involves the relative entropy of a biased coin to one with bias $1/3$,
@@ -140,7 +140,7 @@ which hold for all $c$ because the fractions sum to one.
 \end{figure}
 
 \sub{Why many copies are cheaper than one}
-Consider the pure target string $y=00\cdots0$ with $t=(2,0,1)$. A single copy has only the three corners of the source triangle at its disposal. From $(1,0,2)$, matching 0 is short of $m$ singlets on each edge, and all surplus sits on matching 2. Surplus on one matching alone cannot be converted into the missing pairs, because its two edges do not connect the ends of a missing edge. The price is $2m=2L/3$ \cite{mpn2}. With many copies one may combine this string with a source string that uses branch 0 in a third of the copies and branch 2 in the rest. The average is $s=(4/3,1/3,4/3)$. The shortage on matching 0 falls to $2m/3$ per copy and edge, and the surplus is $m/3$ on each edge of the two other matchings. Those four edges form a closed loop through all four laboratories, and entanglement swapping around the loop produces missing pairs. The price becomes $m=L/3$ per copy.
+Consider the pure target string $y=00\cdots0$ with $t=(2,0,1)$. A single copy has only the three corners of the source triangle at its disposal. From $(1,0,2)$, matching 0 is short of $m$ singlets on each edge, and all surplus sits on matching 2. Surplus on one matching alone cannot be converted into the missing pairs, because its two edges do not connect the ends of a missing edge. To leading order the price is $2m=2L/3$ \cite{mpn2}. With many copies one may combine this string with a source string that uses branch 0 in a third of the copies and branch 2 in the rest. The average is $s=(4/3,1/3,4/3)$. The shortage on matching 0 falls to $2m/3$ per copy and edge, and the surplus is $m/3$ on each edge of the two other matchings. Those four edges form a closed loop through all four laboratories, and entanglement swapping around the loop produces missing pairs. The price becomes $m=L/3$ per copy.
 
 \sub{Role of the error}
 In the target, branch $k$ occurs in about a third of the copies. Strings with $f_k\ge p$ carry a weight close to $2^{-nD(p)}$. An error $2^{-\alpha n}$ allows a protocol to omit them if $D(p)>\alpha$ and rules this out if $D(p)<\alpha$. The most expensive strings that must still be produced have $f_k$ close to $p_\alpha$.
@@ -166,7 +166,7 @@ Then every protocol with success probability $P>0$ and $1-F\le2^{-\alpha n}$ has
 If $D(p)<\alpha$, first choose $L$ so large that $\eta_L<\alpha-D(p)$. Since $p_n\to p$, condition \eqref{cond} then holds for all large $n$ at this $L$. The protocol may choose where to place its resources depending on earlier outcomes.
 
 \sub{Records}
-A protocol has finitely many rounds and outcomes. Refine every successful record until it fixes all local Kraus outcomes and all local randomness, take local ancillas pure, and expand discarded local registers in a product basis. The refined successful records $l$ correspond to linear maps $K_l$ on the four legs with $\sum_lK_l^\dagger K_l\le I$. The map $K_l$ already includes the charged Bell pairs used along the record. With $T=\Omega_-^{\otimes n}$ write
+Refine every successful record until it fixes all local Kraus outcomes and all local randomness, take local ancillas pure, and expand discarded local registers in a product basis. The refined successful records $l$ correspond to linear maps $K_l$ on the four legs with $\sum_lK_l^\dagger K_l\le I$. The map $K_l$ already includes the charged Bell pairs used along the record. With $T=\Omega_-^{\otimes n}$ write
 \begin{equation}\label{split}
  R_l=K_l\Omega_+^{\otimes n}=c_lT+e_l,\quad e_l\perp T,\qquad
  \sum_l\abs{c_l}^2=PF,\quad\sum_l\norm{e_l}^2=P(1-F).
@@ -373,7 +373,7 @@ Then
 \]
 \end{corollary}
 \begin{proof}
-Take $p\in(2/3,1)$ with $D(p)<\alpha$, then $L$ large and $n$ large, so that Theorem \ref{conv} applies. Divide \eqref{finite} by $nL=3nm$ and solve for the success exponent,
+If $\alpha\le1/3$, then $\Delta_\alpha=0$ and $c<0$. No protocol has negative cost, so there is nothing to prove. Otherwise take $p\in(2/3,1)$ with $D(p)<\alpha$, then $L$ large and $n$ large, so that Theorem \ref{conv} applies. Divide \eqref{finite} by $nL=3nm$ and solve for the success exponent,
 \[
  \frac{1}{nL}\log\frac1P\ \ge\ \frac23\left[\frac{3p-2}{3}-\frac{B}{nL}-\frac{6}{L}-\frac{6}{nL}\right].
 \]
@@ -383,7 +383,7 @@ Take the limits in $n$ and then $L$, and let $p\uparrow p_\alpha$.
 For an exact output without any extra entanglement the exponent is at least $2/9$ per copy and rung. The corollary is a necessary condition. We do not construct protocols that attain this exponent.
 
 \sub{Scope}
-The protocol succeeds with a probability that is exponentially small in $n$ but not in $nL$. A constant success probability is covered by the lower bound, and whether it can be reached at the same leading cost is not addressed. The steps that lose probability are the choice of source branches and the erasure of the label. The cost is defined for four laboratories that each control a whole leg. If operations between legs on the same rung were free, one layer of them would interchange the two states.
+The protocol succeeds with a probability that is exponentially small in $n$ at fixed $L$, with an exponent per copy that does not grow with $L$. A constant success probability is covered by the lower bound, and whether it can be reached at the same leading cost is not addressed. The steps that lose probability are the choice of source branches and the erasure of the label. The cost is defined for four laboratories that each control a whole leg. If operations between legs on the same rung were free, one layer of them would interchange the two states.
 
 \sub{Comparison with one copy}
 For one copy the exact price is $2L/3+O(1)$ at a fixed success threshold up to $1/144$, and the lower bound there tolerates a constant error \cite{mpn2}. Averaging over branches needs several copies and is absent there. For many copies at thresholds $P_0\le2^{-8n}$, a small constant error does not suffice for a price linear in $L$. If $\alpha<1/3$, Theorem \ref{ach} with $p'=2/3$ converts them, for $L$ large and then $n$ large, at a cost $17n+18m+9$, which is at most $17/L+o(1)$ per copy and rung as $n\to\infty$, with $P\ge2^{-8n}$ and an error that tends to zero.

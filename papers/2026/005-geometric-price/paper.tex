@@ -12,7 +12,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\color{sea}\textbf{MPN 005}\quad\color{muted}Quantum information}
 \fancyhead[R]{\sffamily\small\color{muted}J. R. Ma\quad / \quad 25 December 2026}
-\fancyfoot[L]{\sffamily\footnotesize\color{muted}Math \& Physics Notes\quad / \quad Research note v1.1\quad / \quad Not peer reviewed}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Math \& Physics Notes\quad / \quad Research note v1.2\quad / \quad Not peer reviewed}
 \fancyfoot[R]{\sffamily\small\color{ink}\thepage}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5.5pt plus 1pt minus 1pt}
@@ -65,7 +65,7 @@ $d_0=[AB][CD]$, $d_1=[AC][DB]$, $d_2=[AD][BC]$. These unit vectors have pairwise
 Exchanging $C$ and $D$ maps $\Omega_+$ to $\Omega_-$ up to a sign. The task below is therefore an exchange of two parties' systems assisted by the other two.
 
 \sub{Task}
-Each laboratory acts on its whole leg in all $n$ copies of $\Omega_+$. Local operations and classical communication are free. Each preshared Bell pair and each transmitted qubit costs one unit, on any of the six links, and no other shared resource is available. A protocol has cost $\cost$ if no successful classical record uses more than $\cost$ units. Its total success probability $P$ need only be positive. Conditional on success the output $\rho$ satisfies
+Each laboratory acts on its whole leg in all $n$ copies of $\Omega_+$. Local operations and classical communication are free. Each preshared Bell pair and each transmitted qubit costs one unit, on any of the six links, and no other shared resource is available. A protocol has finitely many rounds, and finitely or countably many classical records. It has cost $\cost$ if no successful classical record uses more than $\cost$ units. Its total success probability $P$ need only be positive. Conditional on success the output $\rho$ satisfies
 \[
  \bra{\Omega_-^{\otimes n}}\,\rho\,\ket{\Omega_-^{\otimes n}}\ge1-2^{-\alpha n},\qquad \alpha>0 .
 \]
@@ -105,7 +105,7 @@ Let $J=\{A,B,C,D\}$. A tensor on $J$ has one finite-dimensional complex space pe
 \begin{equation}\label{eq:sum}
  \log_2\varphi\Bigl(\sum_{j=1}^lX_j\Bigr)\le\max_j\log_2\varphi(X_j)+\log_2l ,
 \end{equation}
-even when the terms cancel.
+even when the terms cancel, with $\log_20=-\infty$.
 
 \sub{Distances}
 The numbers $d_\varphi(a,b)=\log_2\varphi(\Phi_{ab})$ form a pseudometric on $J$. The triangle inequality holds because two wires with a common end can be joined there into one. A wire is a restriction of $G_2$, so $d_\varphi\le1$. Conversely, equating the bits that meet at each vertex of a path through all four parties turns its three wires into $G_2$. The total length of such a path is therefore at least one. The six links split into the paths $A$--$B$--$C$--$D$ and $C$--$A$--$D$--$B$, which gives
@@ -141,7 +141,7 @@ The upper bound also uses a theorem of Strassen in the form reviewed by Zhou \ci
 \textup{(b)} If $0\ne R\le\Omega_+^{\otimes n}\otimes W$ for a product $W$ of $b$ wires, some protocol of cost $b$ outputs $R/\norm R$ with positive probability.
 \end{lemma}
 \begin{proof}
-(a) Protocols have finitely or countably many records. Refine each successful record so that it contains the outcome of every local Kraus operator and a product-basis outcome for every discarded register. The conditional output is then a mixture of normalized pure outputs, and fidelity with $T$ is linear in this mixture. One refined record $r$ therefore has fidelity at least $1-\varepsilon$. On this record the links used are fixed. A preshared pair is a wire up to a scalar. Sending a qubit from $a$ to $b$ equals supplying $\Phi_{a'b}$ and contracting the qubit with $a'$ against $\bra{00}+\bra{11}$ at $a$. All wires can be supplied at the start. What remains on the record is a product of linear maps, one at each party.
+(a) Refine each successful record so that it contains the outcome of every local Kraus operator and a product-basis outcome for every discarded register. The conditional output is then a mixture of normalized pure outputs, and fidelity with $T$ is linear in this mixture. One refined record $r$ therefore has fidelity at least $1-\varepsilon$. On this record the links used are fixed. A preshared pair is a wire up to a scalar. Sending a qubit from $a$ to $b$ equals supplying $\Phi_{a'b}$ and contracting the qubit with $a'$ against $\bra{00}+\bra{11}$ at $a$. All wires can be supplied at the start. What remains on the record is a product of linear maps, one at each party.
 
 (b) Rescale each of the four local maps to a contraction $M_v$. Each laboratory performs the measurement $\{M_v,(\one-M_v^\dagger M_v)^{1/2}\}$ on its share. The probability that all four report the first outcome is positive.
 \end{proof}
@@ -270,7 +270,7 @@ The word depends on $k$, but $R$ and the numbers $b_e$ do not. Every link takes 
 If $p_\alpha\le2/3$, the lower bound in Theorem \ref{thm:main} is trivial. Otherwise take any $p\in(\frac23,p_\alpha)$. Then $\Dbin p<\alpha$ and the condition of Proposition \ref{prop:lower} holds for all large $L$. Let $n\to\infty$, then $L\to\infty$, then $p\uparrow p_\alpha$. This proves $\lim_L\liminf_n\ge\Delta_\alpha/6$, read as a lower limit in $L$.
 
 \sub{Why this rectangle}
-All even permutations of the laboratories fix $\Omega_+$ and $\Omega_-$, and they act transitively on the six links. Under Hypothesis \ref{hyp:corr}, averaging over them turns any placement at four distinct points of the plane into a lower bound with leading coefficient $2\,\Gamma(q,\ell)/\Sigma$, where $q$ has largest entry $p$ and equal other entries. Proposition \ref{prop:gain} shows that the maximum over Euclidean placements is $(3p-2)/6$ and that it is attained only by the $3:4:5$ rectangle. Under Hypothesis \ref{hyp:curv} the same inequality holds for the distances of every spectral point, which is the starting point of the upper bound.
+All even permutations of the laboratories fix $\Omega_+$ and $\Omega_-$, and they act transitively on the six links. Under Hypothesis \ref{hyp:corr}, averaging over them turns any placement at four distinct points of the plane into a lower bound with leading coefficient $2\,\Gamma(q,\ell)/\Sigma$, where $q$ has largest entry $p$ and equal other entries. This uses Lemma \ref{lem:word} for words in which the other two letters occur equally often up to one. Such words make up at least a fraction $1/(n-s+1)$ of $S_i$, so the proof of the lemma applies to them with one more polynomial factor. Proposition \ref{prop:gain} shows that the maximum over Euclidean placements is $(3p-2)/6$ and that it is attained only by the $3:4:5$ rectangle. Under Hypothesis \ref{hyp:curv} the same inequality holds for the distances of every spectral point, which is the starting point of the upper bound.
 
 \section{Upper bound}\label{sec:upper}
 

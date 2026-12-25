@@ -1,6 +1,6 @@
 # One matrix product state for every short interval of a gapped chain
 
-J. R. Ma · **MPN-003** · Quantum many-body physics · Version 1.1 · 25 December 2026 · Not peer reviewed
+J. R. Ma · **MPN-003** · Quantum many-body physics · Version 1.2 · 25 December 2026 · Not peer reviewed
 
 [Read the paper](paper.pdf) · [LaTeX](paper.tex) · [Finite checks](checks/verify.py) · [BibTeX](cite.bib) · [Collection](../../../README.md)
 
@@ -20,5 +20,6 @@ It does not check the two cited lemmas, the general inequalities or the limits o
 
 ## Version history
 
+- **1.2** · 25 December 2026 · Clarifications after an independent AI-assisted rederivation of all theorems. The case of one retained label is treated explicitly in the upper bound for the XX chain, and two phrases in the lower bound are made precise. The theorems are unchanged.
 - **1.1** · 25 December 2026 · Author name added. The text and the theorems are unchanged.
 - **1.0** · 25 December 2026 · Initial AI-assisted research note. Before release a separate AI-assisted review rederived the argument line by line. No human expert has reviewed it. [Build, citation and authorship details](../../../GUIDE.md).
