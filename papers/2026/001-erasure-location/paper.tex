@@ -12,7 +12,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\color{sea}\textbf{MPN 001}\quad\color{muted}Quantum information}
 \fancyhead[R]{\sffamily\small\color{muted}JRMark-Lab\quad / \quad 25 December 2026}
-\fancyfoot[L]{\sffamily\footnotesize\color{muted}Math \& Physics Notes\quad / \quad Research note v1.0\quad / \quad Not peer reviewed}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Math \& Physics Notes\quad / \quad Research note v1.1\quad / \quad Not peer reviewed}
 \fancyfoot[R]{\sffamily\small\color{ink}\thepage}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5.5pt plus 1pt minus 1pt}
@@ -95,14 +95,14 @@ where $u=(-1/2)^L$ and $Z=3+6u$. Interchanging laboratories $C,D$ reverses the t
 \sub{Resources and limits}
 Start with $n$ copies of $\Omega_+$. In each copy, trace out one spin on each of $A,B,C$ at known positions among the first $2m$ rungs. The positions are distinct in the spread case and coincide in the clustered case. The laboratories have no access to the environment. Each controls one entire leg across all copies. Local operations and classical communication are free. Each extra shared Bell pair and each qubit sent between laboratories costs one unit. There is no other shared resource.
 
-Let $B$ be the maximum total cost on any classical record. The protocol must return an unconditional state $\rho$ on all the spins satisfying
+Let $B$ be the maximum total cost on any classical record, where shared randomness counts as part of the record. The protocol must return an unconditional state $\rho$ on all the spins satisfying
 \[
  T=\Omega_-^{\otimes n},\qquad 1-\bra{T}\rho\ket{T}\le 2^{-n/3}.
 \]
 For either loss pattern, minimize $B/(nL)$ over protocols. The bars in (1) mean iterated upper and lower limits, first $n\to\infty$ and then $m\to\infty$. All logarithms are base two unless written $\ln$.
 
 \sub{Counting Bell pairs}
-Order the matchings by $d_2,d_1,d_0$. On each of its two edges count the number of singlets in units of $m$. The columns for $X_j$ and for the relabelled target $\widetilde Y_j=Y_{j-1}$ are
+Order the matchings by $d_2,d_1,d_0$. On each of its two edges count the number of singlets in units of $m$. For a word $x=x_1\cdots x_n$ write $X_x=\bigotimes_r X_{x_r}$, and similarly for $\widetilde Y_x$. The columns for $X_j$ and for the relabelled target $\widetilde Y_j=Y_{j-1}$ are
 \[
  V=\begin{pmatrix}0&1&2\\1&2&0\\2&0&1\end{pmatrix},
  \qquad W_{ij}=2-V_{ij}. \tag{2}
@@ -115,7 +115,7 @@ For instance $X_0$ carries $2m$ copies of $[AB]$ and $m$ copies of $[AC]$. For a
 First give each laboratory an orthogonal register for the label $j$. With this register the normalized source is $3^{-1/2}\sum_j\ket{j}^{\otimes4}X_j$. The label in this expression must remain coherent. Measuring it could destroy the interference needed at the output.
 
 \sub{Attaching the label}
-Collect $b=\lceil\sqrt L\rceil$ intact untwisted rungs at $A$. For $r_j=d_j^{\otimes b}$ the Gram matrix has diagonal one and off-diagonal $(-1/2)^b$. Denote its extreme eigenvalues by $\lambda_-,\lambda_+$. Then
+Collect $b=\lceil\sqrt L\rceil$ intact untwisted rungs at $A$. For large $L$ there are at least $2m-3\ge b$ of them. For $r_j=d_j^{\otimes b}$ the Gram matrix has diagonal one and off-diagonal $(-1/2)^b$. Denote its extreme eigenvalues by $\lambda_-,\lambda_+$. Then
 \[
  1-2^{1-b}\le\lambda_-\le\lambda_+\le1+2^{1-b}.
 \]
@@ -124,7 +124,7 @@ $r_j\mapsto\sqrt{\lambda_-}\,r_j\ket{j}^{\otimes4}$.
 It is a contraction since the squared norm of a linear combination of the $r_j$ is at least $\lambda_-$ times the squared norm of its coefficient vector. Extend it by zero and complete it with a failure operator. Send the registers and spins to their laboratories. Even in a purification of the erased input the success probability is $3\lambda_-/Z$, since the labels are orthogonal and each branch is normalized.
 
 \sub{Repair}
-At a rung with one spin missing, the lost spin is half of a singlet. Gather the other three spins at $A$. Controlled by $j$, send the lost spin's partner to a fixed slot by a permutation, put the remaining singlet in a fixed order and correct the known phase. The joint state of those three spins and the inaccessible spin is now independent of $j$. Discard the three accessible spins and prepare a fresh rung $d_j$ coherently. Apply this to the three affected rungs. The cost per copy is $O(1)$ beyond the label operation.
+At a rung with one spin missing, the lost spin is half of a singlet. Gather the other three spins at $A$. Controlled by $j$, send the lost spin's partner to a fixed slot by a permutation, put the remaining singlet in a fixed order and correct the known phase. The three gathered spins and the inaccessible spin are now in a fixed pure state that factors off, so nothing about $j$ remains in it. Discard the three accessible spins and prepare a fresh rung $d_j$ coherently. Apply this to the three affected rungs. The cost per copy is $O(1)$ beyond the label operation.
 
 \sub{Removing the label}
 At the target, gather the labels and $b$ untwisted rungs. Use the contraction $r_j\ket{j}^{\otimes4}\mapsto r_j/\sqrt{\lambda_+}$, with the target labels permuted back to their physical indices. Its success probability on the ideal labelled target is $Z/(3\lambda_+)$. Both failure probabilities are $O(2^{-b})$.
@@ -151,7 +151,7 @@ To order the radii, put $a(v)=e^v/(2+e^v)$. The derivative of the binary diverge
 \[
  a(v)(1-a(v))=[4\cosh^2((v-\ln 2)/2)]^{-1}
 \]
-is larger at $v$ than at $-v$. Thus at equal divergence the positive parameter has smaller magnitude than the negative one. The derivative of $p_s+q_s$ is $\ln 2$ times the sum of their reciprocals, hence positive. The sum starts at $2/3$, which proves the claimed ordering.
+is larger at $v$ than at $-v$. Thus at equal divergence the positive parameter has smaller magnitude than the negative one. Let $v_+>0>v_-$ be the parameters of $p_s$ and $q_s$. The derivative of $p_s+q_s$ in $s$ is $\ln2\,(1/v_++1/v_-)$, which is positive because $v_+<|v_-|$. The sum starts at $2/3$ and increases with $s$, which proves the claimed ordering and shows that the right side of (3) below increases with $s$.
 
 For $I(f)=s$, project $2\uu-f$ radially onto the inner disk, leaving interior points fixed. The resulting $g$ satisfies $I(g)\le I(f)$. Each row of $V$ minus $\one^t$ has norm $\sqrt2$, so the radial gap gives
 \[
@@ -160,7 +160,7 @@ For $I(f)=s$, project $2\uu-f$ radially onto the inner disk, leaving interior po
 Take $g=f$ at the centre.
 
 \sub{Making a coupling}
-Fix $1/3<\beta<\log_2(3/2)$ and $c_0>\sqrt3(p_\beta+q_\beta-2/3)$. On each side retain types with $I\le\beta$ and renormalize. The discarded weight is at most $(n+1)^3 2^{-n\beta}$ by the multinomial bound. For some small $s_0>0$, any two central types with $I\le s_0$ have $d<c_0$ by continuity.
+Fix $1/3<\beta<\log_2(3/2)$ and $c_0>\sqrt3(p_\beta+q_\beta-2/3)$. On each side retain types with $I\le\beta$ and renormalize. The retained set is the same on both sides. The discarded weight is at most $(n+1)^3 2^{-n\beta}$ by the multinomial bound. For some small $s_0>0$, any two central types with $I\le s_0$ have $d<c_0$ by continuity.
 
 \newpage
 \heading{4}{Coherent conversion at bounded cost}
@@ -177,7 +177,7 @@ Give each of the six edges $\lceil nLc_0/6\rceil+2$ extra Bell pairs. In units o
 Every two sum to $c_0-[V(g+f-2\uu)]_k>0$, where $k$ is the remaining index. If one matching is short by $r$ pairs on each edge, each of the other four edges has at least $r$ spare pairs. These four edges form a cycle. Send half the demand for each missing diagonal along each of its two length-two paths by entanglement swapping. Rounding consumes at most two extra pairs per edge.
 
 \sub{Keeping the words coherent}
-Given $x$, laboratory $A$ prepares amplitudes $\sqrt{\pi_{xy}/\pi_x}$ and sends computational-basis copies of $y$ to the other laboratories. The labels control all local permutations and corrections. In a fixed public list of measurement slots, a swap produces a uniform two-bit Bell result. An unused pair measured at the two ends in the $Z$ and $X$ bases also gives two uniform bits. Inactive slots use local fair bits with the same senders. For each outcome, rotate measured registers to zero, correct Pauli errors and cancel the known branch phase, controlled by the labels. Each complete transcript then has the same amplitude in every branch. There is no residual record of which route was used.
+Given $x$, laboratory $A$ prepares amplitudes $\sqrt{\pi_{xy}/\pi_x}$ and sends computational-basis copies of $y$ to the other laboratories. The labels control all local permutations and corrections. In a fixed public list of measurement slots, a swap produces a uniform two-bit Bell result. For an unused pair, one end is measured in the $Z$ basis and the other in the $X$ basis, and the outcomes are independent uniform bits. The list of slots has a fixed length, the same for all $(x,y)$. Inactive slots use local fair bits with the same senders. For each outcome, rotate measured registers to zero, correct Pauli errors and cancel the known branch phase, controlled by the labels. Each complete transcript then has the same amplitude in every branch. There is no residual record of which route was used.
 
 Gather the old labels at $A$. Given $y$, their state has known amplitudes $\sqrt{\pi_{xy}/\pi_y}$ and can be unitarily reset. The cost of communicating labels is $O(n)$. This realizes the exact conversion on the truncated states. Extend the protocol trace preservingly on other inputs.
 
@@ -208,7 +208,7 @@ Refine the protocol into Kraus records $\ell$, including local discarded systems
 \]
 The error is orthogonal to $T$ on the output spins. For $a_\ell\ne0$, let $h_{\ell j}$ be the expected number of factors orthogonal to $e_j$ in the normalized environment state $a_\ell/\norm{a_\ell}$. The frame identity gives $\sum_j h_{\ell j}=3n/2$.
 
-Fix $0<\epsilon<1/2$. Project the environment onto at least $k_{\ell j}=\max(0,\lceil h_{\ell j}-\epsilon n\rceil)$ such factors. This projector retains squared weight at least $\epsilon$, since the count is at most $n$. It annihilates $e_x=\bigotimes_r e_{x_r}$ whenever the word $x$ has fewer than $k_{\ell j}$ letters different from $j$. These projections are used only in the estimate.
+Fix $0<\epsilon<1/2$. Project the environment onto at least $k_{\ell j}=\max(0,\lceil h_{\ell j}-\epsilon n\rceil)$ such factors. If $N$ is the count, then $h_{\ell j}\le(h_{\ell j}-\epsilon n)+n\Pr(N\ge k_{\ell j})$ because $N\le n$. The projector therefore retains at least a fraction $\epsilon$ of $\norm{a_\ell}^2$. It annihilates $e_x=\bigotimes_r e_{x_r}$ whenever the word $x$ has fewer than $k_{\ell j}$ letters different from $j$. These projections are used only in the estimate.
 
 \sub{A weighted cut}
 Take $\lambda=(0,2/3,1/3)^t$. Then $\lambda^t V=(4,4,1)/3$ and $\lambda^t W=(2,2,5)/3$. The cheapest source letter is $j=2$. Cyclically rotating the weights gives all three possible cheapest letters, and the target price in each orientation is $2/3+f_j$.
@@ -226,7 +226,7 @@ For every surviving source word $x$ of type $g$, $\lambda^t Vg\ge 1/3+k_{\ell j}
 \[
  mn[(Vg)_i-(Wf)_i]-b_{\ell i}/2\ \ge\ M=mn(1/6-t-c-\epsilon-o_n(1)).
 \]
-Erasing a rung can only reduce the branch rank. Each transmitted qubit or supplied Bell pair across a cut increases it by at most a factor of two. The target word $\widetilde Y_y$ has flat Schmidt spectrum on that cut. Projection onto the source Schmidt support therefore bounds $|\langle\widetilde Y_y|K_\ell X'_x\rangle|$ by $2^{-M}\norm{K_\ell X'_x}$.
+Erasing a rung can only reduce the branch rank. Each transmitted qubit or supplied Bell pair across a cut increases it by at most a factor of two. The target word $\widetilde Y_y$ has flat Schmidt spectrum on that cut. Projection onto the Schmidt support of $K_\ell X'_x$ therefore bounds $|\langle\widetilde Y_y|K_\ell X'_x\rangle|$ by $2^{-M}\norm{K_\ell X'_x}$.
 
 Let $H$ be the joint Euclidean norm over $\ell\in J,y\in\mathcal A$ of
 $(\bra{\widetilde Y_y}\otimes P_\ell)R_\ell$. Each target word has overlap $[(1+2u)/3]^{n/2}$ with $T$, and the full word Gram matrix has norm at most $(1+2|u|)^n$. Hence

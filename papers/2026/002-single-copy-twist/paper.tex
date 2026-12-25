@@ -12,7 +12,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\color{sea}\textbf{MPN 002}\quad\color{muted}Quantum information}
 \fancyhead[R]{\sffamily\small\color{muted}JRMark-Lab\quad / \quad 25 December 2026}
-\fancyfoot[L]{\sffamily\footnotesize\color{muted}Math \& Physics Notes\quad / \quad Research note v1.0\quad / \quad Not peer reviewed}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Math \& Physics Notes\quad / \quad Research note v1.1\quad / \quad Not peer reviewed}
 \fancyfoot[R]{\sffamily\small\color{ink}\thepage}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5.5pt plus 1pt minus 1pt}
@@ -82,7 +82,9 @@ The coefficient follows from a branchwise rank bound and an explicit coherent pr
 \newpage
 \heading{1}{Identical spectra and a costly exchange}
 
-One-shot state exchange asks how much entanglement two users consume when they exchange their systems \cite{qse}. Quantum state rotation extends the task to several users \cite{rotation}. A known common subspace can reduce the cost of a nonlocal swap \cite{qui}. Here $A$ and $B$ both help $C$ and $D$ exchange their legs. We charge resources on every link, including links to the helpers. We allow a heralded outcome and keep its probability in the lower bound.
+Equal cut spectra already say something about conversions that always succeed. If two pure states have equal entropy at each single party, they are either related by local unitaries or cannot be converted into each other exactly and with certainty by local operations and classical communication \cite{bprst}. Kempe proved the corresponding statement for isospectral single-party states \cite{kempe}. The states $\Omega_\pm$ fall in the second class for $m\ge2$, because inequality (1) below fails there at $B=0$ and $P=1$. Equal cut data can also hide a loss at the level of many copies. Two recent unrefereed examples are an exchange of two parties that preserves all cut ranks \cite{xing}, and a pair of four-party states with the cyclic pattern used here, but with orthogonal branch labels, whose Schmidt spectra agree on all seven cuts \cite{houl}. Both bound exact conversion rates. We ask instead how much entanglement one copy needs, for conversions that may fail.
+
+One-shot state exchange asks how much entanglement two users consume when they exchange their systems \cite{qse}. The cost can be positive even when the two exchanged reduced states are identical, as an example after Theorem 5 of that paper shows. Quantum state rotation extends the task to several users \cite{rotation}. A known common subspace can reduce the cost of a nonlocal swap, and a referee who holds part of the state can assist the exchange \cite{qui}. In that referee-assisted setting the entanglement shared with the referee is free and the cost is an asymptotic rate. Here $A$ and $B$ both help $C$ and $D$ exchange their legs. We charge resources on every link, including links to the helpers. We allow a heralded outcome and keep its probability in the lower bound.
 
 \sub{The symmetry}
 Exchanging $C,D$ fixes $d_0$ and exchanges $d_1,d_2$ up to the same minus sign on all three coverings. It therefore interchanges $\Omega_+,\Omega_-$ up to phase. Cycling $B,C,D$ cycles the three coverings and leaves each superposition invariant. Every cut has a representative under this cycle that is preserved by exchanging $C,D$. For one-versus-three cuts choose $A$ or $B$ alone. For two-versus-two cuts choose $AB|CD$. The Schmidt spectra of the two states thus agree on all seven cuts.
@@ -158,7 +160,7 @@ Both measured rungs are gone. The remaining supply per edge, now in individual B
 \[
 \begin{array}{c|c|c|c}
  y & x &\text{available} &\text{required}\\\hline
- 0 & 2 &(2m,0,2m-1)&(2m,0,m)\\
+ 0 & 2 &(2m,2,2m-1)&(2m,0,m)\\
  1 & 1 &(m,2m,m+1)&(m,2m,0)\\
  2 & 1 &(m,2m,m+1)&(0,m,2m).
 \end{array}
@@ -191,9 +193,13 @@ On active measured registers use the appropriate basis bra followed by preparati
 Measure all four qutrits in the Fourier basis. Keep the 27 outcomes whose sum vanishes modulo three. Each such amplitude vector is $(9\sqrt3)^{-1}\sum_y T_y^-$. The probability of this step is $Z/9$, hence the overall success probability is $1/144$. Together with (1) this proves the claimed single-copy scaling. Joint processing of many copies is a different optimization.
 
 {\footnotesize
-\begin{thebibliography}{3}\setlength{\itemsep}{0pt}
+\begin{thebibliography}{7}\setlength{\itemsep}{0pt}
+\bibitem{bprst} C. H. Bennett, S. Popescu, D. Rohrlich, J. A. Smolin and A. V. Thapliyal, \emph{Exact and asymptotic measures of multipartite pure-state entanglement}, Phys.\ Rev.\ A \textbf{63}, 012307 (2000), Theorem 1, \href{https://arxiv.org/abs/quant-ph/9908073}{arXiv quant-ph/9908073}.
+\bibitem{kempe} J. Kempe, \emph{Multiparticle entanglement and its applications to cryptography}, Phys.\ Rev.\ A \textbf{60}, 910 (1999), \href{https://arxiv.org/abs/quant-ph/9902036}{arXiv quant-ph/9902036}.
+\bibitem{houl} A. Houlberg, \emph{Four-party tensors indistinguishable under every proper grouping have limiting asymptotic conversion rate 13/14}, 14 December 2026, unrefereed, \href{https://doi.org/10.5281/zenodo.25212836}{doi 10.5281/zenodo.25212836}.
+\bibitem{xing} xingzhicn, \emph{A four-party conversion gap beyond bipartition ranks}, 25 November 2026, unrefereed, \href{https://github.com/xingzhicn/four-party-tensor-conversion}{github.com/xingzhicn/four-party-tensor-conversion}.
 \bibitem{qse} Y. Lee, H. Yamasaki, G. Adesso and S. Lee, \emph{One-shot quantum state exchange}, \href{https://arxiv.org/abs/1905.12332}{arXiv 1905.12332}.
 \bibitem{rotation} Y. Lee, H. Yamasaki and S. Lee, \emph{Quantum state rotation}, \href{https://arxiv.org/abs/2009.11539}{arXiv 2009.11539}.
-\bibitem{qui} Y. Lee, J. Bae, H. Yamasaki and S. Lee, \emph{Improved bounds on quantum uncommon information}, Sec.\ VII, \href{https://arxiv.org/abs/2406.14879}{arXiv 2406.14879}.
+\bibitem{qui} Y. Lee, J. Bae, H. Yamasaki and S. Lee, \emph{Improved bounds on quantum uncommon information}, Secs.\ V and VII, \href{https://arxiv.org/abs/2406.14879}{arXiv 2406.14879}.
 \end{thebibliography}}
 \end{document}
