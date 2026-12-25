@@ -1,6 +1,6 @@
 # Math & Physics Papers
 
-[Abstracts](https://jrmark-lab.github.io/math-physics-papers/) · [中文导读](README.zh-CN.md) · [How to reproduce and cite a note](GUIDE.md)
+[Abstracts](https://jrmark-lab.github.io/math-physics-papers/) · [Informal overview](OVERVIEW.md) · [How to reproduce and cite a note](GUIDE.md)
 
 This is a collection of short, AI-assisted research notes in mathematics and physics by J. R. Ma, maintained under the JRMark-Lab account. Each note contains a complete argument, the source used to typeset it, and a small independent check of selected steps. These are working papers without external peer review.
 
