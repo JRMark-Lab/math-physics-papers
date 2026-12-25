@@ -4,6 +4,8 @@
 
 This is a collection of short, AI-assisted research notes in mathematics and physics by J. R. Ma, maintained under the JRMark-Lab account. Each note contains a complete argument, the source used to typeset it, and a small independent check of selected steps. These are working papers without external peer review.
 
+Questions and comments are welcome. Please [open an issue](https://github.com/JRMark-Lab/math-physics-papers/issues).
+
 ## What is here, and how far to trust it
 
 - **Content.** One note on how well matrix product states describe gapped spin chains, and four on the communication cost of rearranging a four-party entangled state.

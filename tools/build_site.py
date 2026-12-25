@@ -66,7 +66,8 @@ def index(ps):
     return page("Math & Physics Papers · JRMark-Lab",
                 f'<meta name="description" content="{e(desc)}">\n<link rel="canonical" href="{SITE}">',
                 f'<h1>Math &amp; Physics Papers</h1>\n<p>{e(desc)}</p>\n'
-                f'<p><a href="{REPO}">Sources, checks and version history</a></p>\n{items}')
+                f'<p><a href="{REPO}">Sources, checks and version history</a></p>\n'
+                f'<p>Questions and comments are welcome. Please <a href="{REPO}/issues">open an issue</a>.</p>\n{items}')
 
 
 def main():
