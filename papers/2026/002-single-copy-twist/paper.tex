@@ -1,0 +1,199 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[margin=1in,headheight=15pt,headsep=18pt,footskip=31pt]{geometry}
+\usepackage{tikz,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{162D44}
+\definecolor{sea}{HTML}{006E69}
+\definecolor{rust}{HTML}{A43F28}
+\definecolor{muted}{HTML}{526678}
+\hypersetup{pdftitle={A linear price for exchanging two legs with identical cut spectra},pdfauthor={JRMark-Lab},pdfsubject={Quantum information, research note MPN-002}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}\textbf{MPN 002}\quad\color{muted}Quantum information}
+\fancyhead[R]{\sffamily\small\color{muted}JRMark-Lab\quad / \quad 25 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Math \& Physics Notes\quad / \quad Research note v1.0\quad / \quad Not peer reviewed}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\newcommand{\heading}[2]{\par\noindent{\sffamily\Large\bfseries\color{sea}#1\quad\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\quad}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\uu}{\mathbf{u}}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\cost}{\mathcal C}
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\fontsize{22}{25}\selectfont A linear price for exchanging two legs\\[2pt] with identical cut spectra\par}
+{\small\color{muted}JRMark-Lab \quad$\cdot$\quad AI-assisted research note \quad$\cdot$\quad MPN-002}
+\medskip
+
+Divide a quantum system among four laboratories. Suppose that every bipartition has exactly the same Schmidt spectrum before and after an exchange. How expensive can the exchange be? We give a family in which reversing the roles of two laboratories costs linearly many qubits, even when the other two help and the protocol can fail with a fixed probability.
+
+\begin{center}
+\begin{tikzpicture}[x=.69cm,y=.59cm,font=\small\sffamily]
+\foreach \s/\j in {0/0,6/1,12/2}{
+\begin{scope}[shift={(\s,0)}]
+\coordinate (A) at (0,2);\coordinate (B) at (2.8,2);
+\coordinate (C) at (0,0);\coordinate (D) at (2.8,0);
+\ifnum\j=0
+\draw[sea,line width=1.6pt] (A)--(B) (C)--(D);
+\fi
+\ifnum\j=1
+\draw[sea,line width=1.6pt] (A)--(C) (B)--(D);
+\fi
+\ifnum\j=2
+\draw[sea,line width=1.6pt] (A)--(D);
+\draw[sea,line width=1.6pt,preaction={draw=white,line width=4pt}] (B)--(C);
+\fi
+\foreach \v in {A,B,C,D}{\node[fill=ink,text=white,circle,inner sep=2.6pt] at (\v) {\v};}
+\node at (1.4,-.95) {$d_{\j}$};
+\end{scope}}
+\end{tikzpicture}
+
+{\footnotesize\color{muted}The three singlet coverings of one rung. Each laboratory holds one spin per rung.}
+\end{center}
+
+\sub{States}
+Write $[AB]=(\ket{0_A1_B}-\ket{1_A0_B})/\sqrt2$ and use the orientations
+$d_0=[AB][CD]$, $d_1=[AC][DB]$, $d_2=[AD][BC]$. These vectors sum to zero and have pairwise overlap $-1/2$. For $m\ge1$, set $L=3m$ and use indices modulo three. Define
+\[
+ T_i^\pm=d_i^{\otimes 2m}\otimes d_{i\pm1}^{\otimes m},\qquad
+ \Omega_\pm=\frac{1}{\sqrt Z}\sum_{i=0}^2 T_i^\pm,\qquad
+ Z=3(1+2u),\quad u=(-1/2)^L.
+\]
+The first $2m$ rungs have a common matching. On the last $m$ rungs the matching advances by one step for $\Omega_+$ and retreats by one step for $\Omega_-$.
+
+\sub{Result}
+Start with one copy of $\Omega_+$. With free local operations and classical communication, charge one unit per extra Bell pair or transmitted qubit. For any fixed success threshold $0<P_0\le1/144$, the minimum worst-case cost on successful records of producing $\Omega_-$ exactly is
+\[
+ \boxed{\displaystyle B_{\min}(P_0)=2m+O_{P_0}(1)=2L/3+O_{P_0}(1).}
+\]
+The coefficient follows from a branchwise rank bound and an explicit coherent protocol. We give a finite-size inequality for approximate outputs as well.
+
+\newpage
+\heading{1}{Identical spectra and a costly exchange}
+
+One-shot state exchange asks how much entanglement two users consume when they exchange their systems \cite{qse}. Quantum state rotation extends the task to several users \cite{rotation}. A known common subspace can reduce the cost of a nonlocal swap \cite{qui}. Here $A$ and $B$ both help $C$ and $D$ exchange their legs. We charge resources on every link, including links to the helpers. We allow a heralded outcome and keep its probability in the lower bound.
+
+\sub{The symmetry}
+Exchanging $C,D$ fixes $d_0$ and exchanges $d_1,d_2$ up to the same minus sign on all three coverings. It therefore interchanges $\Omega_+,\Omega_-$ up to phase. Cycling $B,C,D$ cycles the three coverings and leaves each superposition invariant. Every cut has a representative under this cycle that is preserved by exchanging $C,D$. For one-versus-three cuts choose $A$ or $B$ alone. For two-versus-two cuts choose $AB|CD$. The Schmidt spectra of the two states thus agree on all seven cuts.
+
+\sub{The individual branches}
+Let $s_i$ and $t_j$ count singlets per edge of each matching in $T_i^+$ and $T_j^-$, in units of $m$. The entries are in the order $d_0,d_1,d_2$.
+\[
+\begin{array}{c|c|c}
+ i & s_i & t_i\\ \hline
+ 0 & (2,1,0)&(2,0,1)\\
+ 1 & (0,2,1)&(1,2,0)\\
+ 2 & (1,0,2)&(0,1,2)
+\end{array}
+\]
+Across cut $c$, which groups the endpoints of each edge of matching $c$ together, the source branch has flat nonzero Schmidt spectrum of rank $2^{2m(3-s_{ic})}$. The analogous formula for the target uses $t_{jc}$. Fix the single target branch $Y=T_0^-$. Every source branch has a deficient rank on at least one cut:
+\[
+\begin{array}{c|ccc}
+ i&0&1&2\\\hline
+ \text{chosen cut } c&1&1&2\\
+ s_{ic}-t_{0c}&1&2&1
+\end{array}
+\]
+This choice depends only on the input branch. No measurement identifying that branch is required. The rank comparison will be used separately on each term in a linear expansion.
+
+\sub{Protocol model}
+The laboratories start without shared ancillas apart from the charged pairs. Resource placement may depend on earlier classical outcomes. Let $P>0$ be the total probability of success, $F$ the conditional squared fidelity with $\Omega_-$, and $B$ the maximum cost on a successful record. We count gross consumption, with no credit for unused entanglement.
+
+\newpage
+\heading{2}{A fixed target branch gives a converse}
+
+Set $\kappa=\langle Y|\Omega_-\rangle=\sqrt{(1+2u)/3}$. For $F>1-\kappa^2$, define
+$g=\kappa\sqrt F-\sqrt{(1-F)(1-\kappa^2)}>0$. We claim
+\[
+ B\ \ge\ 2m-\log_2(1/P)-2\log_2\!\left(\frac{3}{\sqrt Z\,g}\right). \tag{1}
+\]
+
+Refine the successful classical records $\ell$ to include all local Kraus outcomes and a product basis for discarded registers. The resulting maps $K_\ell$ obey $\sum_\ell K_\ell^\dagger K_\ell\le I$. Set $R_\ell=K_\ell\Omega_+$. Then $\sum_\ell\norm{R_\ell}^2=P$.
+
+\sub{Upper estimate on the branch amplitude}
+On a fixed record, each unit of resource can multiply the Schmidt rank across the selected cut by at most two. A transmitted qubit can be expanded in a two-element basis, and a shared Bell pair has rank two. Local linear maps cannot raise rank. These statements also hold on each input branch separately.
+
+If a unit vector $Y$ has flat Schmidt coefficients of rank $r_Y$, its squared projection on any $r$-dimensional subspace on one side is at most $r/r_Y$. Apply this to the Schmidt support of $K_\ell T_i^+$ at the cut chosen on the preceding page. We obtain
+\[
+ |\langle Y|K_\ell T_i^+\rangle|\le 2^{-m+B/2}\norm{K_\ell T_i^+}.
+\]
+Take the Euclidean norm over records. The triangle inequality over the three terms in $\Omega_+$ and trace nonincrease on each unit input give
+\[
+ \left(\sum_\ell |\langle Y|R_\ell\rangle|^2\right)^{1/2}
+ \le \frac{3}{\sqrt Z}2^{-m+B/2}. \tag{2}
+\]
+
+\sub{Lower estimate from the requested fidelity}
+Write $R_\ell=c_\ell\Omega_-+e_\ell$ with $e_\ell\perp\Omega_-$. Then $\sum_\ell|c_\ell|^2=PF$ and $\sum_\ell\norm{e_\ell}^2=P(1-F)$. The part of $Y$ orthogonal to $\Omega_-$ has norm $\sqrt{1-\kappa^2}$. The reverse triangle inequality lower bounds the left side of (2) by $\sqrt P\,g$. This proves (1).
+
+In particular, for exact output
+\[
+ B\ge 2m-\log_2(1/P)-2\log_2\!\left(\frac{3}{1+2u}\right).
+\]
+Thus saving $w$ units below $2m$ forces $P\le [3/(1+2u)]^2 2^{-w}$. The bound sums over the full success event and permits an arbitrary number of records.
+
+\newpage
+\heading{3}{A protocol with cost at most $2m+12$}
+
+Laboratory $A$ prepares $3^{-1/2}\sum_y\ket{y}^{\otimes4}$ and sends a qutrit encoded in two qubits to each other laboratory. This costs six units. Supply $m$ Bell pairs per edge of matching 0, two per edge of matching 1 and one per edge of matching 2. The total cost is $6+2m+4+2$.
+
+\sub{Filtering}
+Use $y$ as a coherent control. For target labels $y=0,1,2$ select source branches $x=2,1,1$, respectively. On an untwisted rung a computational bra with zeros on $A$ and its partner in matching $k$, and ones elsewhere, annihilates $d_k$. Its amplitude on each other covering has modulus $1/2$. Use two untwisted rungs to annihilate the two unwanted source branches, one on each rung.
+
+Each laboratory applies the designated local bra controlled by its own label and announces only success or failure. The successful map resets the measured register to a fixed state. Conditioned on all successes, the selected amplitude has modulus $1/4$ for every $y$. Correct its sign with a diagonal operation at $A$. Orthogonality of the labels gives success probability $1/(16Z)$.
+
+\sub{Inventory after the filter}
+Both measured rungs are gone. The remaining supply per edge, now in individual Bell pairs and including all extra pairs, is
+\[
+\begin{array}{c|c|c|c}
+ y & x &\text{available} &\text{required}\\\hline
+ 0 & 2 &(2m,0,2m-1)&(2m,0,m)\\
+ 1 & 1 &(m,2m,m+1)&(m,2m,0)\\
+ 2 & 1 &(m,2m,m+1)&(0,m,2m).
+\end{array}
+\]
+The first two rows require only local rearrangement and disposal of surplus pairs. In the last row each of $AD,BC$ needs $r=m-1$ additional pairs. Each of $AB,CD,AC,DB$ has $m$ spare pairs. For $AD$ use paths $ABD$ and $ACD$. For $BC$ use $BAC$ and $BDC$. Give the first path in each pair $\lceil r/2\rceil$ requests and the second $\lfloor r/2\rfloor$ requests. The loads on $AB,CD,AC,DB$ are respectively
+\[
+ 2\lceil r/2\rceil,\qquad 2\lfloor r/2\rfloor,\qquad r,\qquad r.
+\]
+All are at most $m$, including for odd $r$. A Bell measurement at each intermediate vertex and a Pauli correction produce the desired pairs. At $m=1$ there is no routing. Local permutations put the retained singlets into the required rung order.
+
+\newpage
+\heading{4}{Keeping the routing coherent}
+
+Different labels call for different numbers of swaps. A transcript that reveals even whether a swap occurred could suppress the interference needed in the final state. We describe the local instruments explicitly.
+
+\sub{Fixed senders and outcome alphabets}
+Reserve a fixed list of slots for every possible swap, followed by slots for each possible disposal. Each swap slot has one sender and a two-bit outcome. Each disposal slot has two specified senders, each reporting one bit. Use local label-controlled permutations to present the correct qubits in each active slot. Bell pairs can be converted to $\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$ by known local unitaries.
+
+For a swap the sender measures the two intermediate halves in the Bell basis. Each outcome has probability $1/4$. For disposal one endpoint measures in $Z$ and the other in $X$. Every joint result again has probability $1/4$. In an inactive slot the same senders generate the same number of uniform bits from fresh local systems.
+
+For precision, for each local reported result $a$ use the single Kraus operator
+\[
+    M_a=\sum_y\proj{y}\otimes M_{a,y}.
+\]
+On active measured registers use the appropriate basis bra followed by preparation of a fixed zero state. On inactive registers use $I/\sqrt{k}$ for $k$ possible local results. These operators satisfy completeness on each label block. Perform the corresponding controlled corrections and reset all spent registers. The known phase of each branch for the announced result can be removed at $A$. Each joint slot contributes amplitude $1/2$ for every label. No auxiliary system retains an activity flag. Thus each transcript gives the same normalized state
+\[
+                 3^{-1/2}\sum_y\ket{y}^{\otimes4}T_y^- .
+\]
+\sub{Removing the label}
+Measure all four qutrits in the Fourier basis. Keep the 27 outcomes whose sum vanishes modulo three. Each such amplitude vector is $(9\sqrt3)^{-1}\sum_y T_y^-$. The probability of this step is $Z/9$, hence the overall success probability is $1/144$. Together with (1) this proves the claimed single-copy scaling. Joint processing of many copies is a different optimization.
+
+{\footnotesize
+\begin{thebibliography}{3}\setlength{\itemsep}{0pt}
+\bibitem{qse} Y. Lee, H. Yamasaki, G. Adesso and S. Lee, \emph{One-shot quantum state exchange}, \href{https://arxiv.org/abs/1905.12332}{arXiv 1905.12332}.
+\bibitem{rotation} Y. Lee, H. Yamasaki and S. Lee, \emph{Quantum state rotation}, \href{https://arxiv.org/abs/2009.11539}{arXiv 2009.11539}.
+\bibitem{qui} Y. Lee, J. Bae, H. Yamasaki and S. Lee, \emph{Improved bounds on quantum uncommon information}, Sec.\ VII, \href{https://arxiv.org/abs/2406.14879}{arXiv 2406.14879}.
+\end{thebibliography}}
+\end{document}

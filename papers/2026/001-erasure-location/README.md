@@ -1,0 +1,21 @@
+# Three spin erasures and the cost of reversing a valence-bond twist
+
+**MPN-001** · Quantum information · Version 1.0 · 25 December 2026 · Not peer reviewed
+
+[Read the paper](paper.pdf) · [LaTeX](paper.tex) · [Finite checks](checks/verify.py) · [BibTeX](cite.bib) · [Collection](../../../README.md)
+
+Three spins are erased in every copy of a four-party state. Erasing one spin on each of three rungs admits a cheaper reversal protocol than erasing all three on the same rung. The proof uses a coherent coupling of empirical label distributions for the upper bound and a projection on the erased system for the converse.
+
+The output is unconditional. The allowed infidelity is $2^{-n/3}$. Costs are normalized by the number of copies and rungs, with the copy limit taken first.
+
+| Quantity | Value |
+| --- | ---: |
+| Smaller binary-divergence root | 0.0547941854 |
+| Upper bound for spread erasures | 0.0949063130 |
+| Lower bound for clustered erasures | 0.1118724813 |
+
+Run `python -I -B checks/verify.py` to verify the local singlet identities, the reduced cross terms, the three-vector frame, the cut prices and the constants. Integer arithmetic certifies the strict separation. The decimal numbers are approximations. The coupling and the asymptotic bounds are proved in the text.
+
+## Version history
+
+- **1.0** · 25 December 2026 · Initial AI-assisted research note. [Build, citation and authorship details](../../../GUIDE.md).

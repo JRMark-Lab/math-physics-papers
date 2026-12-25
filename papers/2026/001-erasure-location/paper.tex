@@ -1,0 +1,247 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[margin=1in,headheight=15pt,headsep=18pt,footskip=31pt]{geometry}
+\usepackage{tikz,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{162D44}
+\definecolor{sea}{HTML}{006E69}
+\definecolor{rust}{HTML}{A43F28}
+\definecolor{muted}{HTML}{526678}
+\hypersetup{pdftitle={Three spin erasures and the cost of reversing a valence-bond twist},pdfauthor={JRMark-Lab},pdfsubject={Quantum information, research note MPN-001}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}\textbf{MPN 001}\quad\color{muted}Quantum information}
+\fancyhead[R]{\sffamily\small\color{muted}JRMark-Lab\quad / \quad 25 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Math \& Physics Notes\quad / \quad Research note v1.0\quad / \quad Not peer reviewed}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\newcommand{\heading}[2]{\par\noindent{\sffamily\Large\bfseries\color{sea}#1\quad\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\quad}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\uu}{\mathbf{u}}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\cost}{\mathcal C}
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\fontsize{22}{25}\selectfont Three spin erasures and the cost of\\[2pt] reversing a valence-bond twist\par}
+{\small\color{muted}JRMark-Lab \quad$\cdot$\quad AI-assisted research note \quad$\cdot$\quad MPN-001}
+\medskip
+
+Four laboratories each hold one leg of a spin ladder. They want to reverse a cyclic change in the pairing of the spins. Before they begin, each of the first three laboratories loses one spin. Does it matter whether the three losses line up?
+
+\begin{center}
+\begin{tikzpicture}[x=.53cm,y=.47cm,font=\small\sffamily]
+\foreach \s/\c/\name in {0/sea/Spread,14/rust/Clustered}{
+\begin{scope}[shift={(\s,0)}]
+\node[anchor=west,text=\c,font=\small\sffamily\bfseries] at (-.85,4.15) {\name};
+\fill[ink!6] (5.55,-.55) rectangle (8.5,3.55);
+\foreach \y/\n in {3/A,2/B,1/C,0/D}{
+\node[left] at (-.2,\y) {\n};
+\draw[muted!55] (0,\y)--(8,\y);
+\foreach \x in {0,...,8}{\fill[ink] (\x,\y) circle (1.7pt);}
+}
+\foreach \a/\b in {1/3,3/2,5/1}{
+\pgfmathtruncatemacro{\xx}{ifthenelse(\s==0,\a,3)}
+\fill[white](\xx,\b) circle(4pt);
+\draw[\c,very thick] (\xx-.15,\b-.17)--(\xx+.15,\b+.17) (\xx-.15,\b+.17)--(\xx+.15,\b-.17);
+}
+\node[below,text=muted,font=\footnotesize\sffamily] at (2.5,-.55) {untwisted};
+\node[below,text=muted,font=\footnotesize\sffamily] at (7,-.55) {twist};
+\end{scope}}
+\end{tikzpicture}
+
+{\footnotesize\color{muted}Crosses mark erased spins. Each column is a rung. The horizontal lines identify laboratories.}
+\end{center}
+
+\textbf{Result.} Even as the fraction of missing spins vanishes, aligning the losses raises the required quantum communication by a positive amount per rung. For the states and accuracy specified below, we obtain
+\[
+ \underbrace{\overline\cost_{\rm spread}\ \le\ \sqrt{3}\,q}_{\text{achievable upper bound }\simeq 0.09491}
+ \quad <\quad
+ \underbrace{\tfrac16-q\ \le\ \underline\cost_{\rm clustered}}_{\text{necessary lower bound }\simeq 0.11187}.
+ \tag{1}
+\]
+Here $q$ is the smaller root of $D_{\rm bin}(q\Vert 1/3)=1/3$ in bits. Equation (1) separates the costs without determining either optimum.
+
+\sub{Why the locations matter}
+A single lost spin has the same reduced state in each of the three pairing patterns. A coherent label lets the laboratories restore the damaged rung at constant cost. Three losses on one rung expose the pairing to the environment. The three possible environment vectors lie in a plane. Their frame identity forces some low-cost input strings to disappear under a suitable projection. A cut bound on what remains gives the second inequality in (1).
+
+\sub{Setting}
+Tensor-network resource theory relates transformations of states to the entanglement carried by their edges \cite{tn}. Asymptotic stochastic conversion can trade resources for a small success probability \cite{jv}. We require a trace-preserving protocol and count all its outcomes. This keeps the role of the erased system explicit.
+
+\newpage
+\heading{1}{The conversion problem}
+
+Write $[AB]=(\ket{0_A1_B}-\ket{1_A0_B})/\sqrt2$ and similarly for other ordered pairs. A rung has four spins. Its three normalized singlet coverings are
+\[
+ d_0=[AB][CD],\qquad d_1=[AC][DB],\qquad d_2=[AD][BC].
+\]
+The orientations give $\sum_j d_j=0$ and $\langle d_i|d_j\rangle=-1/2$ for $i\ne j$. Let $L=3m$, with subscripts read modulo three. Define
+\[
+ X_j=d_j^{\otimes 2m}\otimes d_{j+1}^{\otimes m},\qquad
+ Y_j=d_j^{\otimes 2m}\otimes d_{j-1}^{\otimes m}.
+\]
+The two states are $\Omega_+=\sum_j X_j/\sqrt Z$ and $\Omega_-=\sum_j Y_j/\sqrt Z$,
+where $u=(-1/2)^L$ and $Z=3+6u$. Interchanging laboratories $C,D$ reverses the twist up to a global phase.
+
+\sub{Resources and limits}
+Start with $n$ copies of $\Omega_+$. In each copy, trace out one spin on each of $A,B,C$ at known positions among the first $2m$ rungs. The positions are distinct in the spread case and coincide in the clustered case. The laboratories have no access to the environment. Each controls one entire leg across all copies. Local operations and classical communication are free. Each extra shared Bell pair and each qubit sent between laboratories costs one unit. There is no other shared resource.
+
+Let $B$ be the maximum total cost on any classical record. The protocol must return an unconditional state $\rho$ on all the spins satisfying
+\[
+ T=\Omega_-^{\otimes n},\qquad 1-\bra{T}\rho\ket{T}\le 2^{-n/3}.
+\]
+For either loss pattern, minimize $B/(nL)$ over protocols. The bars in (1) mean iterated upper and lower limits, first $n\to\infty$ and then $m\to\infty$. All logarithms are base two unless written $\ln$.
+
+\sub{Counting Bell pairs}
+Order the matchings by $d_2,d_1,d_0$. On each of its two edges count the number of singlets in units of $m$. The columns for $X_j$ and for the relabelled target $\widetilde Y_j=Y_{j-1}$ are
+\[
+ V=\begin{pmatrix}0&1&2\\1&2&0\\2&0&1\end{pmatrix},
+ \qquad W_{ij}=2-V_{ij}. \tag{2}
+\]
+For instance $X_0$ carries $2m$ copies of $[AB]$ and $m$ copies of $[AC]$. For a word of $n$ labels of empirical distribution $g$, the source counts are $mnVg$ per edge. The corresponding cut $i$ groups the two endpoints of each edge of matching $i$ on the same side. It crosses every edge of the other two matchings. Hence the log Schmidt rank of a source word on this cut is $2mn[3-(Vg)_i]$.
+
+\newpage
+\heading{2}{Restoring three separated losses}
+
+First give each laboratory an orthogonal register for the label $j$. With this register the normalized source is $3^{-1/2}\sum_j\ket{j}^{\otimes4}X_j$. The label in this expression must remain coherent. Measuring it could destroy the interference needed at the output.
+
+\sub{Attaching the label}
+Collect $b=\lceil\sqrt L\rceil$ intact untwisted rungs at $A$. For $r_j=d_j^{\otimes b}$ the Gram matrix has diagonal one and off-diagonal $(-1/2)^b$. Denote its extreme eigenvalues by $\lambda_-,\lambda_+$. Then
+\[
+ 1-2^{1-b}\le\lambda_-\le\lambda_+\le1+2^{1-b}.
+\]
+On the three-dimensional span use the success operator
+$r_j\mapsto\sqrt{\lambda_-}\,r_j\ket{j}^{\otimes4}$.
+It is a contraction since the squared norm of a linear combination of the $r_j$ is at least $\lambda_-$ times the squared norm of its coefficient vector. Extend it by zero and complete it with a failure operator. Send the registers and spins to their laboratories. Even in a purification of the erased input the success probability is $3\lambda_-/Z$, since the labels are orthogonal and each branch is normalized.
+
+\sub{Repair}
+At a rung with one spin missing, the lost spin is half of a singlet. Gather the other three spins at $A$. Controlled by $j$, send the lost spin's partner to a fixed slot by a permutation, put the remaining singlet in a fixed order and correct the known phase. The joint state of those three spins and the inaccessible spin is now independent of $j$. Discard the three accessible spins and prepare a fresh rung $d_j$ coherently. Apply this to the three affected rungs. The cost per copy is $O(1)$ beyond the label operation.
+
+\sub{Removing the label}
+At the target, gather the labels and $b$ untwisted rungs. Use the contraction $r_j\ket{j}^{\otimes4}\mapsto r_j/\sqrt{\lambda_+}$, with the target labels permuted back to their physical indices. Its success probability on the ideal labelled target is $Z/(3\lambda_+)$. Both failure probabilities are $O(2^{-b})$.
+
+\sub{Accounting for every record}
+For each conversion reserve $\lceil an/b\rceil$ replacements. On failure prepare the required known single-copy output locally and distribute it for $O(L)$ units. If the reserve runs out, supply an arbitrary output. On ideal product inputs, the overflow probability is at most $2^n(C2^{-b})^{\lceil an/b\rceil}$ for a constant $C$ and sufficiently large $L$. For any fixed $K$, choosing $a>K+4$ makes this at most $2^{-Kn}$ for large $L$. The worst-case cost $O(nb+nL/b+L)$ vanishes after normalization and the two limits. We apply the target estimate to ideal inputs only and use contractivity for the actual inputs.
+\newpage
+\heading{3}{Pairing the label distributions}
+
+The labelled problem has a uniform superposition of all words on either side. We need a coupling of the two uniform distributions that places weight only on pairs of words with compatible supplies of singlets. Write $\uu=\one/3$ and $I(f)=\log_2 3-H(f)$ for a three-symbol type $f$. For source type $g$ and target type $f$ define
+\[
+ d(g,f)=\max_i [V(g+f-2\uu)]_i.
+\]
+This is symmetric in the types, since $Wf=2\one-Vf$. We will show on the next page why $d$ bounds the cost of routing.
+
+\sub{A geometric estimate}
+For $0<s<\log_2(3/2)$ define $p_s>1/3>q_s$ by
+\[
+ t\log_2(3t)+(1-t)\log_2(3(1-t)/2)=s.
+\]
+In the probability plane the convex set $I\le s$ contains the disk about $\uu$ of radius $\sqrt{3/2}(1/3-q_s)$ and lies inside the concentric disk of radius $\sqrt{3/2}(p_s-1/3)$. To see this, note that the entropy boundary avoids every edge of the simplex. Extremizing squared radius there gives $2t=A+B\ln t$ for each component, with at most two positive roots. Two components therefore agree. The third must be $p_s$ or $q_s$.
+
+To order the radii, put $a(v)=e^v/(2+e^v)$. The derivative of the binary divergence in bits with respect to $v$ is $v a(v)(1-a(v))/\ln 2$. For $v>0$ the factor
+\[
+ a(v)(1-a(v))=[4\cosh^2((v-\ln 2)/2)]^{-1}
+\]
+is larger at $v$ than at $-v$. Thus at equal divergence the positive parameter has smaller magnitude than the negative one. The derivative of $p_s+q_s$ is $\ln 2$ times the sum of their reciprocals, hence positive. The sum starts at $2/3$, which proves the claimed ordering.
+
+For $I(f)=s$, project $2\uu-f$ radially onto the inner disk, leaving interior points fixed. The resulting $g$ satisfies $I(g)\le I(f)$. Each row of $V$ minus $\one^t$ has norm $\sqrt2$, so the radial gap gives
+\[
+ d(g,f)\le \sqrt3(p_s+q_s-2/3). \tag{3}
+\]
+Take $g=f$ at the centre.
+
+\sub{Making a coupling}
+Fix $1/3<\beta<\log_2(3/2)$ and $c_0>\sqrt3(p_\beta+q_\beta-2/3)$. On each side retain types with $I\le\beta$ and renormalize. The discarded weight is at most $(n+1)^3 2^{-n\beta}$ by the multinomial bound. For some small $s_0>0$, any two central types with $I\le s_0$ have $d<c_0$ by continuity.
+
+\newpage
+\heading{4}{Coherent conversion at bounded cost}
+
+For each noncentral type choose a partner by (3). Mix the partner with a fixed small proportion $\delta$ of $\uu$ and round to a type of denominator $n$. The strict cost margin is uniform. Convexity gives an entropy deficit at least $\delta s_0/2$ smaller than the requesting type's for large $n$. This construction works in both directions.
+
+A type of deficit $s$ has probability between $(n+1)^{-3}2^{-ns}$ and $2^{-ns}$ before truncation, by the multinomial type bounds. Process noncentral types on both sides in descending order of deficit. Match all their residual mass to their chosen partner. Each request is exponentially small relative to its partner's initial mass, and there are only polynomially many requests. The partner has yet to take its own turn. Thus no request exhausts its partner. Pair the remaining central masses arbitrarily. Distribute the mass uniformly within each pair of types. This gives a joint law $\pi_{xy}$ with the required word marginals and $d(g,f)<c_0$ throughout its support.
+
+\sub{Routing one pair of words}
+Give each of the six edges $\lceil nLc_0/6\rceil+2$ extra Bell pairs. In units of $mn$ the three per-edge surpluses, before the rounding allowance, are
+\[
+ h_i=[V(g+f-2\uu)]_i+c_0/2 .
+\]
+Every two sum to $c_0-[V(g+f-2\uu)]_k>0$, where $k$ is the remaining index. If one matching is short by $r$ pairs on each edge, each of the other four edges has at least $r$ spare pairs. These four edges form a cycle. Send half the demand for each missing diagonal along each of its two length-two paths by entanglement swapping. Rounding consumes at most two extra pairs per edge.
+
+\sub{Keeping the words coherent}
+Given $x$, laboratory $A$ prepares amplitudes $\sqrt{\pi_{xy}/\pi_x}$ and sends computational-basis copies of $y$ to the other laboratories. The labels control all local permutations and corrections. In a fixed public list of measurement slots, a swap produces a uniform two-bit Bell result. An unused pair measured at the two ends in the $Z$ and $X$ bases also gives two uniform bits. Inactive slots use local fair bits with the same senders. For each outcome, rotate measured registers to zero, correct Pauli errors and cancel the known branch phase, controlled by the labels. Each complete transcript then has the same amplitude in every branch. There is no residual record of which route was used.
+
+Gather the old labels at $A$. Given $y$, their state has known amplitudes $\sqrt{\pi_{xy}/\pi_y}$ and can be unitarily reset. The cost of communicating labels is $O(n)$. This realizes the exact conversion on the truncated states. Extend the protocol trace preservingly on other inputs.
+
+\newpage
+\heading{5}{The cost of a clustered loss}
+
+The purified distance to a normalized truncation is the square root of its omitted mass. Applying the triangle inequality and contractivity of purified distance to the two label maps and two truncations bounds the final infidelity by
+\[
+ \big[2\sqrt{(n+1)^3 2^{-n\beta}}+2\sqrt{2^{-Kn}}\big]^2\le 2^{-n/3}
+\]
+for $K>\beta$ and sufficiently large $L$, then $n$. Send $c_0$ down to its threshold and $\beta$ down to $1/3$. Since $p_{1/3}=2/3$, this proves the spread upper bound.
+
+\sub{The erased rung}
+Spin rotation invariance and the trace fix the cross terms
+$\tr_{ABC}\ket{d_i}\bra{d_j}=\langle d_j|d_i\rangle I_2/2$.
+The remaining spin is independent of the rest, so the loss is equivalent to erasing the whole rung. A purification of one damaged copy is
+\[
+ Z^{-1/2}\sum_j X'_j\otimes e_j,\qquad e_j=d_j,
+ \qquad \sum_j\proj{e_j}=\tfrac32 I_{\rm plane}.
+\]
+Here $X'_j$ omits the rung. The last identity follows by applying the sum to each of the three spanning vectors. Keep the environment in this two-dimensional plane.
+
+Refine the protocol into Kraus records $\ell$, including local discarded systems in a product basis. Write $K_\ell$ for the map on the accessible input, so $\sum_\ell K_\ell^\dagger K_\ell=I$. In the output purification for record $\ell$, decompose
+\[
+ R_\ell=T\otimes a_\ell+E_\ell,\qquad
+ \sum_\ell\norm{a_\ell}^2\ge1-2^{-n/3},\qquad
+ \sum_\ell\norm{E_\ell}^2\le2^{-n/3}.
+\]
+The error is orthogonal to $T$ on the output spins. For $a_\ell\ne0$, let $h_{\ell j}$ be the expected number of factors orthogonal to $e_j$ in the normalized environment state $a_\ell/\norm{a_\ell}$. The frame identity gives $\sum_j h_{\ell j}=3n/2$.
+
+Fix $0<\epsilon<1/2$. Project the environment onto at least $k_{\ell j}=\max(0,\lceil h_{\ell j}-\epsilon n\rceil)$ such factors. This projector retains squared weight at least $\epsilon$, since the count is at most $n$. It annihilates $e_x=\bigotimes_r e_{x_r}$ whenever the word $x$ has fewer than $k_{\ell j}$ letters different from $j$. These projections are used only in the estimate.
+
+\sub{A weighted cut}
+Take $\lambda=(0,2/3,1/3)^t$. Then $\lambda^t V=(4,4,1)/3$ and $\lambda^t W=(2,2,5)/3$. The cheapest source letter is $j=2$. Cyclically rotating the weights gives all three possible cheapest letters, and the target price in each orientation is $2/3+f_j$.
+
+\newpage
+\heading{6}{A lower bound from rare target words}
+
+Write $b_{\ell i}$ for the cost crossing cut $i$ in record $\ell$. Each resource unit crosses two cuts, so $\sum_i b_{\ell i}\le2B$. Average over the three rotations. For each record choose one with
+\[
+ k_{\ell j}/n-\lambda^t b_\ell/(2mn)\ \ge\ 1/2-\epsilon-c,\qquad c=B/(nL).
+\]
+Keep a common orientation on a set $J$ of records carrying at least a third of the total $\norm{a_\ell}^2$. Denote the chosen projectors by $P_\ell$. Choose $q<t<1/3$ and let $\mathcal A$ be target words of a type $f$ approaching $f_j=t$, with the other two components equal up to rounding. Thus $I(f)$ stays strictly below $1/3$.
+
+For every surviving source word $x$ of type $g$, $\lambda^t Vg\ge 1/3+k_{\ell j}/n$. Some cut therefore satisfies
+\[
+ mn[(Vg)_i-(Wf)_i]-b_{\ell i}/2\ \ge\ M=mn(1/6-t-c-\epsilon-o_n(1)).
+\]
+Erasing a rung can only reduce the branch rank. Each transmitted qubit or supplied Bell pair across a cut increases it by at most a factor of two. The target word $\widetilde Y_y$ has flat Schmidt spectrum on that cut. Projection onto the source Schmidt support therefore bounds $|\langle\widetilde Y_y|K_\ell X'_x\rangle|$ by $2^{-M}\norm{K_\ell X'_x}$.
+
+Let $H$ be the joint Euclidean norm over $\ell\in J,y\in\mathcal A$ of
+$(\bra{\widetilde Y_y}\otimes P_\ell)R_\ell$. Each target word has overlap $[(1+2u)/3]^{n/2}$ with $T$, and the full word Gram matrix has norm at most $(1+2|u|)^n$. Hence
+\[
+ H\ge \left(\frac{1+2u}{3}\right)^{n/2}
+ \sqrt{|\mathcal A|\epsilon(1-2^{-n/3})/3}
+ -(1+2|u|)^{n/2}2^{-n/6}.
+\]
+Since $|\mathcal A|=2^{n(\log_2 3-I(f)+o_n(1))}$, the second term is smaller than half the first for large $L$ then $n$. Expanding the purified input and using the triangle inequality over $x$, $\norm{P_\ell e_x}\le1$ and $\sum_\ell\norm{K_\ell X'_x}^2=1$ give
+$H\le Z^{-n/2}3^n\sqrt{|\mathcal A|}\,2^{-M}$.
+Cancel $\sqrt{|\mathcal A|}$ to obtain $M\le O_\epsilon(n)$ uniformly for large $L$. Taking the limits and sending $\epsilon\downarrow0$, $t\downarrow q$ proves (1). Finally $17^{17}<6\cdot12^{17}2^6$ implies $q<1/18$, so $\sqrt3q<1/9<1/6-q$.
+
+{\footnotesize
+\begin{thebibliography}{2}\setlength{\itemsep}{1pt}
+\bibitem{tn} M. Christandl, V. Lysikov, V. Steffan, A. H. Werner and F. Witteveen, \emph{The resource theory of tensor networks}, \href{https://arxiv.org/abs/2307.07394}{arXiv 2307.07394}.
+\bibitem{jv} A. K. Jensen and P. Vrana, \emph{The asymptotic spectrum of LOCC transformations}, \href{https://arxiv.org/abs/1807.05130}{arXiv 1807.05130}.
+\end{thebibliography}}
+\end{document}

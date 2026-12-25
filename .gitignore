@@ -1,0 +1,27 @@
+# TeX build products
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.nav
+*.snm
+*.vrb
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.idea/
+.DS_Store
+.env
+.env.*
+*.key
+*.pem
+local/
+private/
+drafts/
+large_files/
