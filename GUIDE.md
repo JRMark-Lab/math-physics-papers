@@ -14,7 +14,7 @@ The Python checks use the standard library and require no network access. Run th
 
 ## Cite a version
 
-Each note includes a BibTeX citation in `cite.bib`. Its URL uses a tag such as `mpn-001-v1.0` so later edits to the main branch do not change the cited text. The number identifies a paper across revisions. Significant corrections receive a new version and a dated explanation on the paper page.
+Each note includes a BibTeX citation in `cite.bib`. Its URL uses a tag such as `mpn-001-v1.0` so later edits to the main branch do not change the cited text. The number identifies a paper across revisions. Each note is also archived on Zenodo with a DOI, which is given on its page. Significant corrections receive a new version and a dated explanation on the paper page.
 
 ## How this collection is organized
 

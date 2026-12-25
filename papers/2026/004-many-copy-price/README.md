@@ -1,6 +1,6 @@
 # The many-copy price of exchanging two legs at a prescribed error exponent
 
-J. R. Ma · **MPN-004** · Quantum information · Version 1.2 · 25 December 2026 · Not peer reviewed
+J. R. Ma · **MPN-004** · Quantum information · Version 1.2 · 25 December 2026 · Not peer reviewed · [doi:10.5281/zenodo.25639870](https://doi.org/10.5281/zenodo.25639870)
 
 [Read the paper](paper.pdf) · [LaTeX](paper.tex) · [Finite checks](checks/verify.py) · [BibTeX](cite.bib) · [Collection](../../../README.md)
 

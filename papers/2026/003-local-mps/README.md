@@ -1,6 +1,6 @@
 # One matrix product state for every short interval of a gapped chain
 
-J. R. Ma · **MPN-003** · Quantum many-body physics · Version 1.2 · 25 December 2026 · Not peer reviewed
+J. R. Ma · **MPN-003** · Quantum many-body physics · Version 1.2 · 25 December 2026 · Not peer reviewed · [doi:10.5281/zenodo.25639823](https://doi.org/10.5281/zenodo.25639823)
 
 [Read the paper](paper.pdf) · [LaTeX](paper.tex) · [Finite checks](checks/verify.py) · [BibTeX](cite.bib) · [Collection](../../../README.md)
 

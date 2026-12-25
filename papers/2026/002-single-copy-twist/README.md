@@ -1,6 +1,6 @@
 # A linear price for exchanging two legs with identical cut spectra
 
-J. R. Ma · **MPN-002** · Quantum information · Version 1.2 · 25 December 2026 · Not peer reviewed
+J. R. Ma · **MPN-002** · Quantum information · Version 1.2 · 25 December 2026 · Not peer reviewed · [doi:10.5281/zenodo.25639867](https://doi.org/10.5281/zenodo.25639867)
 
 [Read the paper](paper.pdf) · [LaTeX](paper.tex) · [Finite checks](checks/verify.py) · [BibTeX](cite.bib) · [Collection](../../../README.md)
 

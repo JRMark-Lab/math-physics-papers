@@ -1,6 +1,6 @@
 # Three spin erasures and the cost of reversing a valence-bond twist
 
-J. R. Ma · **MPN-001** · Quantum information · Version 1.3 · 25 December 2026 · Not peer reviewed
+J. R. Ma · **MPN-001** · Quantum information · Version 1.3 · 25 December 2026 · Not peer reviewed · [doi:10.5281/zenodo.25639917](https://doi.org/10.5281/zenodo.25639917)
 
 [Read the paper](paper.pdf) · [LaTeX](paper.tex) · [Finite checks](checks/verify.py) · [BibTeX](cite.bib) · [Collection](../../../README.md)
 

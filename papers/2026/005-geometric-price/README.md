@@ -1,6 +1,6 @@
 # A conditional Euclidean price for reversing a valence-bond twist
 
-J. R. Ma · **MPN-005** · Quantum information · Version 1.2 · 25 December 2026 · Not peer reviewed
+J. R. Ma · **MPN-005** · Quantum information · Version 1.2 · 25 December 2026 · Not peer reviewed · [doi:10.5281/zenodo.25639872](https://doi.org/10.5281/zenodo.25639872)
 
 [Read the paper](paper.pdf) · [LaTeX](paper.tex) · [Finite checks](checks/verify.py) · [BibTeX](cite.bib) · [Collection](../../../README.md)
 

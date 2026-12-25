@@ -33,12 +33,12 @@ def paper(p):
     text = " ".join(p["abstract"])
     tags = [("citation_title", p["title"]), ("citation_author", AUTHOR_INDEXED),
             ("citation_publication_date", p["date"].replace("-", "/")), ("citation_pdf_url", pdf),
-            ("citation_abstract_html_url", url), ("citation_technical_report_number", p["id"]),
+            ("citation_abstract_html_url", url), ("citation_doi", p["doi"]), ("citation_technical_report_number", p["id"]),
             ("citation_language", "en"), ("citation_keywords", "; ".join(p["keywords"])), ("description", text)]
     og = [("og:type", "article"), ("og:title", p["title"]), ("og:description", text), ("og:url", url)]
     ld = {"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": p["title"], "name": p["title"],
           "author": {"@type": "Person", "name": AUTHOR}, "datePublished": p["date"], "version": p["version"],
-          "abstract": text, "keywords": p["keywords"], "url": url, "identifier": p["id"],
+          "abstract": text, "keywords": p["keywords"], "url": url, "identifier": [p["id"], "https://doi.org/" + p["doi"]], "sameAs": "https://doi.org/" + p["doi"],
           "license": "https://creativecommons.org/licenses/by/4.0/", "creativeWorkStatus": "Not peer reviewed",
           "encoding": {"@type": "MediaObject", "contentUrl": pdf, "encodingFormat": "application/pdf"}}
     head = "\n".join([f'<meta name="{k}" content="{e(v)}">' for k, v in tags]
@@ -49,7 +49,7 @@ def paper(p):
     body = (f'<nav><a href="{SITE}">Math &amp; Physics Papers</a></nav>\n<h1>{e(p["title"])}</h1>\n'
             f'<p class="citation_author">{AUTHOR}</p>\n'
             f'<p class="meta">{p["id"]} · {e(p["subject"])} · Version {p["version"]} · {p["date"]} · '
-            f'AI-assisted, not peer reviewed</p>\n<h2>Abstract</h2>\n'
+            f'AI-assisted, not peer reviewed · <a href="https://doi.org/{p["doi"]}">doi:{p["doi"]}</a></p>\n<h2>Abstract</h2>\n'
             + "\n".join(f"<p>{e(t)}</p>" for t in p["abstract"])
             + f'\n<p><a href="paper.pdf">PDF</a> · <a href="paper.tex">LaTeX source</a> · '
               f'<a href="checks/verify.py">Checks</a> · <a href="{REPO}/tree/main/{p["dir"]}">Versions and scope</a></p>\n'
