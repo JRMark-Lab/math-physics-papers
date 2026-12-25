@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math &amp; Physics Papers · JRMark-Lab</title>
+<meta name="description" content="AI-assisted research notes on matrix product states for gapped spin chains and on the communication cost of transforming four-party entangled states. Not peer reviewed.">
+<link rel="canonical" href="https://jrmark-lab.github.io/math-physics-papers/">
+<style>body{font:17px/1.6 Georgia,serif;color:#1d2b3a;background:#fff;max-width:44rem;margin:2.5rem auto;padding:0 1.2rem}
+h1{font-size:1.75rem;line-height:1.25;margin:.6rem 0}h2{font-size:1.15rem;margin:1.8rem 0 .4rem}
+a{color:#0b6e63}.meta,.citation_author,nav,footer{font-family:system-ui,sans-serif;font-size:.92rem}
+.citation_author{font-size:1.15rem;margin:.2rem 0}.meta,footer{color:#55636f}
+pre{background:#f4f6f7;padding:.8rem;overflow-x:auto;font-size:.82rem}footer{margin-top:3rem;border-top:1px solid #d5dbe0;padding-top:.8rem}</style>
+</head>
+<body>
+<h1>Math &amp; Physics Papers</h1>
+<p>AI-assisted research notes on matrix product states for gapped spin chains and on the communication cost of transforming four-party entangled states. Not peer reviewed.</p>
+<p><a href="https://github.com/JRMark-Lab/math-physics-papers">Sources, checks and version history</a></p>
+<h2><a href="papers/2026/003-local-mps/">One matrix product state for every short interval of a gapped chain</a></h2>
+<p class="meta">MPN-003 · Quantum many-body physics · 2026-12-25 · <a href="papers/2026/003-local-mps/paper.pdf">PDF</a></p>
+<p>How large must the bond dimension of a matrix product state (MPS) be if it is to reproduce a gapped ground state on every short interval of an arbitrarily long spin chain? We show that the unique ground state of a gapped nearest-neighbour Hamiltonian on an open chain of N sites is approximated by a single pure MPS whose reduced density matrices are correct to trace-norm error ε on all intervals of at most k sites. The bond dimension is at most exp{Õ(log^(3/4)(k/ε))}. It is independent of N and grows more slowly than any power of k/ε. The state is obtained by deleting bond labels from the canonical form of the ground state. The proof uses the Schmidt tail bound and the decoupling lemma of Dalzell and Brandão, and removes the factor k/ε from their bond dimension.</p>
+<h2><a href="papers/2026/002-single-copy-twist/">A linear price for exchanging two legs with identical cut spectra</a></h2>
+<p class="meta">MPN-002 · Quantum information · 2026-12-25 · <a href="papers/2026/002-single-copy-twist/paper.pdf">PDF</a></p>
+<p>We give a family of four-party pure states, built from singlet coverings of a four-leg spin ladder of length L, for which exchanging the systems of two parties leaves the Schmidt spectrum unchanged across all seven bipartitions but still requires a linear amount of quantum communication. Local operations and classical communication are free, the other two parties may help, and each extra Bell pair or transmitted qubit costs one unit. For any fixed success threshold in (0, 1/144], the optimal single-copy cost of the exact exchange is 2L/3 + O(1).</p>
+<h2><a href="papers/2026/004-many-copy-price/">The many-copy price of exchanging two legs at a prescribed error exponent</a></h2>
+<p class="meta">MPN-004 · Quantum information · 2026-12-25 · <a href="papers/2026/004-many-copy-price/paper.pdf">PDF</a></p>
+<p>Four parties convert n copies of a twisted singlet covering of a four-leg spin ladder of length L into the oppositely twisted state, using free local operations and classical communication together with charged Bell pairs and qubits. The infidelity conditional on success must be at most 2^(−αn). For success thresholds P₀ ≤ 2^(−8n) with log(1/P₀) = o(nL), the optimal cost per copy and rung tends to Δ_α/3 when n is taken to infinity before L. Here Δ_α = max(0, 3p_α − 2), and p_α is fixed by α through the binary relative entropy to a coin of bias 1/3.</p>
+<h2><a href="papers/2026/005-geometric-price/">A conditional Euclidean price for reversing a valence-bond twist</a></h2>
+<p class="meta">MPN-005 · Quantum information · 2026-12-25 · <a href="papers/2026/005-geometric-price/paper.pdf">PDF</a></p>
+<p>This result is conditional. It assumes theorems stated in two unrefereed OpenAI preprints, Euclidean geometry in the asymptotic spectrum of tensors and Arithmetic tensor geometry, whose proofs we have not verified. Four parties convert n copies of a twisted singlet covering of a four-leg spin ladder of length L into the oppositely twisted state. The infidelity conditional on success is at most 2^(−αn), and any positive success probability is allowed. Under the stated hypotheses the optimal cost per copy and rung is Δ_α/6 Bell pairs or qubits, with n taken to infinity before L.</p>
+<h2><a href="papers/2026/001-erasure-location/">Three spin erasures and the cost of reversing a valence-bond twist</a></h2>
+<p class="meta">MPN-001 · Quantum information · 2026-12-25 · <a href="papers/2026/001-erasure-location/paper.pdf">PDF</a></p>
+<p>Does the location of lost spins matter when four parties transform a shared entangled state? In every copy of a twisted singlet covering of a four-leg spin ladder, the first three parties each lose one spin. The parties must then reverse the twist with a trace-preserving protocol of infidelity at most 2^(−n/3) on n copies. We show that three losses on one rung cost strictly more quantum communication per copy and rung than three losses on three different rungs, even though the fraction of lost spins tends to zero.</p>
+<footer>AI-assisted research notes, not peer reviewed. Text under CC BY 4.0, scripts under MIT. <a href="https://github.com/JRMark-Lab/math-physics-papers/issues">Report an error</a></footer>
+</body>
+</html>

@@ -32,6 +32,8 @@ papers/
 
 A note may include a bibliography, figures, small public datasets, or machine-checked proofs alongside the manuscript. A numerical paper should specify its inputs, observables, error estimates and the commands that regenerate its figures. Theoretical notes should name the precise assumptions, identify any unproved inputs and separate supporting calculations from proofs.
 
+The abstract pages, `index.html` and `sitemap.xml` are generated from `tools/papers.json`. After adding or revising a note, update that file and run `python -I tools/build_site.py`.
+
 ## Provenance
 
 The collection is maintained under the JRMark-Lab account. OpenAI Codex and Anthropic Claude contributed to exploring examples, deriving bounds and checking arguments. The AI systems are tools and are not listed as authors. Codex prepared the public text and verification scripts of MPN-001 and MPN-002. Claude prepared those of MPN-003 to MPN-005 and the version 1.1 revisions. Each version records its review status. No institutional affiliation or external endorsement is claimed.

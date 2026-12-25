@@ -1,6 +1,6 @@
 # Math & Physics Papers
 
-[中文导读](README.zh-CN.md) · [How to reproduce and cite a note](GUIDE.md)
+[Abstracts](https://jrmark-lab.github.io/math-physics-papers/) · [中文导读](README.zh-CN.md) · [How to reproduce and cite a note](GUIDE.md)
 
 JRMark-Lab publishes short, AI-assisted research notes in mathematics and physics. Each note contains a complete argument, the source used to typeset it, and a small independent check of selected steps. These are working papers without external peer review.
 
@@ -34,6 +34,10 @@ Start with **MPN-002** for the one-copy puzzle. **MPN-004** and **MPN-005** trea
 | [MPN-001 · Location of erasures](papers/2026/001-erasure-location/) | Losing three spins on one rung costs more than losing them on three different rungs, even as the fraction lost tends to zero. | [PDF](papers/2026/001-erasure-location/paper.pdf) | [Proof source](papers/2026/001-erasure-location/paper.tex) · [Checks](papers/2026/001-erasure-location/checks/verify.py) |
 
 The numerical costs in these notes have different operational meanings. MPN-002 allows heralded success on one copy. MPN-004 and MPN-005 bound the infidelity conditional on success by 2<sup>−αn</sup> and differ in how rare success may be. MPN-001 requires an unconditional output with exponentially small infidelity. In all many-copy statements the copy limit is taken before the length limit.
+
+## Licence
+
+The texts, including PDFs and LaTeX sources, are available under [CC BY 4.0](LICENSE). The Python scripts are available under the [MIT licence](LICENSE-CODE). This applies to all released versions.
 
 ## Archive
 

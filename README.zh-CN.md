@@ -1,6 +1,6 @@
 # 数学与物理研究札记
 
-[English](README.md) · [复核和引用方法](GUIDE.md)
+[摘要页](https://jrmark-lab.github.io/math-physics-papers/) · [English](README.md) · [复核和引用方法](GUIDE.md)
 
 这里收录 JRMark-Lab 用 AI 辅助探索的数学和物理问题。每篇提供推导、可下载的论文、LaTeX 源码和局部核验程序。当前版本均未经外部同行评审。
 
@@ -53,6 +53,10 @@
 要求每次都输出结果，且失保真度不超过 $2^{-n/3}$。先增加副本数 $n$，再增加梯长。在每份、每个横截面的单位下，分散丢失的代价上界约为 0.09491，集中丢失的代价下界约为 0.11187。两条界严格分开，两个最优值各是多少仍然开放。
 
 [阅读论文](papers/2026/001-erasure-location/paper.pdf) · [推导与复核](papers/2026/001-erasure-location/)
+
+## 许可
+
+文字部分（含 PDF 和 LaTeX 源码）采用 [CC BY 4.0](LICENSE)，Python 程序采用 [MIT](LICENSE-CODE)。所有已发布版本都适用。
 
 ## 阅读说明
 
