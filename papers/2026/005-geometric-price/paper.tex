@@ -1,0 +1,385 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in,headheight=15pt,headsep=18pt,footskip=31pt]{geometry}
+\usepackage{tikz,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{162D44}
+\definecolor{sea}{HTML}{006E69}
+\definecolor{rust}{HTML}{A43F28}
+\definecolor{muted}{HTML}{526678}
+\hypersetup{pdftitle={A conditional Euclidean price for reversing a valence-bond twist},pdfauthor={JRMark-Lab},pdfsubject={Quantum information, research note MPN-005}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}\textbf{MPN 005}\quad\color{muted}Quantum information}
+\fancyhead[R]{\sffamily\small\color{muted}JRMark-Lab\quad / \quad 25 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Math \& Physics Notes\quad / \quad Research note v1.0\quad / \quad Not peer reviewed}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-14pt plus -3pt minus -2pt}{4pt}{\sffamily\Large\bfseries\color{ink}}}
+\renewcommand{\@seccntformat}[1]{{\color{sea}\csname the#1\endcsname}\quad}
+\makeatother
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\quad}
+\newtheoremstyle{note}{7pt plus 1pt}{5pt plus 1pt}{\itshape}{}{\sffamily\bfseries}{.}{.5em}{}
+\newtheoremstyle{noteup}{7pt plus 1pt}{5pt plus 1pt}{}{}{\sffamily\bfseries}{.}{.5em}{}
+\theoremstyle{note}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{hypothesis}{Hypothesis}
+\theoremstyle{noteup}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1\vert #2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\cost}{\mathcal E}
+\newcommand{\Dbin}[1]{D(#1\Vert\tfrac13)}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\fontsize{22}{25}\selectfont A conditional Euclidean price for\\[2pt] reversing a valence-bond twist\par}
+{\small\color{muted}JRMark-Lab \quad$\cdot$\quad AI-assisted research note \quad$\cdot$\quad MPN-005}
+\medskip
+
+Two states of a four-leg spin ladder have the same Schmidt spectrum across every division of the legs. Turning one into the other nevertheless consumes entanglement between the laboratories that hold the legs. Assuming recent results that have not been refereed, we determine the leading cost for many copies when success may be arbitrarily rare. The answer is set by the side lengths of a rectangle with sides in the ratio $3:4$ and diagonal $5$. The same rectangle governs a published conversion problem with the same branch pattern and orthogonal labels \cite{houl}.
+
+\textbf{The theorem is conditional.} It assumes results stated in two recent preprints by OpenAI \cite{eucl,arith}, written out below as Hypotheses 2 and 3. Hypothesis 1, from the first of them, is used only for exact conversion in Section 6. The preprints are unrefereed and \textbf{we have not verified their proofs}. The remaining steps are proved here or cited from the literature.
+
+\sub{States}
+Laboratories $A,B,C,D$ each hold one spin per rung of a ladder with $L=3m$ rungs, $m\ge1$. Write $[AB]=(\ket{0_A1_B}-\ket{1_A0_B})/\sqrt2$ and
+$d_0=[AB][CD]$, $d_1=[AC][DB]$, $d_2=[AD][BC]$. These unit vectors have pairwise overlap $-1/2$. With indices modulo three,
+\[
+ T_i^\pm=d_i^{\otimes 2m}\otimes d_{i\pm1}^{\otimes m},\qquad
+ \Omega_\pm=\frac1{\sqrt Z}\sum_{i=0}^2T_i^\pm,\qquad Z=3(1+2u),\quad u=(-1/2)^L .
+\]
+Exchanging $C$ and $D$ maps $\Omega_+$ to $\Omega_-$ up to a sign. The task below is therefore an exchange of two parties' systems assisted by the other two.
+
+\sub{Task}
+Each laboratory acts on its whole leg in all $n$ copies of $\Omega_+$. Local operations and classical communication are free. Each preshared Bell pair and each transmitted qubit costs one unit, on any of the six links, and no other shared resource is available. A protocol has cost $\cost$ if no successful classical record uses more than $\cost$ units. Its total success probability $P$ need only be positive. Conditional on success the output $\rho$ satisfies
+\[
+ \bra{\Omega_-^{\otimes n}}\,\rho\,\ket{\Omega_-^{\otimes n}}\ge1-2^{-\alpha n},\qquad \alpha>0 .
+\]
+Let $\cost_{\min}(n,L,\alpha)$ be the least cost. Logarithms are binary. Define
+\[
+ \Dbin p=p\log_2(3p)+(1-p)\log_2\tfrac{3(1-p)}2,
+\]
+\[
+ p_\alpha=\max\{p\in[\tfrac13,1]:\Dbin p\le\alpha\},\qquad \Delta_\alpha=(3p_\alpha-2)_+ .
+\]
+
+\begin{theorem}[conditional]\label{thm:main}
+Assume Hypotheses \ref{hyp:curv} and \ref{hyp:corr}, whose proofs we have not verified. For every fixed $\alpha>0$, with $L$ running through multiples of three,
+\[
+ \boxed{\displaystyle
+ \lim_{L\to\infty}\liminf_{n\to\infty}\frac{\cost_{\min}(n,L,\alpha)}{nL}
+ =\lim_{L\to\infty}\limsup_{n\to\infty}\frac{\cost_{\min}(n,L,\alpha)}{nL}
+ =\frac{\Delta_\alpha}6 .}
+\]
+The lower bound uses Hypothesis \ref{hyp:corr} and the upper bound uses Hypothesis \ref{hyp:curv}. The protocols in the upper bound come from a duality theorem. They are not explicit and we have no lower bound on their success probability.
+\end{theorem}
+
+Since $D(\frac23\Vert\frac13)=\frac13$ and $D(1\Vert\frac13)=\log_23$, the leading coefficient vanishes for $\alpha\le1/3$ and equals $1/6$ for $\alpha\ge\log_23$. Vanishing means $o(nL)$ in the iterated limit. The copies tend to infinity first and nothing is claimed when $L$ grows with $n$.
+
+\sub{What rare success buys}
+The companion note MPN-004 \cite{mpn004} treats the same task without any of these hypotheses. Every protocol with $-\log_2P=o(nL)$ in the same iterated limit has cost coefficient at least $\Delta_\alpha/3$, and $\Delta_\alpha/3$ is attained with $P\ge2^{-8n}$. Its trade-off inequality, stated there for each $p\in(\frac23,1]$ with $\Dbin p<\alpha$ and for large $L$ and then large $n$, reads
+\begin{equation}\label{eq:trade}
+ \cost+\tfrac32\log_2(1/P)\ge\tfrac{nL}3(3p-2)-6n-6 .
+\end{equation}
+Protocols whose cost approaches $\Delta_\alpha nL/6$ therefore have $-\log_2P\ge(\Delta_\alpha/9-o(1))nL$. When $\Delta_\alpha>0$, the saving of a factor two requires a success probability exponentially small in $nL$. Remark \ref{rem:cuts} describes the geometric origin of the factor.
+
+\section{Spectral prices and the three hypotheses}\label{sec:hyp}
+
+A protocol with unrestricted success probability is a question about local linear maps on tensors. Strassen's theory answers such questions for many copies through a family of monotones. This section fixes the vocabulary and states what we import.
+
+Let $J=\{A,B,C,D\}$. A tensor on $J$ has one finite-dimensional complex space per party. Write $X\le Y$ if a product of linear maps, one at each party, sends $Y$ to $X$. Let $\Phi_{ab}=\ket{00}+\ket{11}$ be the \emph{wire} between $a$ and $b$, and let $G_q=\sum_{j=1}^q\ket{j,j,j,j}$ be the label shared by all four parties. A \emph{spectral point} $\varphi$ assigns a nonnegative number to every tensor on $J$. It is monotone under $\le$, multiplicative under tensor products, additive under direct sums with separate blocks at every party, and normalized by $\varphi(0)=0$, $\varphi(G_1)=1$. Hence $\varphi(G_q)=q$ and $\varphi(X)\ge1$ for $X\ne0$. We call $\log_2\varphi(X)$ the \emph{price} of $X$ at $\varphi$. Prices of independent wires add, so price measures a supply of entanglement in a way that no local filter can increase. A sum of $l$ tensors with common local spaces is the image of their direct sum under local maps. Therefore
+\begin{equation}\label{eq:sum}
+ \log_2\varphi\Bigl(\sum_{j=1}^lX_j\Bigr)\le\max_j\log_2\varphi(X_j)+\log_2l ,
+\end{equation}
+even when the terms cancel.
+
+\sub{Distances}
+The numbers $d_\varphi(a,b)=\log_2\varphi(\Phi_{ab})$ form a pseudometric on $J$. The triangle inequality holds because two wires with a common end can be joined there into one. A wire is a restriction of $G_2$, so $d_\varphi\le1$. Conversely, equating the bits that meet at each vertex of a path through all four parties turns its three wires into $G_2$. The total length of such a path is therefore at least one. The six links split into the paths $A$--$B$--$C$--$D$ and $C$--$A$--$D$--$B$, which gives
+\begin{equation}\label{eq:scale}
+ \sum_{\{a,b\}}d_\varphi(a,b)\ge2,\qquad d_\varphi(a,b)\le1 .
+\end{equation}
+
+For four points in the plane let $\delta$ be half the perimeter of their convex hull. For a rectangle this is the sum of its two side lengths. We say that $\varphi$ \emph{realizes} a placement $x:J\to\R^2$ if $\delta\log_2\varphi(\Phi_{ab})=\abs{x_a-x_b}$ for all $a,b$.
+
+\begin{hypothesis}[Euclidean prices, {\cite[Theorem 1.1]{eucl}}]\label{hyp:eucl}
+Every placement of $J$ at four distinct points of the plane is realized by a spectral point over $\C$.
+\end{hypothesis}
+\begin{hypothesis}[Curvature, {\cite[Theorem 4.3 and Section 2.2]{eucl}}]\label{hyp:curv}
+For every spectral point $\varphi$ on $J$ over $\C$, the metric space obtained from $(J,d_\varphi)$ by identifying points at distance zero embeds isometrically in a complete CAT(0) space.
+\end{hypothesis}
+\begin{hypothesis}[Correlation, {\cite[Theorem 8.3 with $k=2$, and Theorem 5.8]{arith}}]\label{hyp:corr}
+Place $J$ at four distinct points of the plane. There is a nonempty set $\mathcal H$ of spectral points over $\C$, all realizing this placement, with the following property. Let $Y$ be a tensor product of wires such that every party holds an end of at least one of them, and let $w(Y)$ be the sum of the lengths of these wires. Let $X\ne0$ be any tensor with the same local spaces as $Y$, with $\gamma=\abs{\ip XY}/(\norm X\norm Y)>0$. Then
+\begin{equation}\label{eq:corr}
+ \sup_{\varphi\in\mathcal H}\delta\log_2\varphi(X)+\delta\log_2(\gamma^{-2})\ \ge\ w(Y).
+\end{equation}
+\end{hypothesis}
+
+\sub{How these compare with the sources}
+The originals are more general. Theorem 1.1 of \cite{eucl} treats any field and any real Hilbert space, and gives a shared bit the normalized mean width of its support, which is $\delta$ in the plane. Theorem 4.3 states that every complete geodesic spectral space is CAT(0) and that every spectral space embeds with its prices in one. Section 2.2 attaches such a space to each spectral point. Its consequence (4.5) is the quadrilateral inequality used in Lemma \ref{lem:cone}. Theorem 8.3 of \cite{arith} allows arbitrary products of shared labels in dimension $k$ and assumes that a so-called modular spectral $k$-flat exists. Theorem 5.8 of the same preprint asserts existence for every $k$. In its notation $\mathcal H$ consists of the restrictions to $J$ of ordinary spectral systems on the whole plane. The scale of these restrictions equals $\delta$ by Theorem 4.2 of \cite{arith}. We checked statements, normalizations and hypotheses against the versions identified in the bibliography. We did not check the proofs. The same repository contains Lean code for related statements. We have not compiled it or compared its statements with Hypotheses 1 to 3.
+
+\sub{Duality}
+The upper bound also uses a theorem of Strassen in the form reviewed by Zhou \cite[Theorem 2.15]{zhou}. If $\varphi(X)\le\varphi(Y)$ for every spectral point $\varphi$, there are integers $h_t$ with $\log_2h_t=o(t)$ such that $X^{\otimes t}\le Y^{\otimes t}\otimes G_{h_t}$ for all $t\ge1$. The proof is nonconstructive.
+
+\section{From protocols to local linear maps}
+
+\begin{lemma}\label{lem:protocol}
+\textup{(a)} Suppose a protocol of cost $\cost$ succeeds with positive probability and conditional squared fidelity at least $1-\varepsilon$ with a unit vector $T$. Then there are a product $W$ of at most $\cost$ wires and a unit vector $R\le\Omega_+^{\otimes n}\otimes W$ in the space of $T$ with $\abs{\ip TR}^2\ge1-\varepsilon$.
+\textup{(b)} If $0\ne R\le\Omega_+^{\otimes n}\otimes W$ for a product $W$ of $b$ wires, some protocol of cost $b$ outputs $R/\norm R$ with positive probability.
+\end{lemma}
+\begin{proof}
+(a) Protocols have finitely or countably many records. Refine each successful record so that it contains the outcome of every local Kraus operator and a product-basis outcome for every discarded register. The conditional output is then a mixture of normalized pure outputs, and fidelity with $T$ is linear in this mixture. One refined record $r$ therefore has fidelity at least $1-\varepsilon$. On this record the links used are fixed. A preshared pair is a wire up to a scalar. Sending a qubit from $a$ to $b$ equals supplying $\Phi_{a'b}$ and contracting the qubit with $a'$ against $\bra{00}+\bra{11}$ at $a$. All wires can be supplied at the start. What remains on the record is a product of linear maps, one at each party.
+
+(b) Rescale each of the four local maps to a contraction $M_v$. Each laboratory performs the measurement $\{M_v,(\one-M_v^\dagger M_v)^{1/2}\}$ on its share. The probability that all four report the first outcome is positive.
+\end{proof}
+
+\section{The price table and its geometry}\label{sec:geom}
+
+Fix distances among the four parties, either from a placement in the plane or from a spectral point. For the matching $d_i$ let $\ell_i$ be the sum of the lengths of its two links, and put $\Sigma=\ell_0+\ell_1+\ell_2$. A singlet is a wire up to a local unitary and a scalar. The price of $T_i^\pm$ is thus $m\,v_i^\pm$ with
+\begin{equation}\label{eq:v}
+ v_i^+=2\ell_i+\ell_{i+1},\qquad v_i^-=2\ell_i+\ell_{i-1}.
+\end{equation}
+A product of source or target terms over the copies is described by a word in $\{0,1,2\}^n$. If a target word has letter frequencies $q=(q_0,q_1,q_2)$, its price per copy in units of $m$ exceeds that of the best source word by
+\[
+ \Gamma(q,\ell)=\sum_iq_iv_i^--\max_iv_i^+ .
+\]
+This excess must be paid for with wires. Two geometric facts bound it.
+
+\begin{lemma}\label{lem:cone}
+For four points of a CAT(0) space, $\ell_i^2\le\ell_j^2+\ell_k^2$ whenever $\{i,j,k\}=\{0,1,2\}$.
+\end{lemma}
+\begin{proof}
+Let $ac$ and $bd$ be the links of matching $i$. The links $ab,cd$ then form one of the other matchings and $bc,da$ the remaining one. Write $\abs{xy}$ for distance and let $o$ be the midpoint of $ac$. The CAT(0) inequality for the points $b$ and $d$ gives
+\[
+ \abs{bo}^2+\abs{do}^2\le\tfrac12\bigl(\abs{ab}^2+\abs{bc}^2+\abs{cd}^2+\abs{da}^2\bigr)-\tfrac12\abs{ac}^2 .
+\]
+Since $\abs{bd}^2\le2\abs{bo}^2+2\abs{do}^2$, we get $\abs{ac}^2+\abs{bd}^2\le\abs{ab}^2+\abs{bc}^2+\abs{cd}^2+\abs{da}^2$. CAT(0) spaces also satisfy Ptolemy's inequality $\abs{ac}\abs{bd}\le\abs{ab}\abs{cd}+\abs{bc}\abs{da}$ \cite[Section 2]{fls}. Adding twice this inequality to the previous one gives $(\abs{ac}+\abs{bd})^2\le(\abs{ab}+\abs{cd})^2+(\abs{bc}+\abs{da})^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:gap}
+Let $0\le x\le y\le z$ satisfy $z^2\le x^2+y^2$ and put $g=\min(y-x,z-y)$. Then $12g\le x+y+z$. If $g>0$, equality holds exactly when $x:y:z=3:4:5$.
+\end{lemma}
+\begin{proof}
+Assume $g>0$, so $y>0$. From $z\ge y+g$ and $x\le y-g$ we have $(y+g)^2\le z^2\le x^2+y^2\le(y-g)^2+y^2$, hence $y\ge4g$. Then $z\ge y+g\ge5g$ and $x^2\ge z^2-y^2\ge2yg+g^2\ge9g^2$. The sum is at least $12g$, and equality forces $(x,y,z)=(3g,4g,5g)$.
+\end{proof}
+
+\begin{proposition}\label{prop:gain}
+Let $\ell$ be nonnegative and satisfy the three inequalities of Lemma \ref{lem:cone}. For every probability vector $q$,
+\begin{equation}\label{eq:gain}
+ \Gamma(q,\ell)\le\bigl(3\max_iq_i-2\bigr)_+\frac{\Sigma}{12}.
+\end{equation}
+If $\max_iq_i>2/3$ and $\Sigma>0$, equality requires $\ell$ to be a cyclic shift of a multiple of $(3,4,5)$. Among placements in a Euclidean space these are exactly the $3:4:5$ rectangles whose corners are labelled so that $\ell$ increases cyclically.
+\end{proposition}
+\begin{proof}
+The definitions are covariant under cyclic shifts of the index, so let $\ell_2$ be the largest entry. If $\ell_1\le\ell_0$, then $v_2^+=2\ell_2+\ell_0$ is the largest value that $2\ell_i+\ell_j$ with $i\ne j$ can take, and $\Gamma\le0$.
+
+Suppose $\ell_0\le\ell_1\le\ell_2$ and write $(x,y,z)$ for these entries. Put $M=v_2^-=2z+y$ and $g=\min(y-x,z-y)$. Then
+\[
+\begin{aligned}
+ M-v_2^+&=y-x, & M-v_1^+&=z-y,\\
+ M-v_0^-&=(z-y)+2(y-x)\ge3g, & M-v_1^-&=2(z-y)+(y-x)\ge3g .
+\end{aligned}
+\]
+Hence $\max_iv_i^+\ge M-g$ and $\sum_iq_iv_i^-\le M-3g(1-q_2)$. Subtracting gives $\Gamma\le(3q_2-2)g$, and Lemma \ref{lem:gap} gives \eqref{eq:gain}. Equality with a positive right side needs $g=\Sigma/12$, hence $(x,y,z)=g(3,4,5)$.
+
+For four points in a Euclidean space with these sums, equality holds in Lemma \ref{lem:cone} for $i=2$. Let $\sigma_1,\sigma_2$ be the lengths of the two links of matching 2, viewed as diagonals. Equality in the quadrilateral inequality means that the midpoints of the diagonals coincide, because in Euclidean space the difference of its two sides is four times the squared distance of these midpoints. The points form a parallelogram with side lengths $s,s'$, so $\sigma_1^2+\sigma_2^2=2(s^2+s'^2)$. The equality $(\sigma_1+\sigma_2)^2=(2s)^2+(2s')^2$ then gives $\sigma_1=\sigma_2$. The parallelogram is a rectangle.
+\end{proof}
+
+\begin{remark}[Geometry against cuts]\label{rem:cuts}
+For distances obeying only the triangle inequality one has $z\le x+y$. The proof of Lemma \ref{lem:gap} then gives $y\ge2g$, $x\ge g$ and $z\ge3g$. The bound becomes $6g\le x+y+z$ with equality at $1:2:3$, and the factor $1/12$ in \eqref{eq:gain} is replaced by $1/6$. Weighted averages of logarithmic Schmidt ranks over the bipartitions give such distances. The resulting coefficient would be $\Delta_\alpha/3$, the value in MPN-004. An average over several cuts is in general not a price, because it need not come from a function that is additive on direct sums. An explicit failure on a square is given in \cite[Section 1.1]{eucl}. Under Hypothesis \ref{hyp:curv} the curvature of the space of prices excludes the $1:2:3$ configuration.
+\end{remark}
+
+\section{Lower bound}\label{sec:lower}
+
+The target $\Omega_-^{\otimes n}$ is a superposition of $3^n$ products of wires, while \eqref{eq:corr} tests one product at a time. We first show that a sufficiently accurate output overlaps with some expensive target word. Three placements of the laboratories are then combined so that every link is charged equally.
+
+For a word $y$ put $T_y^\pm=\bigotimes_{k=1}^nT_{y_k}^\pm$, and set $\varrho_L=(1+2\abs u)/(1+2u)$, which tends to one.
+
+\begin{lemma}\label{lem:word}
+Let $\frac23<p\le1$ and suppose $\Dbin p+\log_2\varrho_L<\alpha$. For all sufficiently large $n$, depending on $p,L,\alpha$, the following holds. If $R$ is a unit vector with $\abs{\ip{\Omega_-^{\otimes n}}R}^2\ge1-2^{-\alpha n}$, then for each letter $i$ there is a word $y$ containing $i$ exactly $s=\lceil pn\rceil$ times with
+\[
+ \abs{\ip{T_y^-}R}^2\ge\tfrac14\Bigl(\frac{1+2u}3\Bigr)^n .
+\]
+\end{lemma}
+\begin{proof}
+Write $T=\Omega_-^{\otimes n}$ and choose the phase of $R$ so that $\ip TR\ge0$. Then $\norm{R-T}^2=2-2\ip TR\le2\cdot2^{-\alpha n}$. The Gram matrix of $T_0^-,T_1^-,T_2^-$ has diagonal entries one and off-diagonal entries $u$. Its norm is at most $1+2\abs u$, and $\ip{T_i^-}{\Omega_-}=(1+2u)/\sqrt Z$. Consequently $\ip{T_y^-}T=\kappa$ with $\kappa^2=((1+2u)/3)^n$, and
+\[
+ \sum_y\abs{\ip{T_y^-}{R-T}}^2\le2\cdot2^{-\alpha n}(1+2\abs u)^n .
+\]
+Let $S_i$ be the set of words with $s$ letters $i$. If the claim fails for $i$, then $\abs{\ip{T_y^-}{R-T}}>\kappa/2$ for all $y\in S_i$, which implies
+\[
+ \abs{S_i}\,3^{-n}<8\cdot2^{-\alpha n}\varrho_L^n .
+\]
+The left side is the probability that a binomial variable with parameters $n,\frac13$ equals $s$. It is $2^{-nD(s/n\Vert\frac13)}$ times the probability that a binomial variable with parameters $n,\frac sn$ equals $s$. The latter variable has its mode at $s$, so this probability is at least $1/(n+1)$. Since $s/n\to p$, the inequality is false for large $n$.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=.56cm,y=.56cm,font=\small\sffamily]
+\foreach \s/\Bx/\By/\Cx/\Cy/\Dx/\Dy/\best/\k in {
+ 0/3/0/0/4/3/4/2/0,
+ 9/3/4/3/0/0/4/0/1,
+ 18/0/4/3/4/3/0/1/2}{
+\begin{scope}[shift={(\s,0)}]
+\coordinate (A) at (0,0);\coordinate (B) at (\Bx,\By);\coordinate (C) at (\Cx,\Cy);\coordinate (D) at (\Dx,\Dy);
+\draw[sea,line width=1.5pt] (A)--(B) (C)--(D);
+\draw[rust,line width=1.5pt,dashed] (A)--(C) (B)--(D);
+\draw[ink,line width=1.5pt,densely dotted] (A)--(D) (B)--(C);
+\foreach \v in {A,B,C,D}{\node[fill=ink,text=white,circle,inner sep=2.3pt] at (\v) {\v};}
+\node at (1.5,-1.15) {$k=\k$, letter $\best$};
+\end{scope}}
+\end{tikzpicture}
+
+{\footnotesize\color{muted}Three placements on a rectangle with sides 3, 4 and diagonal 5. Solid, dashed and dotted lines are the matchings $d_0,d_1,d_2$. Each link has length 3, 4 and 5 once. The letter named below each panel gives the target term with the longest total wire.}
+\end{center}
+
+\begin{proposition}[lower bound, conditional]\label{prop:lower}
+Assume Hypothesis \ref{hyp:corr}. Let $\frac23<p\le1$ and $\Dbin p+\log_2\varrho_L<\alpha$. For all sufficiently large $n$,
+\begin{equation}\label{eq:lower}
+ \cost_{\min}(n,L,\alpha)\ \ge\ \frac{nL(3p-2)}6-n\Bigl(\tfrac72\log_23-\tfrac74\log_2(1+2u)\Bigr)-\tfrac72 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take $R\le\Omega_+^{\otimes n}\otimes W$ from Lemma \ref{lem:protocol}, where $W$ has $b_e$ wires on link $e$ and $\sum_eb_e\le\cost$. For $k=0,1,2$ place $A$ at a corner of the rectangle with side lengths $3,4$, and place its partners in $d_k,d_{k+1},d_{k+2}$ at distances $3,4,5$. Opposite sides are equal and so are the diagonals, hence $(\ell_k,\ell_{k+1},\ell_{k+2})=(6,8,10)$. In this order \eqref{eq:v} gives
+\[
+ v^+=(20,26,26),\qquad v^-=(22,22,28),\qquad \delta=7 .
+\]
+Let $\abs e_k$ be the length of link $e$ in placement $k$. The tensor $R$ is a sum over $3^n$ source words $x$ of images of $T_x^+\otimes W$ under the same product of local maps. By monotonicity and \eqref{eq:sum}, every $\varphi$ that realizes placement $k$ obeys
+\[
+ 7\log_2\varphi(R)\le26mn+\sum_eb_e\abs e_k+7n\log_23 .
+\]
+Use Lemma \ref{lem:word} with the letter $i=k+2$ to obtain a target word $y_k$. Its wires have total length $mn(22+6s/n)\ge mn(22+6p)$. Each singlet in $T_{y_k}^-$ becomes a normalized wire after a unitary at one end. Applying the same unitaries to $R$ changes neither the overlap nor the price. All four parties hold ends of these wires. Hypothesis \ref{hyp:corr} with $\gamma^2\ge\frac14((1+2u)/3)^n$ yields
+\begin{equation}\label{eq:one}
+ mn(6p-4)\le\sum_eb_e\abs e_k+14n\log_23-7n\log_2(1+2u)+14 .
+\end{equation}
+The word depends on $k$, but $R$ and the numbers $b_e$ do not. Every link takes the lengths $3,4,5$ in the three placements, so $\sum_k\abs e_k=12$. Summing \eqref{eq:one} over $k$ and dividing by $12$ gives \eqref{eq:lower}.
+\end{proof}
+
+If $p_\alpha\le2/3$, the lower bound in Theorem \ref{thm:main} is trivial. Otherwise take any $p\in(\frac23,p_\alpha)$. Then $\Dbin p<\alpha$ and the condition of Proposition \ref{prop:lower} holds for all large $L$. Let $n\to\infty$, then $L\to\infty$, then $p\uparrow p_\alpha$. This proves $\lim_L\liminf_n\ge\Delta_\alpha/6$, read as a lower limit in $L$.
+
+\sub{Why this rectangle}
+All even permutations of the laboratories fix $\Omega_+$ and $\Omega_-$, and they act transitively on the six links. Under Hypothesis \ref{hyp:corr}, averaging over them turns any placement at four distinct points of the plane into a lower bound with leading coefficient $2\,\Gamma(q,\ell)/\Sigma$, where $q$ has largest entry $p$ and equal other entries. Proposition \ref{prop:gain} shows that the maximum over Euclidean placements is $(3p-2)/6$ and that it is attained only by the $3:4:5$ rectangle. Under Hypothesis \ref{hyp:curv} the same inequality holds for the distances of every spectral point, which is the starting point of the upper bound.
+
+\section{Upper bound}\label{sec:upper}
+
+Duality converts price inequalities at all spectral points into local maps for many copies. It applies to finitely many fixed tensors, whereas the target contains exponentially many words. We therefore bound prices uniformly, group each word into blocks from a finite list, and sum the resulting maps coherently.
+
+\begin{lemma}\label{lem:branch}
+For each $i$, $d_i^{\otimes(2m-2)}\otimes d_{i\pm1}^{\otimes m}\le\Omega_\pm$ up to a nonzero scalar.
+\end{lemma}
+\begin{proof}
+Consider the computational product bra on one rung with zeros at $A$ and its partner in $d_k$ and ones at the other two parties. It annihilates $d_k$, since it assigns equal bits to a singlet. On each of the other two coverings its amplitude has modulus $1/2$. Apply two such bras, for the two values $k\ne i$, to two of the first $2m$ rungs. Only the term $i$ survives.
+\end{proof}
+
+\begin{lemma}[uniform budget]\label{lem:budget}
+Assume Hypothesis \ref{hyp:curv}. Let $\frac13\le p'\le1$, let $N=\lceil m(3p'-2)_+/12\rceil+2$ and let $W_0$ consist of $N$ wires on each of the six links. For nonnegative integers $a_0,a_1,a_2$ with sum $b'>0$ and $\max_ia_i\le p'b'$,
+\[
+ \varphi\Bigl(\bigotimes_i(T_i^-)^{\otimes a_i}\Bigr)\le\varphi\bigl((\Omega_+\otimes W_0)^{\otimes b'}\bigr)
+ \qquad\text{for every spectral point }\varphi .
+\]
+\end{lemma}
+\begin{proof}
+Use the distances $d_\varphi$. By \eqref{eq:scale}, $\Sigma\ge2$ and $\ell_i\le2$. Lemma \ref{lem:branch} gives $\log_2\varphi(\Omega_+)\ge m\max_iv_i^+-4$. Hypothesis \ref{hyp:curv}, Lemma \ref{lem:cone} and Proposition \ref{prop:gain} bound the logarithm of the left side divided by $b'$ by
+\[
+ m\max_iv_i^++m(3p'-2)_+\frac\Sigma{12}\le\log_2\varphi(\Omega_+)+4+m(3p'-2)_+\frac\Sigma{12} .
+\]
+Since $4\le2\Sigma$, the last two terms are at most $N\Sigma=\log_2\varphi(W_0)$.
+\end{proof}
+
+\begin{proposition}[upper bound, conditional]\label{prop:upper}
+Assume Hypothesis \ref{hyp:curv}. Let $\frac13<p_0\le1$. Suppose either $p_0=1$ or $\Dbin{p_0}-\log_2\varrho_L>\alpha$. For every integer $b\ge3$ put $p'=\min\{1,p_0(b+1)/(b-2)\}$. Then
+\begin{equation}\label{eq:upper}
+ \limsup_{n\to\infty}\frac{\cost_{\min}(n,L,\alpha)}n\le\frac{L(3p'-2)_+}6+18+3\log_23+\frac{8L}b .
+\end{equation}
+For $p_0=1$ the same bound holds for exact conversion.
+\end{proposition}
+\begin{proof}
+\emph{Truncation.} Let $S$ be the set of words in which no letter occurs more than $p_0n$ times, and let $X=\sum_{y\in S}T_y^-$. If $p_0=1$, then $X$ is proportional to $\Omega_-^{\otimes n}$. Otherwise the squared distance from $\Omega_-^{\otimes n}$ to the line spanned by $X$ is at most
+\[
+ Z^{-n}\Bigl\Vert\sum_{y\notin S}T_y^-\Bigr\Vert^2\le\varrho_L^n\,\frac{3^n-\abs S}{3^n}\le3\cdot2^{-n(\Dbin{p_0}-\log_2\varrho_L)} .
+\]
+The first inequality uses the Gram norm and the second is the Chernoff bound for three binomial variables. For large $n$ this is at most $2^{-\alpha n}<1$. In particular $X\ne0$, and $X/\norm X$ meets the fidelity requirement.
+
+\emph{Blocks.} Let $n\ge b^2$ and $t=\lfloor n/b\rfloor\ge b$, so $b\le n/t<b+1$. For $y\in S$ with letter counts $k_i$ put $a_i=\lfloor k_i/t\rfloor$ and $b'=\sum_ia_i$. Then $n/t-3<b'\le n/t$, hence $b'\in\{b-2,b-1,b\}$ and
+\[
+ \frac{a_i}{b'}\le\frac{k_i}n\cdot\frac n{tb'}\le p_0\,\frac{b+1}{b-2} .
+\]
+The left side is also at most one. Lemma \ref{lem:budget} applies to $a=(a_0,a_1,a_2)$. There are finitely many such vectors for fixed $b$. By duality there is one function $h(t)$ with $\log_2h(t)=o(t)$, for fixed $L$, $b$ and $p_0$, such that
+\[
+ \bigotimes_i(T_i^-)^{\otimes a_it}\le(\Omega_+\otimes W_0)^{\otimes b't}\otimes G_{h(t)}
+\]
+for all of them. After a permutation of the copies, $T_y^-$ is the left side times fewer than $b+2t$ single-copy terms $T_i^-$. Each of these is supplied directly by $2m$ wires on every link. Unused tensors are nonzero and can be removed by product functionals. As in Section \ref{sec:hyp}, $G_q$ is a restriction of $3\lceil\log_2q\rceil$ wires on a path. Thus every $y\in S$ satisfies $T_y^-\le\Omega_+^{\otimes n}\otimes U$ for one common product $U$ of at most
+\[
+ 6Nn+12m(b+2t)+3\lceil\log_2h(t)\rceil
+\]
+wires.
+
+\emph{Coherent sum.} Let $M_v^{(y)}$, $v\in J$, be local maps with $T_y^-=(\bigotimes_vM_v^{(y)})(\Omega_+^{\otimes n}\otimes U)$. Scalars are absorbed in one of them. With a label shared by all parties, the maps $\sum_{y\in S}\bra y\otimes M_v^{(y)}$ send $G_{\abs S}\otimes\Omega_+^{\otimes n}\otimes U$ to $X$. This costs at most $3\lceil n\log_23\rceil$ further wires. Lemma \ref{lem:protocol}(b) turns the restriction into a protocol. Divide by $n$, use $t\le n/b$ and $12m=4L$, and note $6N\le L(3p'-2)_+/6+18$.
+\end{proof}
+
+To finish the proof of Theorem \ref{thm:main}, take $p_0=1$ if $p_\alpha=1$ and any $p_0\in(p_\alpha,1)$ otherwise. The function $\Dbin{\cdot}$ increases strictly on $[\frac13,1]$, so $\Dbin{p_0}>\alpha$ in the second case and the condition of Proposition \ref{prop:upper} holds for large $L$. Divide \eqref{eq:upper} by $L$ and let $L\to\infty$, then $b\to\infty$, then $p_0\downarrow p_\alpha$. The result is $\limsup_L\limsup_n\cost_{\min}/(nL)\le\Delta_\alpha/6$. Together with Section \ref{sec:lower} this proves the theorem.
+
+\sub{What is not controlled}
+Lemma \ref{lem:protocol}(b) rescales the local maps to contractions, and duality gives no bound on their norms. The success probability of the resulting protocol may be far smaller than any rate of interest. By \eqref{eq:trade} it is at most $2^{-(\Delta_\alpha/9-o(1))nL}$. We do not know the best probability compatible with cost $\Delta_\alpha/6$.
+
+\section{Exact conversion}
+
+For exact output the lower bound needs less. It uses single spectral points and no approximation theorem.
+
+\begin{proposition}[conditional]\label{prop:exact}
+Let $\cost_{\rm ex}(n,L)$ be the least cost of producing $\Omega_-^{\otimes n}$ exactly from $\Omega_+^{\otimes n}$ with positive probability. Assume Hypotheses \ref{hyp:eucl} and \ref{hyp:curv}. For every $L\in3\mathbb N$ the limit of $\cost_{\rm ex}(n,L)/n$ exists and
+\[
+ \frac L6-7.8\ \le\ \lim_{n\to\infty}\frac{\cost_{\rm ex}(n,L)}n\ \le\ \frac L6+22.8 .
+\]
+\end{proposition}
+\begin{proof}
+Costs of independent blocks add, so $\cost_{\rm ex}$ is subadditive in $n$ and the limit exists. The upper bound is \eqref{eq:upper} with $p_0=1$ and $b\to\infty$, since $18+3\log_23<22.8$. For the lower bound use placement $k$ of Section \ref{sec:lower} and a spectral point $\varphi$ realizing it. By Lemma \ref{lem:branch} with $i=k+2$, the scaled price $7\log_2\varphi(\Omega_-)$ is at least $28m-20$. As before, $7\log_2\varphi(\Omega_+)\le26m+7\log_23$. If $b_e$ wires on link $e$ suffice for $n$ copies, then $\sum_eb_e\abs e_k\ge n(2m-20-7\log_23)$. Summing over $k$ and dividing by $12$ gives $\cost_{\rm ex}\ge n(\frac L6-5-\frac74\log_23)$, and $5+\frac74\log_23<7.8$.
+\end{proof}
+
+The constants are not optimized. In \eqref{eq:lower} with $p=1$ the correction $\frac72\log_23\approx5.55$ per copy exceeds the leading term until $L$ is about $33$. The results describe leading behaviour in $L$ and should not be read as estimates for short ladders. For comparison, the one-copy cost at a fixed small success threshold is $2L/3+O(1)$ \cite{mpn002}.
+
+\section{Related work}
+
+\textbf{The same branch pattern with labels.}
+The geometric core of this note was already published in unrefereed form. Houlberg \cite{houl} studies the direct sums $X^2Y\oplus Y^2Z\oplus Z^2X$ and $XY^2\oplus YZ^2\oplus ZX^2$, where $X,Y,Z$ are the three pairings of four parties by $q$-level Bell pairs. For $q=2^m$ this is our pattern of branches with orthogonal labels attached. The two states have equal Schmidt spectra on all seven cuts, their exact conversion rate tends to $13/14$ as $q\to\infty$, and the extremal configuration is the $3:4:5$ rectangle. Lemma \ref{lem:gap} is a close relative of Lemma 7.1 there. A second paper \cite{houl2} describes all wire prices of four parties up to scale and gives limiting exact rates between direct sums of at least two wire graphs whose target graphs together connect all parties. If wires are added to the source, its Theorem 3 appears to give the exact price $L/6$ for the labelled version of our problem. We have not written out that derivation. The present note treats states whose branches are not orthogonal and carry no labels, charges transmitted qubits and adaptively placed pairs, and determines the dependence on the error exponent. An earlier unrefereed example of an exchange of two parties that preserves all cut ranks but lowers the conversion rate is \cite{xing}. Exact and approximate rates for related superpositions of matchings are compared in \cite{wp}, and \cite{is} shows for a related conversion that the geometric gain requires exponentially small success probability.
+
+\textbf{Same geometric tools.}
+Rao \cite{rao} combines the same correlation theorem with the sum bound \eqref{eq:sum} and studies four parties, the three perfect matchings, and conversions from superpositions of matchings under arbitrary postselection. Corollary 1 there already reduces an adaptive protocol to one local linear map per measurement record and charges multi-site gates by length at a fixed placement. The results bound the fidelity and the many-copy rate for producing one matching. For conversions between superpositions of matchings Rao does not determine a cost in Bell pairs, and an extension of the catalysis bound to consumed resources is left open there. The proof that the square is optimal for that problem combines Euler's quadrilateral identity with Ptolemy's inequality, as in Lemma \ref{lem:cone}. Labib and Russo \cite{lr} compare crossing diagonals with shorter sides on rectangles, with a $3:4:5$ rectangle as their illustration, to bound approximate stabilizer rank. Anand \cite{anand} proves a five-point inequality in CAT(0) spaces and deduces that a pentagon of Bell pairs costs $49/12$ GHZ states per copy, above the value $4$ given by cuts. Here the resource is Bell pairs, the source and target are superpositions of matchings, and the optimum depends on the error exponent.
+
+\textbf{Spectral and operational background.}
+Zhou \cite{zhou} develops prices of graph tensors and reviews the duality used above. Jensen and Vrana \cite{jv} characterize exact conversion rates as a function of the exponential decay of the success probability. In our problem the exponent $\alpha$ is imposed on the infidelity and the success probability is free. Oppenheim and Winter \cite{ow} introduced the exchange of the shares of two parties as a communication task. In the present version two further laboratories help and every link is charged.
+
+\sub{Open points}
+Verification of the hypotheses comes first. The upper bound needs curvature at \emph{every} spectral point of four parties, so a single exceptional point could raise the cost. The lower bound needs only the correlation inequality on one rectangle for products of qubit wires, and a direct proof of that case would remove its dependence on \cite{arith}. It would also be useful to have an explicit protocol below $\Delta_\alpha/3$, and to know the trade-off between cost and success exponent.
+
+{\footnotesize
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{eucl} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, preprint, 24 November 2026, unrefereed. \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{github.com/openai/math, commit 0a7d702}.
+\bibitem{arith} OpenAI, \emph{Arithmetic tensor geometry}, preprint, dated 9 December 2026 in the source and 11 December 2026 in the release, unrefereed. \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{github.com/openai/math, commit 0a7d702}.
+\bibitem{mpn004} JRMark-Lab, \emph{The many-copy price of exchanging two legs at a prescribed error exponent}, MPN-004, 2026. \href{https://github.com/JRMark-Lab/math-physics-papers/tree/main/papers/2026/004-many-copy-price}{Collection page}.
+\bibitem{zhou} H. Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors}, \href{https://arxiv.org/abs/2611.38525v3}{arXiv 2611.38525v3}.
+\bibitem{fls} T. Foertsch, A. Lytchak and V. Schroeder, \emph{Nonpositive curvature and the Ptolemy inequality}, Int. Math. Res. Not. 2007, rnm100, \href{https://arxiv.org/abs/0705.1042}{arXiv 0705.1042}.
+\bibitem{mpn002} JRMark-Lab, \emph{A linear price for exchanging two legs with identical cut spectra}, MPN-002, 2026. \href{https://github.com/JRMark-Lab/math-physics-papers/tree/main/papers/2026/002-single-copy-twist}{Collection page}.
+\bibitem{houl} A. Houlberg, \emph{Four-party tensors indistinguishable under every proper grouping have limiting asymptotic conversion rate 13/14}, version 1.1.0, 14 December 2026, unrefereed, \href{https://doi.org/10.5281/zenodo.25212836}{doi 10.5281/zenodo.25212836}.
+\bibitem{houl2} A. Houlberg, \emph{The projective geometry of four-party wire prices and exact tensor restriction rates}, version 1.0.0, 14 December 2026, unrefereed, \href{https://doi.org/10.5281/zenodo.25212492}{doi 10.5281/zenodo.25212492}.
+\bibitem{xing} xingzhicn, \emph{A four-party conversion gap beyond bipartition ranks}, 25 November 2026, unrefereed, \href{https://github.com/xingzhicn/four-party-tensor-conversion}{github.com/xingzhicn/four-party-tensor-conversion}.
+\bibitem{wp} P. Wu and Q. Peng, \emph{Two-error stability for Abelian code tensors, multipartite SLOCC strong converses and rate separations, and a sharp Walsh--Hadamard rank phase transition}, 13 December 2026, unrefereed, \href{https://doi.org/10.5281/zenodo.25145386}{doi 10.5281/zenodo.25145386}.
+\bibitem{is} Clawd, C. Iggulden-Schnell and Wren, \emph{Biased coherent-erasure quasinorms, necessity of $\alpha\ge1/2$ in Bug\'ar--Vrana operator geometric means for weights on two crossing cuts, and an operational LOCC-versus-SLOCC conversion gap}, 15 December 2026, unrefereed, \href{https://doi.org/10.5281/zenodo.25265133}{doi 10.5281/zenodo.25265133}.
+\bibitem{rao} X. Rao, \emph{Euclidean tensor geometry bounds fidelity of post-selected circuits}, \href{https://arxiv.org/abs/2612.39574v1}{arXiv 2612.39574v1}.
+\bibitem{lr} F. Labib and V. Russo, \emph{Exponential lower bounds on approximate stabilizer rank from planar tensor stability}, Section 2 and Figure 1, \href{https://arxiv.org/abs/2612.22763v1}{arXiv 2612.22763v1}.
+\bibitem{anand} E. Anand, \emph{The asymptotic rank of the five-cycle tensor}, \href{https://arxiv.org/abs/2611.36285v1}{arXiv 2611.36285v1}.
+\bibitem{jv} A. K. Jensen and P. Vrana, \emph{The asymptotic spectrum of LOCC transformations}, \href{https://arxiv.org/abs/1807.05130}{arXiv 1807.05130}.
+\bibitem{ow} J. Oppenheim and A. Winter, \emph{Uncommon information (the cost of exchanging a quantum state)}, \href{https://arxiv.org/abs/quant-ph/0511082}{arXiv quant-ph/0511082}.
+\end{thebibliography}}
+\end{document}

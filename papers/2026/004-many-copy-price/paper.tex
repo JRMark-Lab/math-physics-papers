@@ -1,0 +1,408 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,amsthm,microtype}
+\usepackage[margin=1in,headheight=15pt,headsep=18pt,footskip=31pt]{geometry}
+\usepackage{tikz,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{162D44}
+\definecolor{sea}{HTML}{006E69}
+\definecolor{rust}{HTML}{A43F28}
+\definecolor{muted}{HTML}{526678}
+\hypersetup{pdftitle={The many-copy price of exchanging two legs at a prescribed error exponent},pdfauthor={JRMark-Lab},pdfsubject={Quantum information, research note MPN-004}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}\textbf{MPN 004}\quad\color{muted}Quantum information}
+\fancyhead[R]{\sffamily\small\color{muted}JRMark-Lab\quad / \quad 25 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Math \& Physics Notes\quad / \quad Research note v1.0\quad / \quad Not peer reviewed}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{9pt plus 2pt minus 2pt}{3pt}{\sffamily\Large\bfseries\color{ink}}}
+\makeatother
+\newtheoremstyle{note}{3pt}{1pt}{\itshape}{}{\sffamily\bfseries\color{sea}}{.}{.5em}{}
+\theoremstyle{note}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\quad}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\uu}{\mathbf{u}}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\fontsize{22}{25}\selectfont The many-copy price of exchanging two\\[2pt] legs at a prescribed error exponent\par}
+{\small\color{muted}JRMark-Lab \quad$\cdot$\quad AI-assisted research note \quad$\cdot$\quad MPN-004}
+\medskip
+
+Four laboratories each hold one leg of a spin ladder whose rungs are covered by singlets. The pattern of the covering turns by one step along the ladder, and the laboratories want to reverse the sense of the turn by exchanging two legs. The Schmidt spectrum across every bipartition is the same before and after, so entanglement measures of single cuts give no lower bound on the cost. A single ladder nevertheless requires about $2/3$ of a Bell pair per rung \cite{mpn2}. Here we determine the price per copy when many ladders are processed together and the error is required to decrease exponentially with the number of copies.
+
+\sub{States}
+Write $[AB]=(\ket{0_A1_B}-\ket{1_A0_B})/\sqrt2$. The three singlet coverings of one rung are
+\[
+ d_0=[AB][CD],\qquad d_1=[AC][DB],\qquad d_2=[AD][BC].
+\]
+They sum to zero and have pairwise overlap $-1/2$. For $m\ge1$ set $L=3m$, read indices modulo three, and define
+\[
+ T_i^\pm=d_i^{\otimes 2m}\otimes d_{i\pm1}^{\otimes m},\qquad
+ \Omega_\pm=\frac{1}{\sqrt Z}\sum_{i=0}^2 T_i^\pm,\qquad
+ Z=3(1+2u),\quad u=(-1/2)^L .
+\]
+
+\sub{Task}
+The laboratories receive $\Omega_+^{\otimes n}$. Local operations on whole legs, local ancillas and classical communication are free, including joint operations on all copies. Each extra Bell pair and each qubit sent between two laboratories costs one unit. A protocol announces success with probability $P>0$. Its cost $B$ is the largest number of units used on a successful record. We write $F$ for the squared fidelity with $\Omega_-^{\otimes n}$ conditional on success, and require $1-F\le2^{-\alpha n}$ for a fixed $\alpha>0$. Let $B_\alpha(n,L;P_0)$ be the least cost among protocols with $P\ge P_0$.
+
+\sub{Result}
+All logarithms are to base two. The answer involves the relative entropy of a biased coin to one with bias $1/3$,
+\[
+ D(p)=p\log(3p)+(1-p)\log\tfrac{3(1-p)}2 ,\qquad D(1)=\log3 .
+\]
+It increases from $0$ to $\log 3$ on $[1/3,1]$. Let $p_\alpha\in[1/3,1]$ solve $D(p_\alpha)=\alpha$ if $\alpha<\log3$, and set $p_\alpha=1$ if $\alpha\ge\log3$. Define $\Delta_\alpha=\max\{0,3p_\alpha-2\}$. Since $D(2/3)=1/3$, this vanishes exactly for $\alpha\le1/3$.
+
+\begin{theorem}\label{main}
+Fix $\alpha>0$ and let the success thresholds $P_0=P_0(n,L)$ satisfy $0<P_0\le2^{-8n}$ and
+$\lim_{L\to\infty}\limsup_{n\to\infty}\frac1{nL}\log\frac1{P_0}=0$, with $L$ restricted to multiples of three. Then
+\[
+\boxed{\ \lim_{L\to\infty}\liminf_{n\to\infty}\frac{B_\alpha(n,L;P_0)}{nL}
+ =\lim_{L\to\infty}\limsup_{n\to\infty}\frac{B_\alpha(n,L;P_0)}{nL}=\frac{\Delta_\alpha}{3}.\ }
+\]
+The lower bound does not use $P_0\le2^{-8n}$. It holds for any threshold with the stated limit, including a constant one.
+\end{theorem}
+
+The limit $n\to\infty$ is taken first, at fixed $L$. The price therefore ranges from $0$ at $\alpha\le1/3$ to $1/3$ of a pair per copy and rung at $\alpha\ge\log 3$, where it equals the price of an exact output. Theorems \ref{conv} and \ref{ach} give the finite versions with explicit constants. In particular every admissible protocol obeys
+\[
+  B+\tfrac32\log(1/P)\ \ge\ nm(3p-2)-6n-6
+\]
+for each fixed $p\in(2/3,1]$ with $D(p)<\alpha$, once $L$ and then $n$ are large enough.
+
+\section{Where the price comes from}
+
+\sub{The spectra}
+Exchanging $C$ and $D$ sends $d_0,d_1,d_2$ to $-d_0,-d_2,-d_1$ and hence $\Omega_+$ to $\pm\Omega_-$. The cyclic exchange $B\to C\to D\to B$ permutes $d_0,d_1,d_2$ cyclically and preserves both states. Every bipartition can be moved by this cycle to one of $A|BCD$, $B|ACD$ and $AB|CD$, each of which is invariant under $C\leftrightarrow D$. The two states therefore have equal spectra on all seven cuts, and so do their tensor powers. A Schmidt-rank comparison of $\Omega_+^{\otimes n}$ with $\Omega_-^{\otimes n}$ gives the bound zero.
+
+\sub{Branches}
+The bound in this note compares individual terms. Expand
+\begin{equation}\label{expand}
+ \Omega_+^{\otimes n}=Z^{-n/2}\sum_{x\in\{0,1,2\}^n}X_x,\quad X_x=\bigotimes_{a=1}^nT^+_{x_a},\qquad
+ \Omega_-^{\otimes n}=Z^{-n/2}\sum_{y\in\{0,1,2\}^n}Y_y,\quad Y_y=\bigotimes_{a=1}^nT^-_{y_a}.
+\end{equation}
+Each $X_x$ and each $Y_y$ is a product of singlets. Its Schmidt spectra are flat, and their ranks depend on how often each branch occurs in the string. A linear map acts on every term of the first sum separately, and the triangle inequality over the $3^n$ terms costs a factor exponential in $n$. The rank deficits are exponential in $nL$, so this loss disappears from the leading order. Cancellations between the terms can make the output of a successful record very short. That effect is real, and it enters through the success probability $P$.
+
+\sub{Occupations}
+Let matching $c$ be the pair of edges occupied by $d_c$. Write $g_j$ for the fraction of letters equal to $j$ in $x$ and $f_j$ for the fraction in $y$. On each of the two edges of matching $c$, the strings $X_x$ and $Y_y$ have $nm\,s_c$ and $nm\,t_c$ singlets, where
+\begin{equation}\label{occ}
+ s_c=2g_c+g_{c-1},\qquad t_c=2f_c+f_{c+1},\qquad \textstyle\sum_cs_c=\sum_ct_c=3 .
+\end{equation}
+The pure source strings have $s=(2,1,0),(0,2,1),(1,0,2)$ and the pure target strings have $t=(2,0,1),(1,2,0),(0,1,2)$. Mixed strings fill the two triangles in Figure \ref{fig}. The part of the target triangle outside the source triangle consists of three tips, and tip $k$ is the set $f_k>2/3$. This follows from
+\begin{equation}\label{tri}
+ s_c-s_{c+1}=1-3g_{c+1}\le1,\qquad t_c-t_{c+1}=3f_c-1 ,
+\end{equation}
+which hold for all $c$ because the fractions sum to one.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small\sffamily,scale=1.0]
+\coordinate (s0) at (-.866,1.5);\coordinate (s1) at (-.866,-1.5);\coordinate (s2) at (1.732,0);
+\coordinate (t0) at (.866,1.5);\coordinate (t1) at (-1.732,0);\coordinate (t2) at (.866,-1.5);
+\fill[rust!12] (t0)--(t1)--(t2)--cycle;
+\fill[sea!18] (s0)--(s1)--(s2)--cycle;
+\draw[sea,thick] (s0)--(s1)--(s2)--cycle;
+\draw[rust,thick,dashed] (t0)--(t1)--(t2)--cycle;
+\draw[->,ink,very thick] (t0)--(.866,.54);
+\fill[ink] (.866,.5) circle (1.6pt);
+\foreach \v/\n/\a in {s0/$(2{,}1{,}0)$/above,s1/$(0{,}2{,}1)$/below,s2/$(1{,}0{,}2)$/right}{\fill[sea] (\v) circle (1.8pt);\node[sea,\a] at (\v) {\n};}
+\foreach \v/\n/\a in {t0/$(2{,}0{,}1)$/above,t1/$(1{,}2{,}0)$/left,t2/$(0{,}1{,}2)$/below}{\fill[rust] (\v) circle (1.8pt);\node[rust,\a] at (\v) {\n};}
+\begin{scope}[shift={(5.3,-1.4)},x=2.5cm,y=7cm]
+\draw[->] (0,0)--(2.0,0) node[below] {$\alpha$};
+\draw[->] (0,0)--(0,.40) node[right] {$\Delta_\alpha/3$};
+\draw[sea,very thick] (0,0)--(.3333,0);
+\draw[sea,very thick,domain=.6667:.9999,samples=80,variable=\p] plot ({(\p*ln(3*\p)+(1-\p)*ln(1.5*(1-\p)))/ln(2)},{\p-.66667});
+\draw[sea,very thick] (1.585,.33333)--(1.9,.33333);
+\draw[muted,densely dotted] (1.585,0)--(1.585,.3333) (0,.3333)--(1.585,.3333);
+\node[below] at (.3333,0) {$1/3$};\node[below] at (1.585,0) {$\log 3$};\node[left] at (0,.3333) {$1/3$};\node[below left] at (0,0) {$0$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: average occupations $(v_0,v_1,v_2)$ in the plane $v_0+v_1+v_2=3$. Source strings fill the solid triangle and target strings the dashed one. The arrow shows the assignment of Lemma \ref{assign} for the target $(2,0,1)$. Right: the price per copy and rung in Theorem \ref{main}.}
+\label{fig}
+\end{figure}
+
+\sub{Why many copies are cheaper than one}
+Consider the pure target string $y=00\cdots0$ with $t=(2,0,1)$. A single copy has only the three corners of the source triangle at its disposal. From $(1,0,2)$, matching 0 is short of $m$ singlets on each edge, and all surplus sits on matching 2. Surplus on one matching alone cannot be converted into the missing pairs, because its two edges do not connect the ends of a missing edge. The price is $2m=2L/3$ \cite{mpn2}. With many copies one may combine this string with a source string that uses branch 0 in a third of the copies and branch 2 in the rest. The average is $s=(4/3,1/3,4/3)$. The shortage on matching 0 falls to $2m/3$ per copy and edge, and the surplus is $m/3$ on each edge of the two other matchings. Those four edges form a closed loop through all four laboratories, and entanglement swapping around the loop produces missing pairs. The price becomes $m=L/3$ per copy.
+
+\sub{Role of the error}
+In the target, branch $k$ occurs in about a third of the copies. Strings with $f_k\ge p$ carry a weight close to $2^{-nD(p)}$. An error $2^{-\alpha n}$ allows a protocol to omit them if $D(p)>\alpha$ and rules this out if $D(p)<\alpha$. The most expensive strings that must still be produced have $f_k$ close to $p_\alpha$.
+
+\section{The lower bound}
+
+Put
+\[
+ \eta_L=\log\frac{1+2\abs u}{1+2u}\ \ge 0,\qquad \eta_L\to0\ \text{ as }L\to\infty .
+\]
+
+\begin{theorem}\label{conv}
+Let $2/3<p\le1$ and $p_n=\ceil{pn}/n$. Suppose that $m,n\ge1$ satisfy
+\begin{equation}\label{cond}
+ n\bigl[\alpha-D(p_n)-\eta_L\bigr]\ge\log\bigl[16(n+1)\bigr].
+\end{equation}
+Then every protocol with success probability $P>0$ and $1-F\le2^{-\alpha n}$ has
+\begin{equation}\label{finite}
+ B+\tfrac32\log\frac1P\ \ge\ nm(3p-2)-6n-6 .
+\end{equation}
+\end{theorem}
+
+If $D(p)<\alpha$, first choose $L$ so large that $\eta_L<\alpha-D(p)$. Since $p_n\to p$, condition \eqref{cond} then holds for all large $n$ at this $L$. The protocol may choose where to place its resources depending on earlier outcomes.
+
+\sub{Records}
+A protocol has finitely many rounds and outcomes. Refine every successful record until it fixes all local Kraus outcomes and all local randomness, take local ancillas pure, and expand discarded local registers in a product basis. The refined successful records $l$ correspond to linear maps $K_l$ on the four legs with $\sum_lK_l^\dagger K_l\le I$. The map $K_l$ already includes the charged Bell pairs used along the record. With $T=\Omega_-^{\otimes n}$ write
+\begin{equation}\label{split}
+ R_l=K_l\Omega_+^{\otimes n}=c_lT+e_l,\quad e_l\perp T,\qquad
+ \sum_l\abs{c_l}^2=PF,\quad\sum_l\norm{e_l}^2=P(1-F).
+\end{equation}
+Refinement does not change the number of units spent, so each $l$ uses at most $B$.
+
+\sub{Ranks}
+Cut $c$ is the bipartition that keeps the ends of each edge of matching $c$ together. It crosses all edges of the other two matchings. By \eqref{occ}, $X_x$ and $Y_y$ have flat Schmidt spectra across cut $c$ with ranks
+\begin{equation}\label{rank}
+ 2^{2nm(3-s_c)}\quad\text{and}\quad 2^{2nm(3-t_c)} .
+\end{equation}
+Let $b_{lc}$ be the number of units spent across cut $c$ on record $l$. A shared Bell pair multiplies the Schmidt rank by two. Moving one qubit across the cut multiplies it by at most two, as one sees by expanding the vector in the basis of that qubit. Local maps do not increase it. Hence $K_lX_x$ has rank at most $2^{2nm(3-s_c)+b_{lc}}$. If a unit vector $Y$ has a flat spectrum of rank $r_Y$ and $V$ has rank $r$, the projector $\Pi$ onto the support of $V$ on one side gives $\abs{\langle Y|V\rangle}\le\norm{\Pi Y}\norm V\le\sqrt{r/r_Y}\,\norm V$. Therefore, for every $c$,
+\begin{equation}\label{overlap}
+ \abs{\langle Y_y|K_lX_x\rangle}\le2^{-(r_c-b_{lc}/2)}\norm{K_lX_x},\qquad r_c=nm(s_c-t_c).
+\end{equation}
+This estimates an inner product. No measurement of $x$, $y$ or the record is implied, and the cut may be chosen separately for each triple $(l,x,y)$.
+
+\sub{An orientation for each record}
+A record may favour some edges over others, and the hard target strings for it depend on this choice. Every edge crosses exactly two of the three cuts, so $\sum_cb_{lc}\le2B$. The three numbers $2b_{l,k+1}+b_{l,k+2}$ with $k=0,1,2$ sum to $3\sum_cb_{lc}\le6B$. At least one of them is at most $2B$. Assign to $l$ one such index $k(l)$, and let $J_k$ be the set of records with $k(l)=k$. This assignment depends only on the resources spent along the record.
+
+\begin{lemma}\label{lem}
+Let $l\in J_k$ and let $y$ have $f_k\ge p$. Then for every source string $x$ there is a cut $c$ with
+\[
+ r_c-\tfrac12b_{lc}\ \ge\ w:=\tfrac13\bigl[nm(3p-2)-B\bigr].
+\]
+\end{lemma}
+\begin{proof}
+Since $\sum_cr_c=0$, the relations \eqref{tri} give
+\[
+ 2r_{k+1}+r_{k+2}=r_{k+1}-r_k=nm\bigl[(t_k-t_{k+1})-(s_k-s_{k+1})\bigr]\ge nm(3f_k-2)\ge nm(3p-2).
+\]
+Subtract $\frac12(2b_{l,k+1}+b_{l,k+2})\le B$ and divide by three. The left side becomes the average of $r_c-b_{lc}/2$ over $c=k+1,k+2$ with weights $2/3,1/3$, so one of the two terms is at least $w$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{conv}]
+By \eqref{split} some $k$ satisfies $\sum_{l\in J_k}\abs{c_l}^2\ge PF/3$. Fix it, and let $\mathcal A$ be the set of target strings with $f_k\ge p$. Consider the array of amplitudes
+\[
+ a_{ly}=\langle Y_y|R_l\rangle,\qquad l\in J_k,\ y\in\mathcal A .
+\]
+We bound its Euclidean norm $\norm a$ from both sides.
+
+\emph{Upper estimate.} Insert \eqref{expand}. By \eqref{overlap} and Lemma \ref{lem} each term obeys $\abs{\langle Y_y|K_lX_x\rangle}\le2^{-w}\norm{K_lX_x}$. The triangle inequality over $x$, and $\sum_l\norm{K_lX_x}^2\le1$ for each unit vector $X_x$, give
+\begin{equation}\label{up}
+ \norm a\le Z^{-n/2}\,3^n\,\abs{\mathcal A}^{1/2}\,2^{-w}.
+\end{equation}
+
+\emph{Lower estimate.} The Gram matrix of $T_0^-,T_1^-,T_2^-$ has diagonal entries $1$ and all other entries $u$. Its eigenvalues are $1+2u,1-u,1-u$. The Gram matrix of the $Y_y$ is its $n$-th tensor power, with norm at most $(1+2\abs u)^n$. Moreover $\langle T_j^-|\Omega_-\rangle=(1+2u)/\sqrt Z=\kappa$ with $\kappa^2=(1+2u)/3$, so $\langle Y_y|T\rangle=\kappa^n$ for every $y$. From \eqref{split} and the reverse triangle inequality,
+\begin{equation}\label{low}
+ \norm a\ge\sqrt{PF/3}\;\abs{\mathcal A}^{1/2}\kappa^n-\sqrt{P(1-F)}\,(1+2\abs u)^{n/2}.
+\end{equation}
+
+\emph{The error term.} With $q=\ceil{pn}$ the set $\mathcal A$ contains the $\binom nq2^{n-q}$ strings in which $k$ occurs $q$ times. The binomial distribution with parameters $n$ and $q/n$ has $n+1$ values, the largest at $q$, so $\binom nq(q/n)^q(1-q/n)^{n-q}\ge1/(n+1)$. This is equivalent to
+\begin{equation}\label{count}
+ \abs{\mathcal A}\ge\frac{3^n\,2^{-nD(p_n)}}{n+1}.
+\end{equation}
+The ratio of the squares of the second and first terms in \eqref{low} is therefore at most
+\[
+ \frac{3\cdot2^{-\alpha n}(1+2\abs u)^n}{F\,\abs{\mathcal A}\,\kappa^{2n}}
+ \le\frac{3(n+1)}{F}\,2^{-n[\alpha-D(p_n)-\eta_L]}\le\frac{3}{16F}\le\frac14 .
+\]
+The last two steps use \eqref{cond}, which also implies $\alpha n\ge4$ and so $F\ge15/16$. Hence $\norm a\ge\frac12\sqrt{PF/3}\,\abs{\mathcal A}^{1/2}\kappa^n$. The factor $\abs{\mathcal A}^{1/2}$ cancels against \eqref{up}. Using $F\ge3/4$ and $3/(\sqrt Z\,\kappa)=3/(1+2u)$, we find
+\[
+ \tfrac14\sqrt P\le\Bigl(\frac3{1+2u}\Bigr)^n2^{-w}.
+\]
+Since $u\ge-1/8$, the bracket is at most $4$. Taking logarithms gives $w\le\frac12\log(1/P)+2n+2$, which is \eqref{finite}.
+\end{proof}
+
+The whole set $\mathcal A$ is needed in this argument. The amplitude of a single rare string can be smaller than the total allowed error, which could then hide its absence.
+
+\section{The protocol}
+
+\begin{theorem}\label{ach}
+Let $\alpha>0$ and $p'\in[2/3,1)$ with $D(p')>\alpha$. There is an $L_0$, and for each $L=3m\ge L_0$ an $n_0(L)$, such that for $n\ge n_0(L)$ some protocol achieves
+\begin{equation}\label{cost}
+ B\le nm(3p'-2)+17n+18m+9,\qquad P\ge2^{-8n},\qquad 1-F\le2^{-\alpha n}.
+\end{equation}
+For $p'=1$ the same bounds on $B$ and $P$ hold with $F=1$, for all $m,n\ge1$.
+\end{theorem}
+
+The placement of Bell pairs is fixed in advance and every record uses the same amount. For $\alpha<1/3$ one may take $p'=2/3$, and the cost is only $O(n+m)$.
+
+\sub{Reduction to multiples of three}
+Let $N=\floor{n/3}$ and $\nu=3N$. For the remaining $n-\nu\le2$ copies, laboratory $A$ prepares $\Omega_-$ afresh and sends three legs of each, at a cost $9m(n-\nu)\le18m$. The corresponding source copies are ignored. If $N=0$ this finishes the task. From here on $\nu\ge3$ copies are to be converted. This choice removes all rounding from the assignment below.
+
+\sub{Target strings to be kept}
+Let $\mathcal S$ be the set of $y\in\{0,1,2\}^\nu$ whose three letter fractions are all at most $p'$, and $\Psi_{\mathcal S}=\sum_{y\in\mathcal S}Y_y$. We shall produce the normalized $\Psi_{\mathcal S}$. Its infidelity with $\Omega_-^{\otimes\nu}$ is at most the squared distance from $\Omega_-^{\otimes\nu}$ to any multiple of $\Psi_{\mathcal S}$. With the multiple $Z^{-\nu/2}\Psi_{\mathcal S}$, the remainder is the sum over the complement $\mathcal S^c$, and
+\begin{equation}\label{trunc}
+ 1-F\le\frac{(1+2\abs u)^\nu\abs{\mathcal S^c}}{Z^\nu}\le3\cdot2^{-\nu[D(p')-\eta_L]} .
+\end{equation}
+For the second inequality, $\abs{\mathcal S^c}/3^\nu$ is at most three times the probability that a uniformly random string has $f_0>p'$. Compare the uniform distribution with the one in which letters are independent and equal to $0$ with probability $p'$ and to $1$ or $2$ with probability $(1-p')/2$ each. The ratio of the probabilities of a string decreases with $f_0$ and equals $2^{-\nu D(p')}$ at $f_0=p'$. Summation over $f_0>p'$ gives the claim. Choose $L_0$ with $D(p')-\eta_L>\alpha$ for $L\ge L_0$. Since $\nu\ge n-2$, the right side of \eqref{trunc} is below $2^{-\alpha n}$ for all large $n$. If $p'=1$ then $\mathcal S$ contains all strings and $F=1$.
+
+\sub{A source string for each target string}
+Let $a_j$ be the number of letters $j$ in $y$ and put
+\[
+ q_y=\max\{0,\ a_0-2N,\ a_1-2N,\ a_2-2N\}\le\nu(p'-2/3).
+\]
+At most one $a_k$ exceeds $2N$.
+
+\begin{lemma}\label{assign}
+There are nonnegative integers $G_0,G_1,G_2$ with sum $\nu$ such that a source string with letter counts $G$ has, on each edge of matching $c$, exactly as many singlets as $Y_y$ if $q_y=0$. If $a_k=2N+q_y$ with $q_y>0$, it has $mq_y$ more on the matchings $c\ne k$ and $2mq_y$ fewer on matching $k$.
+\end{lemma}
+\begin{proof}
+If $q_y=0$ take $G_{j+1}=2N-a_j$ for all $j$. If $a_k>2N$ take $G_{k+1}=0$, $G_{k+2}=2N-a_{k+1}$ and $G_k=N+a_{k+1}$. In the second case $a_{k+1}<N$. Both choices are nonnegative and sum to $3N$. In the first case the source has $m(2G_c+G_{c-1})=m(6N-2a_{c-1}-a_{c+1})=m(2a_c+a_{c+1})$ singlets on each edge of matching $c$, which is the target number. In the second case the numbers of source singlets on matchings $k,k+1,k+2$, divided by $m$, are
+\[
+ 4N+a_{k+1},\qquad N+a_{k+1},\qquad 4N-2a_{k+1} .
+\]
+The target needs $2a_k+a_{k+1}$, $2a_{k+1}+a_{k+2}$ and $2a_{k+2}+a_k$. Substitute $a_k=2N+q_y$ and $a_{k+2}=N-q_y-a_{k+1}$. The differences are $-2q_y,q_y,q_y$.
+\end{proof}
+
+The shift moves $t$ to the boundary $s_k-s_{k+1}=1$ of the source triangle, in the direction that shares the surplus equally between the two matchings that will be used for swapping. For each $y\in\mathcal S$ let $x(y)$ be the first source string in lexicographic order with the counts of Lemma \ref{assign}. Each laboratory can compute $x(y)$ from $y$.
+
+\sub{Prepaid pairs}
+Put $d_{\max}=m\max_{y\in\mathcal S}q_y$ and $E=\ceil{(d_{\max}+1)/2}$. Each of the six edges receives $2\nu+E$ Bell pairs, where the $2\nu$ pairs replace singlets measured in step 2. Laboratory $A$ also needs $3\ceil{\log\abs{\mathcal S}}\le3(\nu\log3+1)$ qubits of communication to share a label. The total for the $\nu$ copies is at most
+\[
+ 12\nu+3(d_{\max}+2)+3\nu\log3+3\ \le\ 3m\nu(p'-2/3)+17\nu+9 .
+\]
+Together with the $18m$ from the reduction, this gives the cost in \eqref{cost}.
+
+\sub{Step 1, label}
+Laboratory $A$ prepares $\abs{\mathcal S}^{-1/2}\sum_{y\in\mathcal S}\ket y^{\otimes4}$ and sends one register to each other laboratory. All later operations are controlled by the local copy of $y$. The source is a superposition over all strings. The next step picks out the component $X_{x(y)}$ for each $y$ with a single Kraus operator, so the desired string need not occur by chance as a measurement outcome.
+
+\sub{Step 2, filter}
+On one rung consider the computational bra with $0$ at $A$ and at its partner in matching $j$, and $1$ at the two other laboratories. It annihilates $d_j$, because a singlet has no amplitude on equal bits. Its amplitude on the two other coverings has modulus $1/2$. In copy $a$ take two of the first $2m$ rungs, on which $T_i^+$ equals $d_i\otimes d_i$. Apply the bra for one of the two branches $i\ne x_a(y)$ on the first rung and the bra for the other branch on the second. Only branch $x_a(y)$ survives, with an amplitude of modulus $1/4$. Each laboratory applies its local factor
+\[
+ \sum_{y\in\mathcal S}\proj y\otimes\bigotimes_{a=1}^\nu\ket{00}\bra{\beta_{a}(y)},
+\]
+where $\beta_a(y)$ are its two bits in copy $a$, and announces only whether this Kraus operator occurred. If all four succeed, a diagonal unitary at $A$ removes the known sign for each $y$. The unnormalized state is
+\[
+ (16Z)^{-\nu/2}\,\abs{\mathcal S}^{-1/2}\sum_{y\in\mathcal S}\ket y^{\otimes4}\otimes X'_{x(y)},
+\]
+where $X'_x$ is $X_x$ without the measured rungs. The labels are orthogonal, so the success probability is exactly $(16Z)^{-\nu}$.
+
+\sub{Step 3, inventory and routes}
+Copy $a$ has lost two singlets on each edge of matching $x_a(y)$, at most $2\nu$ on any edge in total. The first $2\nu$ prepaid pairs cover this loss. If $q_y=0$ all requirements are now met, nothing is swapped, and the surplus is disposed of in step 4. Otherwise let $d=mq_y$ and set aside what the target needs on the matchings $c\ne k$. Each of their four edges has at least $d+E$ spare pairs. Each edge of matching $k$ still lacks at most
+\[
+ v=\max\{0,2d-E\}
+\]
+pairs. We create exactly $v$ and dispose of any excess in step 4. Let the edges of matching $k$ be $\{i,j\}$ and $\{g,h\}$. Create the pairs $ij$ along the paths $igj$ and $ihj$, and the pairs $gh$ along $gih$ and $gjh$. The first path of each edge serves $\ceil{v/2}$ requests and the second $\floor{v/2}$. The loads are
+\[
+ ig:\ 2\ceil{v/2},\qquad jh:\ 2\floor{v/2},\qquad gj:\ v,\qquad ih:\ v .
+\]
+If $v>0$ they are at most $v+1=2d-E+1\le d+E$, because $2E\ge d_{\max}+1\ge d+1$. The routes are therefore feasible for all parities and for every $y\in\mathcal S$, with the same prepaid pairs.
+
+\sub{Step 4, coherent execution}
+The number of swaps depends on $y$. If the public record revealed it, the superposition over $y$ would be damaged. We fix a list of slots that is the same for all $y$. There are enough swap slots at each laboratory for the largest number of swaps ever needed there, and enough disposal slots on each edge for the largest number of surplus pairs. Known local unitaries turn singlets into $\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$, and permutations controlled by $y$ bring the qubits used in a slot to fixed positions.
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\parsep}{0pt}
+\item In a swap slot one laboratory reports two bits. If the slot is active for $y$, they are the result of a Bell measurement on the halves of two independent pairs. Each result has amplitude $1/2$ and leaves a Bell pair between the outer ends, up to a Pauli operator.
+\item In a disposal slot both ends of one edge report one bit. If the slot is active, one end measures a surplus pair in the $Z$ basis and the other in the $X$ basis. Each of the four joint results has amplitude $\pm1/2$.
+\item If the slot is inactive for $y$, the same laboratories report uniform bits generated locally.
+\end{itemize}
+For a laboratory that reports $o$ out of $\omega$ possible values, the slot is implemented by the single Kraus operator
+\[
+ M_o=\sum_{y\in\mathcal S}\proj y\otimes M_{o,y},\qquad
+ M_{o,y}=\begin{cases}\ket{0\cdots0}\bra{\phi_o}&\text{active},\\ \omega^{-1/2}I&\text{inactive},\end{cases}
+\]
+where the $\phi_o$ form the measured basis of the register used in the slot, and all other registers are untouched. It satisfies $\sum_oM_o^\dagger M_o=I$, since this holds in each block. The common alphabet and the absence of any other output mean that nobody records whether the slot was active. After the announcement the laboratories apply the Pauli corrections, controlled by $y$ and by the public values, and $A$ removes the known sign of each block.
+
+Every slot now contributes the same amplitude $1/2$ for every public value and every $y$. All public records are accepted, so this step has probability one. Each laboratory began the step with the same number of qubits for every $y$, and the target uses the same number $\nu L$ for every $y$. All others have been reset to $\ket0$ and can be moved to fixed positions. After a last controlled permutation of singlets into the rung order of $Y_y$, each record leaves the same normalized state
+\[
+ \abs{\mathcal S}^{-1/2}\sum_{y\in\mathcal S}\ket y^{\otimes4}\otimes Y_y .
+\]
+
+\sub{Step 5, removing the label}
+Let $M=\abs{\mathcal S}$ and number the strings in $\mathcal S$ by $0,\ldots,M-1$. Each laboratory measures its label in the Fourier basis of $\mathbb Z_M$. Accept the $M^3$ outcomes whose sum vanishes modulo $M$. The phases cancel and every accepted outcome leaves the vector $M^{-5/2}\Psi_{\mathcal S}$. The probability of this step is
+\[
+ M^3\cdot M^{-5}\norm{\Psi_{\mathcal S}}^2=\frac{\norm{\Psi_{\mathcal S}}^2}{M^2}\ge\frac{(1-2\abs u)^\nu}{M},
+\]
+because the Gram matrix of the $Y_y$ has least eigenvalue at least $(1-2\abs u)^\nu$, and so does each of its principal submatrices.
+
+\sub{Success probability}
+The only steps that can fail are 2 and 5. With $M\le3^\nu$, $Z\le3(1+2\abs u)$ and $\abs u\le1/8$,
+\begin{equation}\label{prob}
+ P\ge\left[\frac{1-2\abs u}{48Z}\right]^\nu
+ \ge\left[\frac1{144}\cdot\frac{1-2\abs u}{1+2\abs u}\right]^\nu\ge240^{-\nu}\ge2^{-8n}.
+\end{equation}
+This proves Theorem \ref{ach}. If $\mathcal S$ contains all strings, then $\norm{\Psi_{\mathcal S}}^2=Z^\nu$ and $P=144^{-\nu}$ exactly. \hfill$\square$
+
+\section{Consequences}
+
+\begin{proof}[Proof of Theorem \ref{main}]
+\emph{Lower bound.} If $\alpha\le1/3$ there is nothing to show. Otherwise take $p\in(2/3,1)$ with $D(p)<\alpha$. Theorem \ref{conv} applies to all large $n$ for every large $L=3m$. For protocols with $P\ge P_0$, dividing \eqref{finite} by $nL$ gives
+\[
+ \liminf_{n\to\infty}\frac{B_\alpha}{nL}\ge\frac{3p-2}3-\frac6L-\frac32\limsup_{n\to\infty}\frac{\log(1/P_0)}{nL}.
+\]
+Let $L\to\infty$ and then $p\uparrow p_\alpha$. At $\alpha\ge\log3$ this covers $p_\alpha=1$ as a limit, since $D(p)<\log3$ for $p<1$.
+
+\emph{Upper bound.} If $\alpha<\log3$ take $p'\in(p_\alpha,1)$ with $p'\ge2/3$, so that $D(p')>\alpha$. If $\alpha\ge\log3$ take $p'=1$. The protocol of Theorem \ref{ach} is admissible because $P\ge2^{-8n}\ge P_0$. It gives
+\[
+ \limsup_{n\to\infty}\frac{B_\alpha}{nL}\le\frac{3p'-2}3+\frac{17}L .
+\]
+Let $L\to\infty$ and then $p'\downarrow\max\{p_\alpha,2/3\}$.
+\end{proof}
+
+The lower bound also shows how rare success must become if fewer pairs are used.
+
+\begin{corollary}\label{exp}
+Let $c<\Delta_\alpha/3$. Consider protocols with $1-F\le2^{-\alpha n}$ whose costs satisfy
+\[
+ \limsup_{L\to\infty}\,\limsup_{n\to\infty}\frac B{nL}\le c .
+\]
+Then
+\[
+ \liminf_{L\to\infty}\liminf_{n\to\infty}\frac1{nL}\log\frac1P\ \ge\ \frac23\left(\frac{\Delta_\alpha}3-c\right).
+\]
+\end{corollary}
+\begin{proof}
+Take $p\in(2/3,1)$ with $D(p)<\alpha$, then $L$ large and $n$ large, so that Theorem \ref{conv} applies. Divide \eqref{finite} by $nL=3nm$ and solve for the success exponent,
+\[
+ \frac{1}{nL}\log\frac1P\ \ge\ \frac23\left[\frac{3p-2}{3}-\frac{B}{nL}-\frac{6}{L}-\frac{6}{nL}\right].
+\]
+Take the limits in $n$ and then $L$, and let $p\uparrow p_\alpha$.
+\end{proof}
+
+For an exact output without any extra entanglement the exponent is at least $2/9$ per copy and rung. The corollary is a necessary condition. We do not construct protocols that attain this exponent.
+
+\sub{Scope}
+The protocol succeeds with a probability that is exponentially small in $n$ but not in $nL$. A constant success probability is covered by the lower bound, and whether it can be reached at the same leading cost is not addressed. The steps that lose probability are the choice of source branches and the erasure of the label. The cost is defined for four laboratories that each control a whole leg. If operations between legs on the same rung were free, one layer of them would interchange the two states.
+
+\sub{Comparison with one copy}
+For one copy the exact price is $2L/3+O(1)$ at a fixed success threshold up to $1/144$, and the lower bound there tolerates a constant error \cite{mpn2}. Averaging over branches needs several copies and is absent there. For many copies at thresholds $P_0\le2^{-8n}$, a small constant error does not suffice for a price linear in $L$. If $\alpha<1/3$, Theorem \ref{ach} with $p'=2/3$ converts them, for $L$ large and then $n$ large, at a cost $17n+18m+9$, which is at most $17/L+o(1)$ per copy and rung as $n\to\infty$, with $P\ge2^{-8n}$ and an error that tends to zero.
+
+\sub{Related work}
+The exchange of two shares of a quantum state was introduced by Oppenheim and Winter \cite{ow}. Lee, Bae, Yamasaki and Lee bound its entanglement cost, also with an assisting referee \cite{qui}. In our setting $A$ and $B$ assist, all links are charged, and the state is a specific superposition whose cut spectra give no information. Error exponents and the method of types are standard for bipartite entanglement concentration \cite{hay}. For exact multipartite conversion, the trade-off between rate and success exponent is formulated in terms of an asymptotic spectrum \cite{jv}, with explicit bounds for sparse states \cite{bv}. Several unrefereed works of December 2026 study close relatives of this conversion through copy rates. Houlberg \cite{houl} treats the same cyclic pattern of branches with orthogonal labels attached. The two states there have equal spectra on all seven cuts, the exact rate under stochastic operations tends to $13/14$, and the rate at vanishing error is one, which parallels the vanishing leading price for $\alpha\le1/3$ here. Wu and Peng \cite{wp} compare exact and approximate rates for superpositions of two matchings related by exchanging two parties. Iggulden-Schnell and coauthors \cite{is} show for a related conversion that a gain over the deterministic rate requires exponentially small success probability. These papers do not charge for added entanglement.
+
+We fix the rate at one copy per copy, supplement the source with Bell pairs, and use the exponent of the conditional infidelity as the parameter. The arguments above are self-contained and use none of these results.
+
+{\footnotesize
+\enlargethispage{3\baselineskip}
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{mpn2} JRMark-Lab, \emph{A linear price for exchanging two legs with identical cut spectra}, Math and Physics Papers, MPN-002 (2026), not peer reviewed.
+\bibitem{ow} J. Oppenheim and A. Winter, \emph{Uncommon information (the cost of exchanging a quantum state)}, \href{https://arxiv.org/abs/quant-ph/0511082}{arXiv quant-ph/0511082}.
+\bibitem{qui} Y. Lee, J. Bae, H. Yamasaki and S. Lee, \emph{Improved bounds on quantum uncommon information}, \href{https://arxiv.org/abs/2406.14879}{arXiv 2406.14879}.
+\bibitem{hay} M. Hayashi, M. Koashi, K. Matsumoto, F. Morikoshi and A. Winter, \emph{Error exponents for entanglement concentration}, \href{https://arxiv.org/abs/quant-ph/0206097}{arXiv quant-ph/0206097}.
+\bibitem{jv} A. K. Jensen and P. Vrana, \emph{The asymptotic spectrum of LOCC transformations}, \href{https://arxiv.org/abs/1807.05130}{arXiv 1807.05130}.
+\bibitem{bv} D. Bug\'ar and P. Vrana, \emph{Explicit error bounds for entanglement transformations between sparse multipartite states}, \href{https://arxiv.org/abs/2309.11429}{arXiv 2309.11429}.
+\bibitem{houl} A. Houlberg, \emph{Four-party tensors indistinguishable under every proper grouping have limiting asymptotic conversion rate 13/14}, 14 December 2026, unrefereed, \href{https://doi.org/10.5281/zenodo.25212836}{doi 10.5281/zenodo.25212836}.
+\bibitem{wp} P. Wu and Q. Peng, \emph{Two-error stability for Abelian code tensors, multipartite SLOCC strong converses and rate separations, and a sharp Walsh--Hadamard rank phase transition}, 13 December 2026, unrefereed, \href{https://doi.org/10.5281/zenodo.25145386}{doi 10.5281/zenodo.25145386}.
+\bibitem{is} Clawd, C. Iggulden-Schnell and Wren, \emph{Biased coherent-erasure quasinorms, necessity of $\alpha\ge1/2$ in Bug\'ar--Vrana operator geometric means for weights on two crossing cuts, and an operational LOCC-versus-SLOCC conversion gap}, 15 December 2026, unrefereed, \href{https://doi.org/10.5281/zenodo.25265133}{doi 10.5281/zenodo.25265133}.
+\end{thebibliography}}
+\end{document}

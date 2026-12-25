@@ -1,0 +1,395 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,amsthm,microtype}
+\usepackage[margin=1in,headheight=15pt,headsep=18pt,footskip=31pt]{geometry}
+\usepackage{tikz,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{162D44}
+\definecolor{sea}{HTML}{006E69}
+\definecolor{rust}{HTML}{A43F28}
+\definecolor{muted}{HTML}{526678}
+\hypersetup{pdftitle={One matrix product state for every short interval of a gapped chain},pdfauthor={JRMark-Lab},pdfsubject={Quantum many-body physics, research note MPN-003}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}\textbf{MPN 003}\quad\color{muted}Quantum many-body physics}
+\fancyhead[R]{\sffamily\small\color{muted}JRMark-Lab\quad / \quad 25 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Math \& Physics Notes\quad / \quad Research note v1.0\quad / \quad Not peer reviewed}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-14pt plus -3pt}{5pt}{\sffamily\Large\bfseries\color{sea}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-9pt plus -2pt}{3pt}{\sffamily\normalsize\bfseries\color{sea}}}
+\makeatother
+\newtheoremstyle{note}{7pt}{5pt}{\itshape}{0pt}{\sffamily\bfseries\color{sea}}{.}{.5em}{}
+\theoremstyle{note}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dG}{d\Gamma}
+\makeatletter\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont\noindent\textit{#1\@addpunct{.}}\hspace{.5em}\ignorespaces}{\popQED\par\smallskip}\makeatother
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\fontsize{22}{25}\selectfont One matrix product state\\[2pt] for every short interval of a gapped chain\par}
+{\small\color{muted}JRMark-Lab \quad$\cdot$\quad AI-assisted research note \quad$\cdot$\quad MPN-003}
+\medskip
+
+Numerical work on very long spin chains keeps the bond dimension of a matrix product state (MPS) fixed while the length $N$ grows. The overlap with the true ground state then typically decays exponentially in $N$, yet local expectation values stay accurate. We ask how large the bond dimension must be for a single pure MPS to reproduce the reduced state of every interval of at most $k$ sites within trace-norm error $\varepsilon$. For ground states with a spectral gap, deleting labels from the exact canonical MPS is enough, and the required bond dimension grows more slowly than any power of $k/\varepsilon$.
+
+\begin{theorem}[Gapped chains]\label{thm:gap}
+Fix $d\ge2$, $J>0$ and $\Delta>0$. There are constants $C$ and $\nu$, with $C$ depending only on $d,J,\Delta$ and $\nu$ universal (the power of the logarithm hidden in the $\tilde O$ of \cite[Eq.\ (20)]{db}), such that the following holds for all $N\ge2$, $k\ge1$ and $0<\varepsilon\le1$. Let $\psi$ be the unique ground state of $H=\sum_{j=1}^{N-1}h_{j,j+1}$ on an open chain of $N$ sites of dimension $d$, with $\norm{h_{j,j+1}}\le J$ and spectral gap at least $\Delta$. There is a normalized pure MPS $\varphi$, obtained from the canonical MPS of $\psi$ by deleting bond labels and normalizing, with
+\[
+ \norm{\varphi_I-\psi_I}_1\le\varepsilon\quad\text{for every interval $I$ with }|I|\le k,
+\]
+and with bond dimension
+\[
+ \boxed{\;D\le\exp\Bigl\{C\bigl(1+L^{3/4}(1+\log(1+L))^{\nu}\bigr)\Bigr\},\qquad L=\log(k/\varepsilon).\;}
+\]
+\end{theorem}
+
+Here $\psi_I$ and $\varphi_I$ are reduced density matrices and $\log$ is the natural logarithm. The state $\varphi$ depends on $k$ and $\varepsilon$ and serves all intervals at once. The bound does not involve $N$. The theorem is an existence statement for open chains with a unique ground state, and degenerate ground spaces are not covered. We do not track how $C$ depends on $d,J,\Delta$, and we give no algorithm for finding $\varphi$ from $H$.
+
+The second result shows that the bond dimension must still grow as $\varepsilon\to0$, even for a simple free-fermion chain, and that the general construction gives the right functional form there.
+
+\begin{theorem}[Alternating XX chain]\label{thm:ssh}
+Let $N$ be even and let $\psi$ be the ground state of
+\[
+ H=\sum_{j=1}^{N-1}\frac{J_j}{2}\,(X_jX_{j+1}+Y_jY_{j+1}),\qquad J_j=2\ (j\text{ odd}),\quad J_j=1\ (j\text{ even}),
+\]
+which is unique with gap at least $1$. Let $E_N(D,k)$ be the minimum, over normalized pure states $\varphi$ of $N$ qubits with Schmidt rank at most $D$ across every cut, of the largest error $\norm{\varphi_I-\psi_I}_1$ over intervals with $|I|\le k$. There are absolute constants $c,C>0$ such that for all $D\ge1$ and $k\ge2$
+\[
+ e^{-C(1+\log D)^2}\ \le\ \liminf_{N\to\infty}E_N(D,k)\ \le\ \sup_{N}E_N(D,k)\ \le\ C\,k\,e^{-c(\log D)^2}.
+\]
+\end{theorem}
+
+For fixed $k$ the best worst-interval error at bond dimension $D$ is therefore $\exp[-\Theta(\log^2D)]$, with $N\to\infty$ taken before $D\to\infty$. Equivalently, for fixed $k\ge2$ and $\varepsilon\to0$, a bond dimension $D=\exp[\Theta(\sqrt{\log(1/\varepsilon)})]$ suffices for every even $N$ and is necessary once $N$ is large enough depending on $\varepsilon$. If $k$ is larger than about $2\log_2D$, a lower bound on the error follows at once from the rank bound $D^2$ on $\varphi_I$. The energy argument below gives it at fixed $k$. The restriction $k\ge2$ is needed. Every one-site reduced state of this chain is $I/2$, which a product of Bell pairs reproduces with $D=2$.
+
+\section{Relation to known results}
+
+Dalzell and Brand\~ao \cite{db} proved the existence of a pure MPS with the same uniform local guarantee, with bond dimension $(k/\varepsilon)\exp\{\tilde O(\log^{3/4}(k/\varepsilon^3))\}$ at fixed $d$ and $\Delta$, for $N$ above a threshold of order $k^2/\varepsilon^2$ \cite[Theorem 1]{db}. Their state is a superposition of about $k/\varepsilon$ mutually orthogonal states. Each of these is a product over long blocks, with the block boundaries in a different position, so that every interval is cut by a boundary in only a small fraction of the terms. The number of terms multiplies the bond dimension and gives the factor $k/\varepsilon$. Huang's construction \cite[Theorem 2]{huang} also superposes shifted states, allows constant-fold degenerate ground states, and gives $D=\delta^{-1}\exp\{\tilde O(\log^{3/4}(1/\delta))\}$ for local observables at accuracy $\delta$. An earlier result for infinite chains has $D\sim(k-1)/\varepsilon$ up to a subpolynomial factor \cite{sv}. For chains of length polynomial in $k/\varepsilon$, truncating every cut with a small global error already gives a subpolynomial bond dimension, so the uniform statement matters for longer chains. Theorem 2 of \cite{db} gives a state prepared by a constant-depth circuit, with polynomial bond dimension.
+
+Subpolynomial bond dimension was known for two weaker tasks. A positive matrix product operator, which may be a mixed state, can approximate all local observables with such a bond dimension \cite[Corollary 1]{huangmpo}. There is also a pure MPS with small error in the energy density \cite[Theorem 2]{huangmpo}, whose bond dimension is subpolynomial when every R\'enyi entropy obeys an area law. The energy density is an average over positions and does not control each interval. For thermal states, locally accurate tensor networks with size-independent bond dimension are constructed in \cite{huangth,ac}.
+
+The inputs used here are both taken from \cite{db}, namely the Schmidt tail bound used in their Theorem 1 and the decoupling of distant regions used in their Theorem 2. The assembly is different. We keep truncated Schmidt pairs across every block boundary, so no superposition of shifted states is needed. Decoupling makes each block tensor nearly an isometry from its boundary labels, and this property confines the effect of all distant truncations to an overall scalar and a small relative error. We did not find the bounds of Theorems \ref{thm:gap} and \ref{thm:ssh} in a limited literature search on 25 December 2026.
+
+\section{A criterion for arbitrary pure states}
+
+Let $\psi$ be a unit vector on an open chain of $N$ finite-dimensional sites. Call the boundary between sites $j$ and $j+1$ the cut $j$. For $1\le j\le N-1$ fix once and for all a Schmidt decomposition
+\[
+ \ket\psi=\sum_a\sqrt{p^j_a}\,\ket{L^j_a}\ket{R^j_a},\qquad p^j_1\ge p^j_2\ge\dots>0,
+\]
+where $L^j_a$ lives on sites $1,\dots,j$ and $R^j_a$ on the rest. When eigenvalues coincide, any paired choice of bases will do. We use the conventions $L^0=1$, $L^N=\psi$, $R^0=\psi$ and $R^N=1$, each with a single label of weight one.
+
+\begin{theorem}[Criterion]\label{thm:main}
+Let $k\ge1$, $0<\varepsilon\le1$ and $z=\varepsilon/(50k)$. Suppose that positive integers $\chi,\ell\le1/z$ satisfy
+\begin{align}
+ &\sum_{a>\chi}p^j_a\le z^{10}\quad\text{for every cut }j,\label{T}\\
+ &\norm{\psi_{LR}-\psi_L\otimes\psi_R}_1\le z^{10}\quad\text{whenever an interval of length at least $\ell$ separates $L$ and $R$,}\label{Dec}
+\end{align}
+where $L$ and $R$ are the nonempty left and right exteriors of the interval. Then there is a normalized MPS $\varphi$ of bond dimension at most $\chi$, obtained by deleting labels from the canonical MPS of $\psi$, such that $\norm{\varphi_I-\psi_I}_1\le\varepsilon$ for every interval with $|I|\le k$.
+\end{theorem}
+
+\subsection{The truncated state}
+If $N<2\ell$, use one block consisting of the whole chain. Otherwise divide the chain into consecutive blocks whose lengths lie between $\ell$ and $2\ell-1$. Keep at each cut $j$ the label set
+\[
+ K_j=\begin{cases}\{a:p^j_a\ge z^3\}&\text{if $j$ is a boundary between blocks,}\\
+ \{a:a\le\chi\}&\text{if $j$ lies inside a block.}\end{cases}
+\]
+The two rules have different purposes. Inside a block only the discarded weight matters. At a block boundary we shall divide by $\sqrt{p_a}$, so small Schmidt coefficients must be removed even though the first $\chi$ labels may contain some of them. Let $w_j$ be the discarded weight. By \eqref{T} a label with $a>\chi$ has $p^j_a\le z^{10}<z^3$. Hence $|K_j|\le\chi$ at every cut, and
+\begin{equation}\label{w}
+ w_j\le z^{10}\ \ (\text{inside a block}),\qquad w_j\le\chi z^3+z^{10}\le z^2+z^{10}\ \ (\text{boundary}).
+\end{equation}
+In particular no $K_j$ is empty.
+
+For $1\le i\le N$ let $X^i_{ab}=(\bra{L^{i-1}_a}\otimes I)\ket{L^i_b}$, a vector at site $i$. These are the site tensors of the left-canonical MPS of $\psi$. Define the unnormalized state
+\begin{equation}\label{phihat}
+ \hat\varphi=\sum_{a_1\in K_1,\dots,a_{N-1}\in K_{N-1}}X^1_{a_1}\otimes X^2_{a_1a_2}\otimes\dots\otimes X^N_{a_{N-1}} .
+\end{equation}
+It is an MPS of bond dimension at most $\chi$. The candidate is $\varphi=\hat\varphi/\norm{\hat\varphi}$. The norm of $\hat\varphi$ can be exponentially small in $N$, since every boundary may remove a fixed amount of weight. The proof therefore cannot compare $\hat\varphi$ with $\psi$ globally, and it must show separately that $\hat\varphi\ne0$.
+
+\subsection{Deleting labels is an ordered product of projections}
+Let $\Pi_j=\sum_{a\in K_j}\ket{L^j_a}\bra{L^j_a}\otimes I$, a projection acting on the first $j$ sites, and $\Pi_0=\Pi_N=I$. These projections need not commute.
+
+\begin{lemma}\label{lem:order}
+For $0\le l<r\le N$ and $e\in K_l$, $b\in K_r$ let $Y_{eb}$ be the vector on sites $l+1,\dots,r$ obtained by contracting $X^{l+1},\dots,X^r$ with outer labels $e,b$ and with the inner labels at cut $j$ restricted to $K_j$. Then
+\begin{equation}\label{order}
+ \Pi_l\Pi_{l+1}\cdots\Pi_r\ket\psi=\sum_{e\in K_l,\,b\in K_r}\ket{L^l_e}\otimes Y_{eb}\otimes\sqrt{p^r_b}\,\ket{R^r_b},
+\end{equation}
+and this vector differs from $\psi$ in norm by at most $\sum_{j=l}^{r}\sqrt{w_j}$, where $w_0=w_N=0$. For $l=0$, $r=N$ the left side is $\hat\varphi$.
+\end{lemma}
+\begin{proof}
+Applying $\Pi_r$ to the Schmidt decomposition at cut $r$ keeps the terms $b\in K_r$. The vector $L^i_b$ is proportional to $\langle R^i_b|\psi\rangle$, so it lies in the span of the $L^{i-1}_a$ tensored with site $i$. Therefore
+\[
+ \Pi_{i-1}\ket{L^i_b}=\sum_{a\in K_{i-1}}\ket{L^{i-1}_a}\otimes X^i_{ab}.
+\]
+Using this identity for $i=r,r-1,\dots,l+1$ gives \eqref{order}. For the norm, write
+\[
+ I-\Pi_l\cdots\Pi_r=\sum_{j=l}^{r}\Pi_l\cdots\Pi_{j-1}(I-\Pi_j)
+\]
+and note that $\norm{(I-\Pi_j)\psi}=\sqrt{w_j}$, while the preceding factors are contractions.
+\end{proof}
+
+\subsection{Each block is nearly an isometry}
+Let $B$ be the block between boundaries $m<l$. For kept boundary labels $e\in K_m$, $b\in K_l$ define the linear map
+\[
+ M_B\ket{e,b}=Y_{eb}/\sqrt{p^m_e}
+\]
+from label space to the sites of $B$.
+
+\begin{lemma}\label{lem:iso}
+With $\eta=4.1\,z$, every block satisfies $(1-\eta)I\le M_B^\dagger M_B\le(1+\eta)I$.
+\end{lemma}
+\begin{proof}
+Let $A$ and $\hat A$ be the maps with
+\[
+ A\ket{e,b}=(\bra{L^m_e}\otimes I\otimes\bra{R^l_b})\ket\psi,\qquad
+ \hat A\ket{e,b}=(\bra{L^m_e}\otimes I\otimes\bra{R^l_b})\,\Pi_{m+1}\cdots\Pi_{l-1}\ket\psi .
+\]
+Set $W\ket{e,b}=\sqrt{p^m_ep^l_b}\,\ket{e,b}$. The projections in $\hat A$ act on sites to the left of cut $l$, so they commute with $\bra{R^l_b}$. Since $\langle R^l_b|\psi\rangle=\sqrt{p^l_b}L^l_b$, the argument of Lemma~\ref{lem:order} gives $\hat A\ket{e,b}=\sqrt{p^l_b}\,Y_{eb}$. That is, $\hat A=M_BW$. The outer projections were applied to both vectors in the same way, so only the inner cuts contribute to the difference. In Hilbert--Schmidt norm,
+\[
+ \norm{\hat A-A}\le\norm{\Pi_{m+1}\cdots\Pi_{l-1}\psi-\psi}\le(|B|-1)z^5\le2\ell z^5\le2z^4 .
+\]
+Suppose first that both exteriors of $B$ are nonempty. Then there are at least two blocks, so $|B|\ge\ell$. The matrix elements of $A^\dagger A$ are
+\[
+ \bra{e,b}A^\dagger A\ket{e',b'}=\bra{L^m_{e'}R^l_{b'}}\psi_{LR}\ket{L^m_{e}R^l_{b}},
+\]
+where $L,R$ are the exteriors. The corresponding matrix for $\psi_L\otimes\psi_R$ is $W^2$. Transposition preserves the operator norm, and \eqref{Dec} gives $\norm{A^\dagger A-W^2}\le z^{10}$. All kept boundary weights are at least $z^3$, so $\norm{W^{-1}}\le z^{-3}$. With $V=AW^{-1}$ we get
+\[
+ \norm{V^\dagger V-I}\le z^{4},\qquad \norm{M_B-V}\le2z .
+\]
+If one exterior is empty, $V$ is an exact isometry, because it maps labels to orthonormal Schmidt vectors, and the second estimate still holds. The same is true for a single block. Hence
+\[
+ \norm{M_B^\dagger M_B-I}\le z^4+4z\sqrt{1+z^4}+4z^2\le4.1\,z
+\]
+for $z\le1/50$.
+\end{proof}
+
+\subsection{Distant truncations only rescale the local state}
+Fix an interval $I$ with $|I|\le k$ and let $S$ be the smallest union of consecutive blocks containing it, with left boundary $l$ and right boundary $r$. Put
+\[
+ \ket\Theta=\Pi_l\cdots\Pi_r\ket\psi,\qquad \sigma_0=\tr_{S^c}\ket\Theta\bra\Theta .
+\]
+In $\Theta$ no label outside $S$ has been deleted. We compare $\sigma_0$ with $\hat\sigma=\tr_{S^c}\ket{\hat\varphi}\bra{\hat\varphi}$. Figure~\ref{fig} shows the regions.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[x=.98cm,y=.8cm,font=\small\sffamily]
+\foreach \x/\w/\c/\t in {0/2/muted/far,2.3/2/sea/$B$,4.6/2/ink/,6.9/2/ink/,9.2/2/sea/$B'$,11.5/2/muted/far}{
+ \draw[\c,line width=1.1pt,rounded corners=2pt] (\x,0) rectangle (\x+\w,.75);
+ \node[text=\c] at (\x+1,.375) {\t};}
+\foreach \x in {2,4.3,6.6,8.9,11.2}{\draw[rust,line width=1.6pt] (\x,.375)--(\x+.3,.375);}
+\foreach \x in {0,2.3,4.6,6.9,9.2,11.5}{\foreach \s in {.25,.5,...,1.75}{\draw[muted] (\x+\s,0)--(\x+\s,-.22);}}
+\draw[ink,line width=1.2pt] (5.6,-.48)--(8.1,-.48) node[midway,below]{$I$};
+\draw[ink] (4.6,1.0)--(4.6,1.12)--(8.9,1.12)--(8.9,1.0);\node at (6.75,1.4){$S$};
+\draw[muted] (0,1.0)--(0,1.12)--(4.3,1.12)--(4.3,1.0);\node[text=muted] at (2.15,1.4){$\cL$};
+\draw[muted] (9.2,1.0)--(9.2,1.12)--(13.5,1.12)--(13.5,1.0);\node[text=muted] at (11.35,1.4){$\cR$};
+\node[text=rust] at (4.45,-.62){$l$};\node[text=rust] at (9.05,-.62){$r$};
+\end{tikzpicture}
+\caption{Blocks (boxes), physical sites (lower ticks) and block boundaries with threshold truncation (red). The interval $I$ lies in the block union $S$. The networks outside $S$ define maps $\cL$ and $\cR$ on the boundary labels. Only the neighbouring blocks $B$ and $B'$ determine how far these maps are from multiples of isometries.}\label{fig}
+\end{figure}
+
+\begin{lemma}\label{lem:far}
+$\hat\varphi\neq0$, and there is a number $c>0$ such that
+\begin{equation}\label{sand}
+ (1-\eta)^2c\,\sigma_0\le\hat\sigma\le(1+\eta)^2c\,\sigma_0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $b\in K_l$ let $\hat L^l_b$ be the contraction of $X^1,\dots,X^l$ with final label $b$ and all earlier labels restricted to the sets $K_j$. For $b\in K_r$ let $\hat R^r_b$ be the restricted contraction of $X^{r+1},\dots,X^N$ with first label $b$, divided by $\sqrt{p^r_b}$. Without restrictions these vectors would be $L^l_b$ and $R^r_b$. Define linear maps $\cL:L^l_b\mapsto\hat L^l_b$ and $\cR:R^r_b\mapsto\hat R^r_b$ on the spans of the kept vectors. Comparing \eqref{phihat} with \eqref{order} gives
+\begin{equation}\label{LR}
+ \hat\varphi=(\cL\otimes I_S\otimes\cR)\ket\Theta .
+\end{equation}
+
+We show by induction on the number of blocks to the left of $l$ that $\cL^\dagger\cL$ lies between $(1-\eta)c_L$ and $(1+\eta)c_L$ for some $c_L>0$. If $l=0$ then $\cL=1$. Otherwise let $B$ be the block ending at $l$ and $m$ its left boundary. Splitting the contraction at $m$ yields
+\[
+ \hat L^l_b=\sum_{e\in K_m}\hat L^m_e\otimes Y_{eb}=(I\otimes M_B)\bigl(\ket{u}\otimes\ket b\bigr),\qquad
+ \ket u=\sum_{e\in K_m}\sqrt{p^m_e}\,\hat L^m_e\otimes\ket e .
+\]
+By the induction hypothesis the vectors $\hat L^m_e$ are linearly independent, so $u\ne0$. For any coefficients $v_b$, Lemma~\ref{lem:iso} places $\norm{\sum_bv_b\hat L^l_b}^2$ between $(1\mp\eta)\norm u^2\norm v^2$. This is the claim with $c_L=\norm u^2$. The more distant blocks enter only through this number. Reading the chain from the right, with $B'$ the block starting at $r$ and $s$ its right boundary, one finds
+\[
+ \hat R^r_b=(M_{B'}\otimes I)\Bigl(\ket b\otimes\sum_{e\in K_s}\ket e\otimes\sqrt{p^s_e}\,\hat R^s_e\Bigr),
+\]
+and the same estimate holds for $\cR$ with a constant $c_R>0$.
+
+For $x$ in the Hilbert space of $S$, \eqref{LR} gives $\bra x\hat\sigma\ket x=\norm{(\cL\otimes\cR)\langle x|\Theta\rangle}^2$, whereas $\bra x\sigma_0\ket x=\norm{\langle x|\Theta\rangle}^2$. This proves \eqref{sand} with $c=c_Lc_R$. Finally take $S$ to be a single block. Then \eqref{order} reads $\Theta=\sum_{e,b'}\sqrt{p^l_ep^r_{b'}}\,L^l_e\otimes M_S\ket{e,b'}\otimes R^r_{b'}$, which is nonzero because $M_S$ is injective. Since $\cL$ and $\cR$ are injective as well, $\hat\varphi\ne0$.
+\end{proof}
+
+\subsection{End of the proof of Theorem \ref{thm:main}}
+Let $\rho_0=\sigma_0/\tr\sigma_0$. By \eqref{sand}, $\varphi_S\le\kappa\rho_0$ with $\kappa=[(1+\eta)/(1-\eta)]^2$. The trace norm of a difference of two states is twice the trace of its positive part, so
+\[
+ \norm{\varphi_S-\rho_0}_1\le2(\kappa-1)=\frac{8\eta}{(1-\eta)^2}\le\frac{32.8\,z}{(0.918)^2}\le39\,z .
+\]
+Next, let $\zeta=\norm{\Theta-\psi}$. Since $\norm\Theta\le1$, we have $\norm{\sigma_0-\psi_S}_1\le2\zeta$ and $|1-\tr\sigma_0|\le2\zeta$, so $\norm{\rho_0-\psi_S}_1\le4\zeta$. An interval of $k$ sites meets at most $k$ blocks. Thus $S$ has at most $k+1$ boundaries, and $|S|\le k+4\ell$. Lemma~\ref{lem:order} and \eqref{w} give
+\[
+ \zeta\le(k+4\ell)z^5+(k+1)\sqrt{z^2+z^{10}}\le kz^5+4z^4+2kz\,(1+z^8)\le2.01\,kz .
+\]
+Altogether $\norm{\varphi_I-\psi_I}_1\le\norm{\varphi_S-\psi_S}_1\le39z+8.04\,kz\le50\,kz=\varepsilon$.\qed
+
+If $\psi$ has a definite value of an additive charge, the Schmidt vectors can be chosen with definite charge. Each $\Pi_j$ then commutes with the total charge, and $\varphi$ has the same charge as $\psi$.
+
+\section{From tail bounds to bond dimension}
+
+\begin{corollary}\label{cor:profile}
+Let $\gamma>1$, $\mu\ge0$, $G(x)=x^\gamma/(1+\log(1+x))^\mu$, and let $A,a,\ell_0>0$. There is a constant $C$ depending only on $\gamma,\mu,A,a,\ell_0$ with the following property. Suppose that the Schmidt weight of $\psi$ beyond the first $\chi$ labels is at most $A\exp[-a\,G(\log\chi)]$ at every cut and for every integer $\chi\ge1$. Suppose also that $\norm{\psi_{LR}-\psi_L\otimes\psi_R}_1\le Ae^{-a|B|}$ for every interval $B$ with $|B|\ge\ell_0$ and nonempty exteriors $L,R$. Then for all $k\ge1$, $0<\varepsilon\le1$ the conclusion of Theorem~\ref{thm:main} holds with
+\[
+ D\le\exp\Bigl\{C\bigl(1+L^{1/\gamma}(1+\log(1+L))^{\mu/\gamma}\bigr)\Bigr\},\qquad L=\log(k/\varepsilon).
+\]
+\end{corollary}
+\begin{proof}
+For $s\ge1$ put $x(s)=Ks^{1/\gamma}(1+\log(1+s))^{\mu/\gamma}$. Since $1+\log(1+x(s))$ is at most a constant times $(1+\log(1+K))(1+\log(1+s))$, we have $G(x(s))\ge c\,K^\gamma(1+\log(1+K))^{-\mu}s$ with $c>0$ depending on $\gamma,\mu$. Fix $K$ so large that $G$ is increasing on $[K,\infty)$ and $aG(x(s))\ge10s+\log A$ for all $s\ge1$. With $s=\log(1/z)$, the choices
+\[
+ \chi=\lceil e^{x(s)}\rceil,\qquad \ell=\max\{\lceil\ell_0\rceil,\lceil(10s+\log A)/a\rceil,1\}
+\]
+satisfy \eqref{T} and \eqref{Dec}. Because $\gamma>1$, both are at most $e^s=1/z$ once $s\ge s_0$, where $s_0$ depends only on the listed constants. Given $k$ and $\varepsilon$, take $z=\min\{\varepsilon/(50k),e^{-s_0}\}$ and apply Theorem~\ref{thm:main} with $\varepsilon'=50kz\le\varepsilon$. Then $s\le s_0+\log50+L$, and $D\le\chi\le2e^{x(s)}$ has the stated form.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:gap}]
+Both hypotheses are supplied by \cite{db}, which treats open chains with unique ground states, positive semidefinite terms and $\norm{h_{j,j+1}}\le1$. Adding a constant to each term and dividing by $2J$ brings $H$ to this form with gap at least $\Delta/(2J)$. The constants in \cite{db} can be taken monotone in the gap, so a lower bound on the gap is enough.
+
+\emph{Schmidt tails.} Lemma 3, Eq.\ (20) of \cite{db} states that for every region $A$ and every $\chi$ there is a state $\tilde\sigma_A$ of rank at most $\chi$ with
+\[
+ \mathcal D(\psi_A,\tilde\sigma_A)\le C_2\exp\bigl[-\tilde O\bigl(\Delta^{1/3}\log^{4/3}\chi/\log^{4/3}d\bigr)\bigr],
+\]
+where $\mathcal D$ is the purified distance, $C_2$ does not depend on $N$, and $\tilde O$ in a decay exponent allows division by powers of the logarithm of its argument. Take $A$ to be the sites left of a cut and let $P$ project onto the support of $\tilde\sigma_A$. The weight of $\psi_A$ beyond its $\chi$ largest eigenvalues is at most $\tr[(I-P)\psi_A]=\tr[(I-P)(\psi_A-\tilde\sigma_A)]$. This is at most the trace distance and hence at most $\mathcal D(\psi_A,\tilde\sigma_A)$. The first hypothesis of Corollary~\ref{cor:profile} holds with $\gamma=4/3$ and a universal $\mu$.
+
+\emph{Decoupling.} Lemma 7, Eq.\ (58) of \cite{db}, together with their Lemma 2, states that for disjoint regions $L,R$ at distance at least a constant depending on $d$ and $\Delta$ one has $\mathcal D(\psi_{LR},\psi_L\otimes\psi_R)\le C_3e^{-\mathrm{dist}(L,R)/\xi'}$, with $C_3,\xi'$ depending only on $d$ and $\Delta$. Their Eq.\ (59) improves the dependence on $\Delta$, which we do not track. The regions may be half-chains. The trace norm is at most $2\mathcal D$, which gives the second hypothesis. Corollary~\ref{cor:profile} with $1/\gamma=3/4$ completes the proof.
+\end{proof}
+
+\section{The alternating XX chain}
+The upper bound in Theorem~\ref{thm:ssh} follows from Corollary~\ref{cor:profile} once the Schmidt tail is known. The lower bound uses the energy of the approximating state in windows of about $\log_2D$ cells.
+
+\subsection{Free-fermion description}
+Write $N=2n$. The Jordan--Wigner operators $c_j=\prod_{i<j}(-Z_i)\,\sigma^-_j$ turn $H$ into $\dG(h)=\sum_{x,y}h_{xy}c_x^\dagger c_y$ with $h_{j,j+1}=h_{j+1,j}=J_j$. Group the sites in cells $(2j-1,2j)$. In the basis (odd sites, even sites),
+\[
+ h=\begin{pmatrix}0&T\\T^\dagger&0\end{pmatrix},\qquad T=2I+\Sigma,
+\]
+where $\Sigma$ is the one-step shift from cell $j$ to cell $j+1$, truncated at the end of the chain. Since $\norm\Sigma\le1$, the singular values of $T$ lie in $[1,3]$. The single-particle energies are plus and minus these values. The ground state $\Omega$ fills all negative levels, is unique, and has gap at least $1$. Let $P=(I-\sgn h)/2$ be the projection onto the filled levels and $Q=I-P$. For $f\in\mathbb C^N$ let $c(f)=\sum_x\bar f_xc_x$.
+
+\begin{lemma}\label{lem:loc}
+There are absolute constants $C_0,c_0>0$ with $|P_{xy}|\le C_0e^{-c_0|x-y|}$ for all $N$. For a window of $R$ cells at distance $q$ from both ends of the chain, the corresponding submatrix of $P$ converges as $q\to\infty$, uniformly in $N$, to that of the infinite chain.
+\end{lemma}
+\begin{proof}
+We have $\sgn h=h(h^2)^{-1/2}$ and $\operatorname{spec}h^2\subset[1,9]$. Expanding $t^{-1/2}=5^{-1/2}(1-\tfrac{5-t}5)^{-1/2}$ in powers of $(5-t)/5\in[-\frac45,\frac45]$, whose coefficients lie in $[0,1]$, up to degree $m$ gives a polynomial $q_m$ with error at most $5(4/5)^{m+1}$ on $[1,9]$. The matrix $hq_m(h^2)$ has range $2m+1$ and differs from $\sgn h$ by at most $15(4/5)^{m+1}$ in norm. This proves the first claim. The entries of $hq_m(h^2)$ in a window farther than $2m+1$ from both ends agree with those of the infinite chain, which satisfies the same error estimate. This proves the second.
+\end{proof}
+
+\subsection{Upper bound}
+Let $S$ be the first $j$ sites. The Jordan--Wigner map takes operators on a prefix to operators on the same prefix, so the Schmidt weights at cut $j$ are the eigenvalues of the fermionic reduced state. The latter is Gaussian \cite{pe} and is fixed by $C_S=P|_{S\times S}$. If $\lambda_i$ are the eigenvalues of $C_S$ and $p_i=\min(\lambda_i,1-\lambda_i)$, ordered decreasingly, the Schmidt weights are the probabilities of the configurations of independent bits $X_i$ with $\Pr[X_i=1]=p_i$.
+
+From $P^2=P$ we get $C_S(I-C_S)=\mathcal Y\mathcal Y^\dagger$, where $\mathcal Y$ is the block of $P$ between $S$ and its complement. By Lemma~\ref{lem:loc} the row of $\mathcal Y$ at distance $i$ from the cut has norm at most $C_1e^{-c_1i}$. Removing the $i-1$ rows nearest the cut lowers the rank by at most $i-1$, so the $i$th singular value of $\mathcal Y$ is at most $C_2e^{-c_1i}$. Since $p_i/2\le p_i(1-p_i)$, we obtain $p_i\le C_3e^{-2c_1i}$.
+
+Consider the configurations with $\sum_iiX_i\le\tau$. For every $\beta>0$ their number is at most
+\[
+ e^{\beta\tau}\prod_{i\ge1}(1+e^{-\beta i})\le e^{\beta\tau+1/\beta},
+\]
+which equals $e^{2\sqrt\tau}$ for $\beta=\tau^{-1/2}$. The probability of all other configurations is at most
+\[
+ e^{-c_1\tau}\prod_i\bigl(1+p_ie^{c_1i}\bigr)\le C_4e^{-c_1\tau}.
+\]
+Choosing $\tau=(\log\chi)^2/4$ shows that the weight beyond the $\chi$ largest Schmidt weights is at most $C_4\exp[-c_1(\log\chi)^2/4]$. This is the first hypothesis of Corollary~\ref{cor:profile} with $\gamma=2$ and $\mu=0$. The second follows from \cite[Lemma 7]{db} as before. The corollary gives a state of error $\varepsilon$ with $D\le\exp\{C_5(1+\sqrt L)\}$, $L=\log(k/\varepsilon)$, for every $\varepsilon\in(0,1]$. Given $D\ge e^{2C_5}$, set $\sqrt L=\log D/(2C_5)$ and $\varepsilon=ke^{-L}$. If $\varepsilon\le1$, the error is at most $ke^{-(\log D)^2/4C_5^2}$. In the remaining cases the trivial bound $E_N\le2$ gives the claim after enlarging $C$. The bound holds for all $N$.
+
+\subsection{Lower bound: a window with too few Schmidt vectors costs energy}
+The reduced state of $\varphi$ on a window of $R$ cells has rank at most $D^2$. When $2^{2R}$ is larger it misses some part of the exact reduced state. We convert the missing weight into an energy of the window. Energies of disjoint windows add, and the energy density is controlled by two-site reduced states.
+
+Let $S$ be a window of $R$ consecutive cells, $\mathbb C^S$ the span of its site vectors $e_x$, and $C_S=P|_{S\times S}$. Let $s_S$ be the smallest eigenvalue among those of $C_S$ and $I-C_S$.
+
+\begin{lemma}\label{lem:window}
+Let $\varphi$ be a pure state with Schmidt rank at most $D$ across every cut and let $2^{2R}>2D^2$. For disjoint windows $S$ of $R$ cells,
+\[
+ \langle\varphi|H|\varphi\rangle-\langle\Omega|H|\Omega\rangle\ge\sum_Ss_S^{2R+1}.
+\]
+\end{lemma}
+\begin{proof}
+Let $\mathcal P=\prod_jZ_j$ and $\bar\varphi=\frac12(\ket\varphi\bra\varphi+\mathcal P\ket\varphi\bra\varphi\mathcal P)$. The energy is unchanged. The reduced state $\bar\varphi_S$ has rank at most $2D^2$ and commutes with the parity of $S$. Its support projection $\Pi$ is an even operator on $S$. Even operators on $S$ in the spin language are exactly the even elements of the fermion algebra generated by $c(f)$, $f\in\mathbb C^S$, because the strings outside $S$ cancel. Thus $\Pi$ is an element of this algebra with rank at most $2D^2$ in the Fock space of $\mathbb C^S$, and $\bar\varphi(I-\Pi)=0$.
+
+We may assume $s_S>0$. Let $U=P\mathbb C^S\oplus Q\mathbb C^S$, which contains $\mathbb C^S$. Let $N_U$ count the holes in $P\mathbb C^S$ plus the particles in $Q\mathbb C^S$. On the Fock space of $U$ it has a unique zero vector, whose projection $\omega$ is the restriction of $\Omega$. Hence $N_U\ge I-\omega$. Since $\omega$ has rank one on this Fock space, $\Pi\omega\Pi\le\langle\Omega|\Pi|\Omega\rangle\,I$, and therefore
+\[
+ \bar\varphi(\omega)=\bar\varphi(\Pi\omega\Pi)\le\langle\Omega|\Pi|\Omega\rangle\le1-t_S .
+\]
+Here $t_S$ is the weight of the exact fermionic reduced state on $S$ outside its $2D^2$ largest eigenvalues. This reduced state has $2^{2R}$ eigenvalues, each a product of $2R$ factors $\lambda$ or $1-\lambda$ with $\lambda\in\operatorname{spec}C_S$. All are at least $s_S^{2R}$, so $t_S\ge s_S^{2R}$ and $\bar\varphi(N_U)\ge s_S^{2R}$.
+
+The next step replaces $N_U$ by operators that can be summed over windows. Put
+\[
+ B_S=\sum_{x\in S}\bigl[c^\dagger(Qe_x)c(Qe_x)+c(Pe_x)c^\dagger(Pe_x)\bigr].
+\]
+The first part is $\dG(K)$ with $K=\sum_{x\in S}\ket{Qe_x}\bra{Qe_x}$. The operator $K$ acts on $Q\mathbb C^S$, and its eigenvalues there are those of the Gram matrix $I-C_S$. Hence $K$ is at least $s_S$ times the projection onto $Q\mathbb C^S$. The same argument for holes, with Gram matrix $C_S$, gives $B_S\ge s_SN_U$. Let $N_{\rm exc}$ count particles in $Q\mathbb C^N$ plus holes in $P\mathbb C^N$. Extending the sum over $x$ to all sites replaces $K$ by $Q$, so $\sum_SB_S\le N_{\rm exc}$. Finally $H-\langle\Omega|H|\Omega\rangle\ge N_{\rm exc}$, because every excitation costs at least $1$. Combining the inequalities proves the lemma.
+\end{proof}
+
+\subsection{Lower bound: windows in the bulk}
+\begin{lemma}\label{lem:hankel}
+For a window of $R$ cells in the infinite chain, $s_S\ge s_R:=21^{-4R}/(2R)^{4}$.
+\end{lemma}
+\begin{proof}
+In the infinite chain $\sgn h$ has off-diagonal blocks $F$ and $F^\dagger$, where $F=T(T^\dagger T)^{-1/2}$ is unitary. Represent a sequence $v_j$ by $\sum_jv_jz^j$ with $|z|=1$. Then $F$ is multiplication by
+\[
+ f(z)=\frac{2+z}{|2+z|}=\Bigl(1+\frac z2\Bigr)^{1/2}\Bigl(1+\frac1{2z}\Bigr)^{-1/2}=\sum_{n\in\mathbb Z}f_nz^n .
+\]
+Let $F_R$ be the $R\times R$ section of $F$. The eigenvalues of $C_S$ are $\frac12(1\pm\sigma_i(F_R))$, so $s_S=\frac12(1-\norm{F_R})$. We must show that $F$ moves a definite part of every vector supported on cells $0,\dots,R-1$ out of the window. We look at cells $-1,\dots,-R$.
+
+For $n\ge1$ we have $f_{-n}=\frac1{2\pi i}\oint f(z)z^{n-1}dz$ over the unit circle. Inside the disk $f$ is analytic except on the cut $[-\frac12,0]$. At $z=-t\pm i0$ its values are $\pm i$ times the positive root $\sqrt{t(2-t)/(1-2t)}$. Contracting the contour onto the cut, whose end points contribute nothing, gives
+\[
+ f_{-n}=(-1)^n\int_0^{1/2}t^{n-1}w(t)\,dt,\qquad w(t)=\frac1\pi\sqrt{\frac{t(2-t)}{1-2t}} .
+\]
+For a unit vector $v$ and $1\le m\le R$,
+\[
+ (Fv)_{-m}=\sum_{j=0}^{R-1}f_{-m-j}v_j=(-1)^m\sum_{j=0}^{R-1}\mathcal G_{m-1,j}\,(-1)^jv_j,\qquad \mathcal G_{ij}=\int_0^{1/2}t^{i+j}w(t)\,dt .
+\]
+Therefore $\norm{F_Rv}^2\le1-g^2$, where $g$ is the smallest eigenvalue of the positive matrix $\mathcal G$.
+
+To bound $g$ let $p(t)=\sum_{j<R}v_jt^j$ with $\sum|v_j|^2=1$. The weight $w$ is increasing on $(0,\frac12)$ and exceeds $1/6$ on $[\frac18,\frac38]$. Write $p$ as $\sum_{q<R}a_qP_q(u)$ with Legendre polynomials in $u=8(t-\frac14)$. Then
+\[
+ \int_{1/8}^{3/8}|p|^2dt=\frac18\sum_q\frac{2|a_q|^2}{2q+1}.
+\]
+For complex $|t|\le1$ we have $|u|\le10$. Laplace's formula $P_q(u)=\frac1\pi\int_0^\pi(u+\sqrt{u^2-1}\cos\theta)^qd\theta$ gives $|P_q(u)|\le21^q$. By Parseval and the Cauchy--Schwarz inequality,
+\[
+ 1=\sum_j|v_j|^2\le\sup_{|t|=1}|p(t)|^2\le\sum_q\frac{2|a_q|^2}{2q+1}\,\sum_{q<R}\frac{2q+1}2\,21^{2q}
+ \le4R^2\,21^{2R-2}\int_{1/8}^{3/8}|p|^2dt .
+\]
+Hence $g\ge21^{2-2R}/(24R^2)\ge2\cdot21^{-2R}/(2R)^2$ and
+\[
+ s_S=\tfrac12(1-\norm{F_R})\ge\tfrac12\bigl(1-\sqrt{1-g^2}\bigr)\ge g^2/4\ge s_R .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[End of the proof of Theorem \ref{thm:ssh}]
+Given $D\ge1$, let $R=\lfloor\log_2D\rfloor+2$, so that $2^{2R}>4D^2$. Divide the $n$ cells into $\lfloor n/R\rfloor$ windows of $R$ cells. By Lemma~\ref{lem:loc} and Lemma~\ref{lem:hankel}, all but a number $m_R$ of windows, independent of $n$, satisfy $s_S\ge s_R/2$. Let $\varphi$ have Schmidt rank at most $D$ across every cut and let $\epsilon$ be its largest error on two-site intervals. The norm of the $j$th term of $H$ is $J_j$, and $\sum_jJ_j\le3n$. Lemma~\ref{lem:window} yields
+\[
+ 3n\,\epsilon\ge\langle\varphi|H|\varphi\rangle-\langle\Omega|H|\Omega\rangle\ge\Bigl(\Bigl\lfloor\frac nR\Bigr\rfloor-m_R\Bigr)\Bigl(\frac{s_R}2\Bigr)^{2R+1}.
+\]
+Divide by $3n$ and let $n\to\infty$ with $D$ fixed. The errors for $k\ge2$ are at least those for $k=2$, so
+\[
+ \liminf_{N\to\infty}E_N(D,k)\ge\frac1{3R}\Bigl(\frac{s_R}2\Bigr)^{2R+1}.
+\]
+Since $\log(1/s_R)=O(R)$ and $R=O(1+\log D)$, the right side is at least $e^{-C(1+\log D)^2}$.
+\end{proof}
+
+\section{Discussion}
+
+The form $\exp[-{\rm const}\,(\log m)^2]$ for the $m$th eigenvalue of the density matrix of a noncritical chain is known from corner transfer matrices \cite{oha}. It suggests how much weight a truncation at one cut removes. Theorem~\ref{thm:ssh} concerns a different quantity, the error of the best state whose rank is limited at all cuts simultaneously, and measures it only on short intervals. The lower bound holds for states that are not translation invariant and not Gaussian.
+
+For general gapped chains the exponent $3/4$ in Theorem~\ref{thm:gap} is inherited from the area-law estimate for Schmidt tails. The alternating XX chain needs exponent $1/2$. Whether some family of chains with bounded interactions and a uniform gap requires more than $\exp[O(\sqrt{\log(k/\varepsilon)})]$ remains open here. By Corollary~\ref{cor:profile}, an improved tail bound would immediately improve the local statement.
+
+The decoupling hypothesis can fail for a superposition of several macroscopically distinct ground states, so degenerate ground spaces need a separate argument. The construction starts from the exact state and does not address how to find $\varphi$. Preparing it with a shallow circuit is also a separate question. For translation-invariant normal MPS, logarithmic-depth preparation is treated in \cite{malz}.
+
+\enlargethispage{2\baselineskip}
+{\footnotesize
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{db} A. M. Dalzell and F. G. S. L. Brand\~ao, \emph{Locally accurate MPS approximations for ground states of one-dimensional gapped local Hamiltonians}, Quantum \textbf{3}, 187 (2019), \href{https://arxiv.org/abs/1903.10241}{arXiv 1903.10241v3}.
+\bibitem{huang} Y. Huang, \emph{Approximating local properties by tensor network states with constant bond dimension}, IEEE Trans. Inf. Theory \textbf{72}(7), 4930 (2026), \href{https://arxiv.org/abs/1903.10048}{arXiv 1903.10048v2}.
+\bibitem{sv} N. Schuch and F. Verstraete, \emph{Matrix product state approximations for infinite systems}, \href{https://arxiv.org/abs/1711.06559}{arXiv 1711.06559}.
+\bibitem{huangmpo} Y. Huang, \emph{Computing energy density in one dimension}, \href{https://arxiv.org/abs/1505.00772}{arXiv 1505.00772}.
+\bibitem{huangth} Y. Huang, \emph{Locally accurate matrix product approximation to thermal states}, Science Bulletin \textbf{66}, 2456 (2021), \href{https://arxiv.org/abs/2106.03854}{arXiv 2106.03854}.
+\bibitem{ac} \'A. M. Alhambra and J. I. Cirac, \emph{Locally accurate tensor networks for thermal states and time evolution}, PRX Quantum \textbf{2}, 040331 (2021), \href{https://arxiv.org/abs/2106.00710}{arXiv 2106.00710}.
+\bibitem{pe} I. Peschel and V. Eisler, \emph{Reduced density matrices and entanglement entropy in free lattice models}, J. Phys. A \textbf{42}, 504003 (2009), \href{https://arxiv.org/abs/0906.1663}{arXiv 0906.1663}.
+\bibitem{oha} K. Okunishi, Y. Hieida and Y. Akutsu, \emph{Universal asymptotic eigenvalue distribution of density matrices and corner transfer matrices in the thermodynamic limit}, Phys. Rev. E \textbf{59}, R6227 (1999), \href{https://arxiv.org/abs/cond-mat/9810239}{arXiv cond-mat/9810239}.
+\bibitem{malz} D. Malz, G. Styliaris, Z.-Y. Wei and J. I. Cirac, \emph{Preparation of matrix product states with log-depth quantum circuits}, Phys. Rev. Lett. \textbf{132}, 040404 (2024), \href{https://arxiv.org/abs/2307.01696}{arXiv 2307.01696}.
+\end{thebibliography}}
+\end{document}
