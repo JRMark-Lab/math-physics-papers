@@ -8,11 +8,11 @@
 \definecolor{sea}{HTML}{006E69}
 \definecolor{rust}{HTML}{A43F28}
 \definecolor{muted}{HTML}{526678}
-\hypersetup{pdftitle={A linear price for exchanging two legs with identical cut spectra},pdfauthor={JRMark-Lab},pdfsubject={Quantum information, research note MPN-002}}
+\hypersetup{pdftitle={A linear price for exchanging two legs with identical cut spectra},pdfauthor={J. R. Ma},pdfsubject={Quantum information, research note MPN-002}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\color{sea}\textbf{MPN 002}\quad\color{muted}Quantum information}
-\fancyhead[R]{\sffamily\small\color{muted}JRMark-Lab\quad / \quad 25 December 2026}
-\fancyfoot[L]{\sffamily\footnotesize\color{muted}Math \& Physics Notes\quad / \quad Research note v1.1\quad / \quad Not peer reviewed}
+\fancyhead[R]{\sffamily\small\color{muted}J. R. Ma\quad / \quad 25 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Math \& Physics Notes\quad / \quad Research note v1.2\quad / \quad Not peer reviewed}
 \fancyfoot[R]{\sffamily\small\color{ink}\thepage}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5.5pt plus 1pt minus 1pt}
@@ -33,7 +33,8 @@
 \begin{document}
 \color{ink}
 {\sffamily\bfseries\fontsize{22}{25}\selectfont A linear price for exchanging two legs\\[2pt] with identical cut spectra\par}
-{\small\color{muted}JRMark-Lab \quad$\cdot$\quad AI-assisted research note \quad$\cdot$\quad MPN-002}
+{\large J. R. Ma}\\[2pt]
+{\small\color{muted}AI-assisted research note \quad$\cdot$\quad MPN-002}
 \medskip
 
 Divide a quantum system among four laboratories. Suppose that every bipartition has exactly the same Schmidt spectrum before and after an exchange. How expensive can the exchange be? We give a family in which reversing the roles of two laboratories costs linearly many qubits, even when the other two help and the protocol can fail with a fixed probability.
@@ -82,7 +83,7 @@ The coefficient follows from a branchwise rank bound and an explicit coherent pr
 \newpage
 \heading{1}{Identical spectra and a costly exchange}
 
-Equal cut spectra already say something about conversions that always succeed. If two pure states have equal entropy at each single party, they are either related by local unitaries or cannot be converted into each other exactly and with certainty by local operations and classical communication \cite{bprst}. Kempe proved the corresponding statement for isospectral single-party states \cite{kempe}. The states $\Omega_\pm$ fall in the second class for $m\ge2$, because inequality (1) below fails there at $B=0$ and $P=1$. Equal cut data can also hide a loss at the level of many copies. Two recent unrefereed examples are an exchange of two parties that preserves all cut ranks \cite{xing}, and a pair of four-party states with the cyclic pattern used here, but with orthogonal branch labels, whose Schmidt spectra agree on all seven cuts \cite{houl}. Both bound exact conversion rates. We ask instead how much entanglement one copy needs, for conversions that may fail.
+Equal cut spectra already say something about conversions that always succeed. If two pure states have equal entropy at each single party, they are either related by local unitaries or cannot be converted into each other exactly and with certainty by local operations and classical communication \cite{bprst}. Kempe proved the corresponding statement for states with isospectral marginal density matrices \cite{kempe}. The states $\Omega_\pm$ fall in the second class for $m\ge2$, because inequality (1) below fails there at $B=0$ and $P=1$. Equal cut data can also hide a loss at the level of many copies. Two recent unrefereed examples are an exchange of two parties that preserves all cut ranks \cite{xing}, and a pair of four-party states with the cyclic pattern used here, but with orthogonal branch labels, whose Schmidt spectra agree on all seven cuts \cite{houl}. Both bound exact conversion rates. We ask instead how much entanglement one copy needs, for conversions that may fail.
 
 One-shot state exchange asks how much entanglement two users consume when they exchange their systems \cite{qse}. The cost can be positive even when the two exchanged reduced states are identical, as an example after Theorem 5 of that paper shows. Quantum state rotation extends the task to several users \cite{rotation}. A known common subspace can reduce the cost of a nonlocal swap, and a referee who holds part of the state can assist the exchange \cite{qui}. In that referee-assisted setting the entanglement shared with the referee is free and the cost is an asymptotic rate. Here $A$ and $B$ both help $C$ and $D$ exchange their legs. We charge resources on every link, including links to the helpers. We allow a heralded outcome and keep its probability in the lower bound.
 

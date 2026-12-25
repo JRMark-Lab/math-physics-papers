@@ -8,11 +8,11 @@
 \definecolor{sea}{HTML}{006E69}
 \definecolor{rust}{HTML}{A43F28}
 \definecolor{muted}{HTML}{526678}
-\hypersetup{pdftitle={One matrix product state for every short interval of a gapped chain},pdfauthor={JRMark-Lab},pdfsubject={Quantum many-body physics, research note MPN-003}}
+\hypersetup{pdftitle={One matrix product state for every short interval of a gapped chain},pdfauthor={J. R. Ma},pdfsubject={Quantum many-body physics, research note MPN-003}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\color{sea}\textbf{MPN 003}\quad\color{muted}Quantum many-body physics}
-\fancyhead[R]{\sffamily\small\color{muted}JRMark-Lab\quad / \quad 25 December 2026}
-\fancyfoot[L]{\sffamily\footnotesize\color{muted}Math \& Physics Notes\quad / \quad Research note v1.0\quad / \quad Not peer reviewed}
+\fancyhead[R]{\sffamily\small\color{muted}J. R. Ma\quad / \quad 25 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Math \& Physics Notes\quad / \quad Research note v1.1\quad / \quad Not peer reviewed}
 \fancyfoot[R]{\sffamily\small\color{ink}\thepage}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5.5pt plus 1pt minus 1pt}
@@ -41,7 +41,8 @@
 \begin{document}
 \color{ink}
 {\sffamily\bfseries\fontsize{22}{25}\selectfont One matrix product state\\[2pt] for every short interval of a gapped chain\par}
-{\small\color{muted}JRMark-Lab \quad$\cdot$\quad AI-assisted research note \quad$\cdot$\quad MPN-003}
+{\large J. R. Ma}\\[2pt]
+{\small\color{muted}AI-assisted research note \quad$\cdot$\quad MPN-003}
 \medskip
 
 Numerical work on very long spin chains keeps the bond dimension of a matrix product state (MPS) fixed while the length $N$ grows. The overlap with the true ground state then typically decays exponentially in $N$, yet local expectation values stay accurate. We ask how large the bond dimension must be for a single pure MPS to reproduce the reduced state of every interval of at most $k$ sites within trace-norm error $\varepsilon$. For ground states with a spectral gap, deleting labels from the exact canonical MPS is enough, and the required bond dimension grows more slowly than any power of $k/\varepsilon$.

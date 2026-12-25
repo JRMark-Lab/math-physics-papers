@@ -2,12 +2,12 @@
 
 [Abstracts](https://jrmark-lab.github.io/math-physics-papers/) · [中文导读](README.zh-CN.md) · [How to reproduce and cite a note](GUIDE.md)
 
-JRMark-Lab publishes short, AI-assisted research notes in mathematics and physics. Each note contains a complete argument, the source used to typeset it, and a small independent check of selected steps. These are working papers without external peer review.
+This is a collection of short, AI-assisted research notes in mathematics and physics by J. R. Ma, maintained under the JRMark-Lab account. Each note contains a complete argument, the source used to typeset it, and a small independent check of selected steps. These are working papers without external peer review.
 
 ## What is here, and how far to trust it
 
 - **Content.** One note on how well matrix product states describe gapped spin chains, and four on the communication cost of rearranging a four-party entangled state.
-- **Use of AI.** The problems, proofs, texts and scripts were developed with OpenAI Codex and Anthropic Claude. JRMark-Lab selects and releases the notes and is responsible for correcting them.
+- **Use of AI.** The problems, proofs, texts and scripts were developed with OpenAI Codex and Anthropic Claude. J. R. Ma is the author, takes responsibility for the contents and will correct errors.
 - **Checking.** Separate AI-assisted reviews rederived the arguments before release. No human expert has reviewed them. The scripts test selected identities and constants. They do not prove the theorems.
 - **Assumptions.** MPN-005 is conditional on two unrefereed preprints whose proofs we have not verified. MPN-003 uses two published lemmas of Dalzell and Brandão. The arguments in MPN-001, MPN-002 and MPN-004 are self-contained apart from standard facts.
 - **Priority.** Each note describes the closest earlier work that a limited search found. If we missed or misdescribed a result, please open an issue and we will correct the note.

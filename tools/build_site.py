@@ -11,7 +11,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://jrmark-lab.github.io/math-physics-papers/"
 REPO = "https://github.com/JRMark-Lab/math-physics-papers"
-AUTHOR = "JRMark-Lab"
+AUTHOR, AUTHOR_INDEXED = "J. R. Ma", "Ma, J. R."
 CSS = """body{font:17px/1.6 Georgia,serif;color:#1d2b3a;background:#fff;max-width:44rem;margin:2.5rem auto;padding:0 1.2rem}
 h1{font-size:1.75rem;line-height:1.25;margin:.6rem 0}h2{font-size:1.15rem;margin:1.8rem 0 .4rem}
 a{color:#0b6e63}.meta,.citation_author,nav,footer{font-family:system-ui,sans-serif;font-size:.92rem}
@@ -31,13 +31,13 @@ def page(title, head, body):
 def paper(p):
     url, pdf = SITE + p["dir"] + "/", SITE + p["dir"] + "/paper.pdf"
     text = " ".join(p["abstract"])
-    tags = [("citation_title", p["title"]), ("citation_author", AUTHOR),
+    tags = [("citation_title", p["title"]), ("citation_author", AUTHOR_INDEXED),
             ("citation_publication_date", p["date"].replace("-", "/")), ("citation_pdf_url", pdf),
             ("citation_abstract_html_url", url), ("citation_technical_report_number", p["id"]),
             ("citation_language", "en"), ("citation_keywords", "; ".join(p["keywords"])), ("description", text)]
     og = [("og:type", "article"), ("og:title", p["title"]), ("og:description", text), ("og:url", url)]
     ld = {"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": p["title"], "name": p["title"],
-          "author": {"@type": "Organization", "name": AUTHOR}, "datePublished": p["date"], "version": p["version"],
+          "author": {"@type": "Person", "name": AUTHOR}, "datePublished": p["date"], "version": p["version"],
           "abstract": text, "keywords": p["keywords"], "url": url, "identifier": p["id"],
           "license": "https://creativecommons.org/licenses/by/4.0/", "creativeWorkStatus": "Not peer reviewed",
           "encoding": {"@type": "MediaObject", "contentUrl": pdf, "encodingFormat": "application/pdf"}}
@@ -61,7 +61,7 @@ def index(ps):
     desc = ("AI-assisted research notes on matrix product states for gapped spin chains and on the "
             "communication cost of transforming four-party entangled states. Not peer reviewed.")
     items = "\n".join(f'<h2><a href="{p["dir"]}/">{e(p["title"])}</a></h2>\n<p class="meta">{p["id"]} · '
-                      f'{e(p["subject"])} · {p["date"]} · <a href="{p["dir"]}/paper.pdf">PDF</a></p>\n'
+                      f'{e(p["subject"])} · {p["date"]} · {AUTHOR} · <a href="{p["dir"]}/paper.pdf">PDF</a></p>\n'
                       f'<p>{e(p["abstract"][0])}</p>' for p in ps)
     return page("Math & Physics Papers · JRMark-Lab",
                 f'<meta name="description" content="{e(desc)}">\n<link rel="canonical" href="{SITE}">',

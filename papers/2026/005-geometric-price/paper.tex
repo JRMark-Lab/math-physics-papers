@@ -8,11 +8,11 @@
 \definecolor{sea}{HTML}{006E69}
 \definecolor{rust}{HTML}{A43F28}
 \definecolor{muted}{HTML}{526678}
-\hypersetup{pdftitle={A conditional Euclidean price for reversing a valence-bond twist},pdfauthor={JRMark-Lab},pdfsubject={Quantum information, research note MPN-005}}
+\hypersetup{pdftitle={A conditional Euclidean price for reversing a valence-bond twist},pdfauthor={J. R. Ma},pdfsubject={Quantum information, research note MPN-005}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\color{sea}\textbf{MPN 005}\quad\color{muted}Quantum information}
-\fancyhead[R]{\sffamily\small\color{muted}JRMark-Lab\quad / \quad 25 December 2026}
-\fancyfoot[L]{\sffamily\footnotesize\color{muted}Math \& Physics Notes\quad / \quad Research note v1.0\quad / \quad Not peer reviewed}
+\fancyhead[R]{\sffamily\small\color{muted}J. R. Ma\quad / \quad 25 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Math \& Physics Notes\quad / \quad Research note v1.1\quad / \quad Not peer reviewed}
 \fancyfoot[R]{\sffamily\small\color{ink}\thepage}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5.5pt plus 1pt minus 1pt}
@@ -47,7 +47,8 @@
 \begin{document}
 \color{ink}
 {\sffamily\bfseries\fontsize{22}{25}\selectfont A conditional Euclidean price for\\[2pt] reversing a valence-bond twist\par}
-{\small\color{muted}JRMark-Lab \quad$\cdot$\quad AI-assisted research note \quad$\cdot$\quad MPN-005}
+{\large J. R. Ma}\\[2pt]
+{\small\color{muted}AI-assisted research note \quad$\cdot$\quad MPN-005}
 \medskip
 
 Two states of a four-leg spin ladder have the same Schmidt spectrum across every division of the legs. Turning one into the other nevertheless consumes entanglement between the laboratories that hold the legs. Assuming recent results that have not been refereed, we determine the leading cost for many copies when success may be arbitrarily rare. The answer is set by the side lengths of a rectangle with sides in the ratio $3:4$ and diagonal $5$. The same rectangle governs a published conversion problem with the same branch pattern and orthogonal labels \cite{houl}.
@@ -361,21 +362,23 @@ Rao \cite{rao} combines the same correlation theorem with the sum bound \eqref{e
 Zhou \cite{zhou} develops prices of graph tensors and reviews the duality used above. Jensen and Vrana \cite{jv} characterize exact conversion rates as a function of the exponential decay of the success probability. In our problem the exponent $\alpha$ is imposed on the infidelity and the success probability is free. Oppenheim and Winter \cite{ow} introduced the exchange of the shares of two parties as a communication task. In the present version two further laboratories help and every link is charged.
 
 \sub{Open points}
-Verification of the hypotheses comes first. The upper bound needs curvature at \emph{every} spectral point of four parties, so a single exceptional point could raise the cost. The lower bound needs only the correlation inequality on one rectangle for products of qubit wires, and a direct proof of that case would remove its dependence on \cite{arith}. It would also be useful to have an explicit protocol below $\Delta_\alpha/3$, and to know the trade-off between cost and success exponent.
+Verification of the hypotheses comes first. The upper bound needs curvature at \emph{every} spectral point of four parties, so a single exceptional point could raise the cost. The lower bound needs only the correlation inequality on one rectangle for products of qubit wires, and a direct proof of that case would remove its dependence on \cite{arith}. It would also be useful to have an explicit protocol below $\Delta_\alpha/3$, and to know the trade-off between cost and success exponent. Two unrefereed preprints study which distances between parties occur at each order of the asymptotic spectrum of LOCC transformations \cite{is2,is3}. That question is relevant to intermediate success exponents.
 
 {\footnotesize
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{eucl} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, preprint, 24 November 2026, unrefereed. \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{github.com/openai/math, commit 0a7d702}.
 \bibitem{arith} OpenAI, \emph{Arithmetic tensor geometry}, preprint, dated 9 December 2026 in the source and 11 December 2026 in the release, unrefereed. \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{github.com/openai/math, commit 0a7d702}.
-\bibitem{mpn004} JRMark-Lab, \emph{The many-copy price of exchanging two legs at a prescribed error exponent}, MPN-004, 2026. \href{https://github.com/JRMark-Lab/math-physics-papers/tree/main/papers/2026/004-many-copy-price}{Collection page}.
+\bibitem{mpn004} J. R. Ma, \emph{The many-copy price of exchanging two legs at a prescribed error exponent}, MPN-004, 2026. \href{https://github.com/JRMark-Lab/math-physics-papers/tree/main/papers/2026/004-many-copy-price}{Collection page}.
 \bibitem{zhou} H. Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors}, \href{https://arxiv.org/abs/2611.38525v3}{arXiv 2611.38525v3}.
 \bibitem{fls} T. Foertsch, A. Lytchak and V. Schroeder, \emph{Nonpositive curvature and the Ptolemy inequality}, Int. Math. Res. Not. 2007, rnm100, \href{https://arxiv.org/abs/0705.1042}{arXiv 0705.1042}.
-\bibitem{mpn002} JRMark-Lab, \emph{A linear price for exchanging two legs with identical cut spectra}, MPN-002, 2026. \href{https://github.com/JRMark-Lab/math-physics-papers/tree/main/papers/2026/002-single-copy-twist}{Collection page}.
+\bibitem{mpn002} J. R. Ma, \emph{A linear price for exchanging two legs with identical cut spectra}, MPN-002, 2026. \href{https://github.com/JRMark-Lab/math-physics-papers/tree/main/papers/2026/002-single-copy-twist}{Collection page}.
 \bibitem{houl} A. Houlberg, \emph{Four-party tensors indistinguishable under every proper grouping have limiting asymptotic conversion rate 13/14}, version 1.1.0, 14 December 2026, unrefereed, \href{https://doi.org/10.5281/zenodo.25212836}{doi 10.5281/zenodo.25212836}.
 \bibitem{houl2} A. Houlberg, \emph{The projective geometry of four-party wire prices and exact tensor restriction rates}, version 1.0.0, 14 December 2026, unrefereed, \href{https://doi.org/10.5281/zenodo.25212492}{doi 10.5281/zenodo.25212492}.
 \bibitem{xing} xingzhicn, \emph{A four-party conversion gap beyond bipartition ranks}, 25 November 2026, unrefereed, \href{https://github.com/xingzhicn/four-party-tensor-conversion}{github.com/xingzhicn/four-party-tensor-conversion}.
 \bibitem{wp} P. Wu and Q. Peng, \emph{Two-error stability for Abelian code tensors, multipartite SLOCC strong converses and rate separations, and a sharp Walsh--Hadamard rank phase transition}, 13 December 2026, unrefereed, \href{https://doi.org/10.5281/zenodo.25145386}{doi 10.5281/zenodo.25145386}.
-\bibitem{is} C. Iggulden-Schnell, Clawd and Wren, \emph{Biased coherent-erasure quasinorms, necessity of $\alpha\ge1/2$ in Bug\'ar--Vrana operator geometric means for weights on two crossing cuts, and an operational LOCC-versus-SLOCC conversion gap}, 16 December 2026, unrefereed, \href{https://doi.org/10.5281/zenodo.25265133}{doi 10.5281/zenodo.25265133}.
+\bibitem{is} Clawd, C. Iggulden-Schnell and Wren, \emph{Biased coherent-erasure quasinorms, necessity of $\alpha\ge1/2$ in Bug\'ar--Vrana operator geometric means for weights on two crossing cuts, and an operational LOCC-versus-SLOCC conversion gap}, 15 December 2026, unrefereed, \href{https://doi.org/10.5281/zenodo.25265133}{doi 10.5281/zenodo.25265133}.
+\bibitem{is2} Clawd, C. Iggulden-Schnell and Wren, \emph{A geometric phase transition in the asymptotic spectrum of multipartite LOCC}, 15 December 2026, unrefereed, \href{https://doi.org/10.5281/zenodo.25264636}{doi 10.5281/zenodo.25264636}.
+\bibitem{is3} Clawd, C. Iggulden-Schnell and Wren, \emph{Exact cut-cone phase transition at $\alpha=1/2$ without free fermions, explicit $\alpha_c(d_{\ell_1})\ge1/3$, and (given OpenAI 2026) unbounded multipartite LOCC-versus-SLOCC conversion gaps}, 15 December 2026, unrefereed, \href{https://doi.org/10.5281/zenodo.25265415}{doi 10.5281/zenodo.25265415}.
 \bibitem{rao} X. Rao, \emph{Euclidean tensor geometry bounds fidelity of post-selected circuits}, \href{https://arxiv.org/abs/2612.39574v1}{arXiv 2612.39574v1}.
 \bibitem{lr} F. Labib and V. Russo, \emph{Exponential lower bounds on approximate stabilizer rank from planar tensor stability}, Section 2 and Figure 1, \href{https://arxiv.org/abs/2612.22763v1}{arXiv 2612.22763v1}.
 \bibitem{anand} E. Anand, \emph{The asymptotic rank of the five-cycle tensor}, \href{https://arxiv.org/abs/2611.36285v1}{arXiv 2611.36285v1}.

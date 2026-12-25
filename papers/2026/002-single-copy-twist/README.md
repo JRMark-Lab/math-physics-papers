@@ -1,6 +1,6 @@
 # A linear price for exchanging two legs with identical cut spectra
 
-**MPN-002** · Quantum information · Version 1.1 · 25 December 2026 · Not peer reviewed
+J. R. Ma · **MPN-002** · Quantum information · Version 1.2 · 25 December 2026 · Not peer reviewed
 
 [Read the paper](paper.pdf) · [LaTeX](paper.tex) · [Finite checks](checks/verify.py) · [BibTeX](cite.bib) · [Collection](../../../README.md)
 
@@ -12,5 +12,6 @@ Run `python -I -B checks/verify.py` to check the singlet symmetries, control fil
 
 ## Version history
 
+- **1.2** · 25 December 2026 · Author name added. The description of Kempe's theorem now refers to isospectral marginal density matrices. The theorem is unchanged.
 - **1.1** · 25 December 2026 · Adds the classical results of Bennett et al. and Kempe on states with equal reduced entropies or spectra, two recent unrefereed four-party examples with equal cut data, and the referee-assisted exchange setting. Corrects the first row of the inventory table in Section 3, which omitted two spare pairs. The theorem, its proof and the protocol cost are unchanged.
 - **1.0** · 25 December 2026 · Initial AI-assisted research note. [Build, citation and authorship details](../../../GUIDE.md).

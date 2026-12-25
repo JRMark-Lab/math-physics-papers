@@ -1,6 +1,6 @@
 # A conditional Euclidean price for reversing a valence-bond twist
 
-**MPN-005** · Quantum information · Version 1.0 · 25 December 2026 · Not peer reviewed
+J. R. Ma · **MPN-005** · Quantum information · Version 1.1 · 25 December 2026 · Not peer reviewed
 
 [Read the paper](paper.pdf) · [LaTeX](paper.tex) · [Finite checks](checks/verify.py) · [BibTeX](cite.bib) · [Collection](../../../README.md)
 
@@ -21,4 +21,5 @@ Run `python -I -B checks/verify.py` to check the singlet identities, the price t
 
 ## Version history
 
+- **1.1** · 25 December 2026 · Author name added. Two further December 2026 preprints on the spectrum of LOCC transformations are cited, and the author order of one reference is corrected. The theorems are unchanged.
 - **1.0** · 25 December 2026 · Initial AI-assisted research note. Before release a separate AI-assisted review rederived the argument line by line. No human expert has reviewed it. [Build, citation and authorship details](../../../GUIDE.md).

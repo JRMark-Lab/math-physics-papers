@@ -36,6 +36,6 @@ The abstract pages, `index.html` and `sitemap.xml` are generated from `tools/pap
 
 ## Provenance
 
-The collection is maintained under the JRMark-Lab account. OpenAI Codex and Anthropic Claude contributed to exploring examples, deriving bounds and checking arguments. The AI systems are tools and are not listed as authors. Codex prepared the public text and verification scripts of MPN-001 and MPN-002. Claude prepared those of MPN-003 to MPN-005 and the version 1.1 revisions. Each version records its review status. No institutional affiliation or external endorsement is claimed.
+The author is J. R. Ma. The collection is maintained under the JRMark-Lab account. OpenAI Codex and Anthropic Claude contributed to exploring examples, deriving bounds and checking arguments. The AI systems are tools and are not listed as authors. Codex prepared the public text and verification scripts of MPN-001 and MPN-002. Claude prepared those of MPN-003 to MPN-005 and the version 1.1 revisions. Each version records its review status. No institutional affiliation or external endorsement is claimed.
 
 For corrections, give the shortest reproducible counterexample or point to the exact inference in question. Keep private data and credentials out of issue reports.

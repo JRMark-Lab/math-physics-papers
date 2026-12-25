@@ -1,6 +1,6 @@
 # Three spin erasures and the cost of reversing a valence-bond twist
 
-**MPN-001** · Quantum information · Version 1.1 · 25 December 2026 · Not peer reviewed
+J. R. Ma · **MPN-001** · Quantum information · Version 1.2 · 25 December 2026 · Not peer reviewed
 
 [Read the paper](paper.pdf) · [LaTeX](paper.tex) · [Finite checks](checks/verify.py) · [BibTeX](cite.bib) · [Collection](../../../README.md)
 
@@ -18,5 +18,6 @@ Run `python -I -B checks/verify.py` to verify the local singlet identities, the 
 
 ## Version history
 
+- **1.2** · 25 December 2026 · Author name added. The text and the theorem are unchanged.
 - **1.1** · 25 December 2026 · Clarifications after a separate AI-assisted line-by-line check of the proof. The derivative used to order the two radii is written with its signed parameters, the measurement of unused pairs is specified, and several implicit conditions are stated. The theorem and all constants are unchanged.
 - **1.0** · 25 December 2026 · Initial AI-assisted research note. [Build, citation and authorship details](../../../GUIDE.md).
